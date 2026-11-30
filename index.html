@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script src="config.js"></script>
-<script>window.MT_BUILD='1.0 · b5dc81'</script>
+<script>window.MT_BUILD='1.0 · 880ccb'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Permanent+Marker&display=swap">
 <style>
@@ -186,6 +186,23 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .hr{display:flex;align-items:center;gap:6px;flex:none}
 .srch{flex:none;width:44px;height:44px;border:3px solid transparent;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(#323834,#252a27) padding-box,linear-gradient(135deg,#f3dcaa,#c99a55) border-box;box-shadow:0 3px 8px rgba(60,30,5,.35)}
 .srch svg{width:23px;height:23px}
+.hlp span{font:700 25px/1 'Barlow Condensed',sans-serif;margin-top:-1px}
+.tour{position:fixed;inset:0;z-index:95;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tour .hole{position:fixed;left:0;top:0;width:0;height:0;border-radius:14px;box-shadow:0 0 0 200vmax rgba(24,14,4,.74);outline:3px solid #f7c600;outline-offset:2px;transition:left .32s,top .32s,width .32s,height .32s;pointer-events:none}
+.tour .hole.none{left:50%;top:45%;outline:0}
+.tour .tc{position:fixed;left:50%;top:40%;width:min(340px,calc(100vw - 28px));transform:translateX(-50%);background:linear-gradient(#2e3330,#222724);border:4px solid #d9b06a;border-radius:14px;padding:12px 16px 8px;color:var(--chalk);box-shadow:0 10px 28px rgba(0,0,0,.5);transition:top .32s;cursor:default}
+.tour .tn{display:block;font:400 22px/1 'Caveat Brush',cursive;color:#f7c600;margin-bottom:4px}
+.tour p{margin:0 0 8px;font-size:16px;line-height:1.38}
+.tour .tr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tour .tskip{background:none;border:0;color:var(--chalk2);text-decoration:underline;font-size:14px;min-height:44px;padding:0 4px}
+.tour .tgo{min-width:110px}
+@media(prefers-reduced-motion:reduce){.tour .hole,.tour .tc{transition:none}}
+.faq details{border-bottom:1.5px dashed var(--line)}
+.faq summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600;padding:8px 30px 8px 2px;position:relative;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:6px;font-size:24px;font-weight:400;color:#f7c600}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin:0 0 14px;padding:0 2px;color:var(--chalk2);line-height:1.45}
 .hint{text-align:center;color:var(--brown);font-weight:600;font-size:14px;margin:4px 0 0}
 .hconf{position:absolute;inset:0;pointer-events:none}
 .hconf span{position:absolute;display:block}
@@ -311,7 +328,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 <div class="bg"><div class="deco" id="deco"></div></div>
 <header class="top">
   <div><div class="title">Marschtrainer</div><button class="sync" id="sync" data-s="wait" aria-label="Speicherstand und Sicherung"><i></i><span>Verbinde …</span></button></div>
-  <div class="hr"><div class="modes" id="mode" role="group" aria-label="Übungsart"><button data-m="rp">Räppli</button><button data-m="helge">Helge</button></div><button class="srch" id="srch" aria-label="Marsch suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
+  <div class="hr"><div class="modes" id="mode" role="group" aria-label="Übungsart"><button data-m="rp">Räppli</button><button data-m="helge">Helge</button></div><button class="srch" id="srch" aria-label="Marsch suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="srch hlp" id="help" aria-label="Hilfe und Einführung"><span aria-hidden="true">?</span></button></div>
 </header>
 <main>
 <section class="view" id="v-ueben" aria-label="Üben">
@@ -628,7 +645,7 @@ function openSheet(id,focus){cleanNew();smode='m';sid=id;delArm=false;renderShee
 function openSearch(){cleanNew();smode='s';sid=null;renderSheet();showSheet();setTimeout(()=>{const q=$('#sq');if(q){q.focus();q.select()}},60)}
 function openDate(d){cleanNew();smode='d';SD=d;sid=null;renderSheet();showSheet()}
 function closeSheet(){if(smode=='w'&&!ui.setup){ui.setup=1;saveUI()}cleanNew();sid=null;smode=null;$('#sheet').classList.remove('on');document.body.style.overflow='';renderAll()}
-function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?'Marsch suchen':smode=='d'?'Auswendig-Ziel eintragen':smode=='b'?'Sicherung':smode=='w'?'Willkommen':'Marsch bearbeiten');if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome()}
+function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?'Marsch suchen':smode=='d'?'Auswendig-Ziel eintragen':smode=='b'?'Sicherung':smode=='w'?'Willkommen':smode=='h'?'Hilfe':'Marsch bearbeiten');if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp()}
 const shHead=t=>`<div class="grab"></div><div class="sh">${t}<button class="x" id="sx" aria-label="Schliessen">×</button></div>`;
 function renderMarch(){const m=byId(sid);if(!m)return closeSheet();const st=stats(),tot=S.marches.filter(x=>x.on).reduce((a,x)=>a+wt(x,st),0),ch=m.on&&tot?wt(m,st)/tot*100:0,g=goalOf(m.id);
  $('#pn').innerHTML=`${shHead(`<span class="mt" style="margin:0">Nr. ${m.no}</span>`)}
@@ -956,6 +973,67 @@ function acctHtml(){if(!CFG)return'';
 function privHtml(){const op=String(window.MT_BETREIBER||'').trim();
  return`<div class="fld"><span class="lab">Datenschutz</span><p class="mt" style="margin:0">${CFG?'Ohne Konto bleibt alles auf diesem Gerät. Mit Konto werden dein Benutzername, dein Passwort (verschlüsselt) und deine Übungsdaten bei Google Firebase gespeichert. Deine Übungsdaten kannst nur du lesen. Wer diese Seite betreibt, sieht die Benutzernamen. «Konto löschen» entfernt alles.':'Alles bleibt auf diesem Gerät. Die App schickt deine Übungsdaten an keinen Server.'} Die Schriften lädt die Seite von Google Fonts.${op?`<br>Betrieben von: ${esc(op)}`:''}${window.MT_BUILD?`<br>Version ${esc(window.MT_BUILD)}`:''}</p></div>`}
 
+
+/* ---------- Einführung (beim ersten Start, etwa 30 Sekunden) ---------- */
+let TOUR=null;
+function tourSteps(){const n=t=>`nav [data-t="${t}"]`,rp=ui.mode=='rp';return[
+ {t:[rp?'#field':'#easel'],x:rp?'Das sind deine Märsche, als Räppli. Tippe ins Feld, dann mischelt die App einen Marsch für dich heraus.':'Hier liegt der gezogene Marsch wie auf einem Notenständer. Wisch nach oben, dann kommt der nächste.'},
+ {t:['#ctl'],x:'Hier startest du das Mischeln und siehst den gezogenen Marsch. Hast du ihn gespielt, tippst du auf «Gespielt». Dann kommt er heute nicht mehr dran.'},
+ {t:['#mode'],x:'Räppli oder Helge: zwei Arten zu mischeln. Beim Helge kommt ein Marsch nach dem anderen, wie Karten.'},
+ {t:['#strip'],x:'Links dein Streak: so viele Tage in Folge hast du geübt. Rechts siehst du, wie lange es noch bis zum Morgestraich dauert.'},
+ {t:['#srch'],x:'Mit der Lupe findest du jeden Marsch und trägst ihn direkt als gespielt ein.'},
+ {t:[n('maersche')],x:'In der Kreuzliste wählst du, welche Märsche ins Mischeln kommen, zum Beispiel nur Junge Garde oder auch den Stamm.'},
+ {t:[n('kal'),n('lernen'),n('verlauf')],x:'Im Kalender setzt du Auswendig-Ziele, auf der Lernliste stehen neue Märsche, und im Verlauf siehst du, was du gespielt hast.'},
+ {t:['#sync'],x:'Hier siehst du, ob alles gespeichert ist. Tippe darauf für Sicherungen'+(CFG?' und dein Konto.':'.')},
+ {t:['#help'],x:'Hast du eine Frage? Hinter dem Fragezeichen findest du die Hilfe. Viel Spass beim Üben!'}]}
+function tourStart(after){if(TOUR)return;if(sheetOn())closeSheet();$('#toast').classList.remove('on');if(ui.tab!='ueben'){ui.tab='ueben';showTab(true)}scrollTo(0,0);
+ const o=document.createElement('div');o.className='tour';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Kurze Einführung');
+ o.innerHTML='<div class="hole none"></div><div class="tc"><span class="tn"></span><p aria-live="polite"></p><div class="tr"><button class="tskip">Überspringen</button><button class="ch tgo">Weiter</button></div></div>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';TOUR={o,i:0,after:after||'',S:tourSteps()};
+ o.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.tskip'))return tourEnd();tourNext()});
+ tourShow()}
+function tourNext(){if(!TOUR)return;TOUR.i++;if(TOUR.i>=TOUR.S.length)return tourEnd();tourShow()}
+function tourShow(){const T=TOUR;if(!T)return;const st=T.S[T.i],els=st.t.map(q=>$(q)).filter(e=>e&&e.getClientRects().length);
+ if(!els.length)return tourNext();
+ if(!els[0].closest('nav,header')){const r=els[0].getBoundingClientRect();els[0].scrollIntoView({block:r.height>innerHeight*.5?'start':'center'})}else if(els[0].closest('header'))scrollTo(0,0);
+ requestAnimationFrame(()=>{if(TOUR!==T)return;const rs=els.map(e=>e.getBoundingClientRect()),pd=6,vh=innerHeight,
+  L=Math.max(4,Math.min(...rs.map(r=>r.left))-pd),Tp=Math.max(4,Math.min(...rs.map(r=>r.top))-pd),R=Math.min(innerWidth-4,Math.max(...rs.map(r=>r.right))+pd),B=Math.min(vh-2,Math.max(...rs.map(r=>r.bottom))+pd),
+  h=T.o.querySelector('.hole'),c=T.o.querySelector('.tc'),last=T.i==T.S.length-1;
+  h.classList.remove('none');Object.assign(h.style,{left:L+'px',top:Tp+'px',width:(R-L)+'px',height:(B-Tp)+'px'});
+  c.querySelector('.tn').textContent=`${T.i+1} / ${T.S.length}`;c.querySelector('p').textContent=st.x;c.querySelector('.tgo').textContent=last?'Los geht’s':'Weiter';c.querySelector('.tskip').hidden=last;
+  const ch=c.offsetHeight,top=vh-B>=ch+24?B+14:Tp>=ch+24?Tp-14-ch:Math.max(12,vh-ch-16);c.style.top=Math.round(top)+'px';
+  try{c.querySelector('.tgo').focus({preventScroll:true})}catch(_){}})}
+function tourEnd(){const T=TOUR;if(!T)return;TOUR=null;T.o.remove();document.body.style.overflow='';ui.tour=1;
+ if(T.after&&T.after!=ui.tab){ui.tab=T.after;showTab(true)}saveUI();scrollTo(0,0);if(T.after=='maersche'&&!S.marches.length)toast('Tippe auf «+ Marsch» für deinen ersten Marsch.')}
+addEventListener('resize',()=>{if(TOUR)tourShow()});
+document.addEventListener('keydown',e=>{if(TOUR&&e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();tourEnd()}},true);
+
+/* ---------- Hilfe ---------- */
+function openHelp(){cleanNew();smode='h';sid=null;renderSheet();showSheet()}
+function helpQs(){const op=String(window.MT_BETREIBER||'').trim(),SA=!!window.MT_STANDALONE;return[
+ ['Wie funktioniert das Mischeln?','Die App zieht zufällig einen der angekreuzten Märsche. Lieblingsmärsche, Märsche zum Üben und solche mit einem Auswendig-Ziel kommen öfter dran, einfache seltener. Was du heute schon gespielt hast, kommt erst morgen wieder.'],
+ ['Räppli oder Helge, was ist der Unterschied?','Beim Räppli liegen alle Märsche im Feld, ein Tippen mischelt einen heraus. Beim Helge kommt ein Marsch nach dem anderen, wie Karten, und für den nächsten wischst du nach oben. Gezogen wird bei beiden gleich.'],
+ ['Wie wähle ich Junge Garde oder Stamm?','In der Kreuzliste oben auf «Clique-Repertoire» tippen, dann auf «Junge Garde» oder «Stamm (alle)». Dann sind genau diese Märsche angekreuzt.'],
+ ['Wie nehme ich einen Marsch dazu oder raus?','In der Kreuzliste aufs Kästchen tippen: Mit Räppli kommt der Marsch ins Mischeln, ohne nicht. Einen neuen Marsch legst du mit «+ Marsch» an.'],
+ ['Ich habe ohne App geübt. Wie trage ich das ein?','Oben auf die Lupe tippen, den Namen eintippen und «+ Heute» wählen. Oder in der Kreuzliste den Marsch öffnen und «Heute gespielt» tippen.'],
+ ['Falsch eingetragen. Wie mache ich das rückgängig?','Gleich danach in der Meldung unten auf «Rückgängig» tippen. Später im Verlauf den Tag öffnen und beim Eintrag auf × tippen.'],
+ ['Wie zählt der Streak?','Jeder Tag, an dem du mindestens einen Marsch als gespielt einträgst, zählt. Lässt du einen ganzen Tag aus, beginnt der Streak von vorne. Dein Rekord bleibt.'],
+ ['Wie setze ich ein Auswendig-Ziel?','Im Kalender auf ein Datum tippen und den Marsch wählen. Bis dahin kommt er beim Mischeln öfter dran.'],
+ ['Was heissen «Nochmals» und «Stark üben»?','Das ist der Übungsstand eines Marsches. Du stellst ihn ein, wenn du einen Marsch antippst. Solche Märsche kommen beim Mischeln öfter.'],
+ ['Wofür ist die Lernliste?','Für Märsche, die du neu lernen willst. Kannst du einen, tippst du auf «Kann ich → Kreuzliste». Dann kommt er ins Mischeln.'],
+ ['Bis wann zählt der Countdown?','Bis zum Morgestraich um 4 Uhr am Montag nach dem Aschermittwoch.'],
+ ['Können meine Daten verloren gehen?','Alles wird sofort auf dem Gerät gespeichert'+(CFG?', mit Konto zusätzlich online':db?' und in deinem Claude-Konto':'')+'. Gelöschtes liegt unter «Sicherung» im Papierkorb. Speichere trotzdem ab und zu eine Sicherungsdatei, zum Beispiel in iCloud Drive.'],
+ ['Ich habe ein neues Handy. Wie nehme ich alles mit?',(CFG?'Mit Konto meldest du dich auf dem neuen Handy einfach an. Ohne Konto: ':!SA?'Öffne die App auf dem neuen Gerät mit deinem Claude-Konto, dann ist alles da. Sonst: ':'')+'Auf dem alten Handy unter «Sicherung» eine Datei speichern, auf dem neuen «Datei laden».'],
+ ...(SA?[['Wie kommt die App auf den Home-Bildschirm?','iPhone: die Seite in Safari öffnen, unten auf Teilen tippen, dann «Zum Home-Bildschirm». Android: in Chrome im Menü «App installieren» wählen.'],
+  ['Geht die App ohne Internet?','Ja. Ist sie einmal geladen, startet sie auch ohne Internet.'+(CFG?' Mit Konto wird hochgeladen, sobald du wieder online bist.':'')]]:[]),
+ ...(CFG?[['Ich habe mein Passwort vergessen.','Ohne E-Mail kann niemand ein Passwort zurücksetzen. Melde dich bei der Person, die diese Seite betreibt'+(op?` (${op})`:'')+'. Sie kann dein Konto löschen. Danach erstellst du ein neues und lädst deine Sicherungsdatei.']]:[])]}
+function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
+ $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Hilfe</h2>')}
+ <button class="bt go" id="htour">Einführung ansehen</button><p class="mt" style="margin:8px 2px 0">Zeigt dir in einer halben Minute, wo was ist.</p>
+ <span class="lab" style="display:block;margin-top:22px">Häufige Fragen</span>
+ <div class="faq">${helpQs().map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+ ${op?`<p class="mt" style="margin:16px 2px 0">Weitere Fragen: ${esc(op)}</p>`:''}`}
+
 /* ---------- Willkommen & Sicherungs-Erinnerung ---------- */
 function openWelcome(){smode='w';sid=null;renderSheet();showSheet()}
 function renderWelcome(){const ex=esc(REP.slice(0,3).map(x=>x[0]).join(', '));
@@ -968,7 +1046,7 @@ function renderWelcome(){const ex=esc(REP.slice(0,3).map(x=>x[0]).join(', '));
  <p class="mt" style="margin:18px 2px 0">${db?'Deine Daten werden online und auf diesem Gerät gespeichert.':'Alles wird auf diesem Gerät gespeichert und funktioniert auch ohne Internet.'}</p>`}
 function usePre(k){if(!RPN[k])return;ui.setup=1;saveUI();if(smode=='w')closeSheet();if(S.marches.length)return;if(!wReady())return toast('Einen Moment, deine Daten laden noch.');
  S.marches=REP.map(([n,r,t],i)=>({id:'rp'+(i+1),no:i+1,name:n,fav:false,cl:r,lvl:0,easy:false,on:k=='st'||r=='jg',vo:[],note:PNT[t]||''}));
- if(S.next<=REP.length)S.next=REP.length+1;ui.ksort='clique';saveUI();saveS();renderAll();if(ui.tab=='ueben')refreshStage();toast(`${REP.length} Märsche eingefügt, ${onCount()} angekreuzt.`)}
+ if(S.next<=REP.length)S.next=REP.length+1;ui.ksort='clique';saveUI();saveS();renderAll();if(ui.tab=='ueben')refreshStage();toast(`${REP.length} Märsche eingefügt, ${onCount()} angekreuzt.`);if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!sheetOn())tourStart()},700)}
 /* Repertoire in bestehende Listen einfügen: gleiche Märsche (auch andere Schreibweise) werden erkannt */
 const RPA={saggado:'saggodo',whisky:'whiskysoda',sambremeuse:'sambreetmeuse',snunnefirzli:'nunnefirzli',ohremygeli:'ohremyggeli'};
 const rk=s=>{const k=nrm(s).replace(/[^a-z0-9]/g,'');return RPA[k]||k};
@@ -981,7 +1059,7 @@ function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));S.marches.fo
  toast(`${k=='jg'?'Nur Junge Garde':'Junge Garde und Stamm'}: ${onCount()} angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday()})}
 function welcomeClick(b){
  if(b.id=='wjg')usePre('jg');else if(b.id=='wst')usePre('st');
- else if(b.id=='wempty'){ui.setup=1;ui.tab='maersche';saveUI();closeSheet();renderAll();scrollTo(0,0);toast('Tippe auf «+ Marsch» für deinen ersten Marsch.')}
+ else if(b.id=='wempty'){ui.setup=1;ui.tab='maersche';saveUI();closeSheet();renderAll();scrollTo(0,0);if(!ui.tour)setTimeout(()=>tourStart('maersche'),400);else toast('Tippe auf «+ Marsch» für deinen ersten Marsch.')}
  else if(b.id=='wlogin'){ui.setup=1;saveUI();openBackup();setTimeout(()=>{const e=$('#aem');if(e)e.focus()},80)}}
 /* Willkommen erst zeigen, wenn klar ist, dass es noch keine Daten gibt (sonst würde eine Vorlage in bestehende Daten gemischt) */
 let wT=0;const wReady=()=>tried&&(CFG?(!fbUser||live):(!db||live));
@@ -1037,6 +1115,7 @@ function parseBak(txt){let o;try{o=JSON.parse(String(txt||'').trim())}catch(e){r
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;ui.tab=g.dataset.go;if(g.dataset.v)ui.vtab=g.dataset.v;saveUI();showTab(true);scrollTo(0,0)});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.tab=b.dataset.t;saveUI();showTab(true);scrollTo(0,0)};
 $('#srch').onclick=openSearch;
+$('#help').onclick=openHelp;
 $('#sync').onclick=openBackup;
 $('#strip').addEventListener('click',e=>{const n=e.target.closest('[data-nag]');if(!n)return;if(n.dataset.nag=='x'){ui.nag=TODAY();saveUI();renderStrip()}else doExport()});
 $('#vsw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.vtab=b.dataset.v;saveUI();showV()};
@@ -1084,6 +1163,7 @@ pn.addEventListener('change',e=>{if(e.target.id=='bfile'){const f=e.target.files
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='sx')return closeSheet();
  if(smode=='w')return welcomeClick(b);
+ if(smode=='h'){if(b.id=='htour'){closeSheet();setTimeout(()=>tourStart(),250)}return}
  if(smode=='b')return backupClick(b);
  if(goalClick(e))return;
  if(smode=='s'){const pk=b.dataset.pick,qk=b.dataset.quick,nw=b.dataset.new;
