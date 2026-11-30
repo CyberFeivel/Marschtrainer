@@ -1,0 +1,16 @@
+{
+  "name": "Marschtrainer",
+  "short_name": "Märsche",
+  "description": "Piccolo-Märsche üben: Räppli mischeln, Streak, Auswendig-Kalender, Statistik",
+  "lang": "de-CH",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d9a85f",
+  "theme_color": "#2e3330",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
