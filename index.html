@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script src="config.js"></script>
-<script>window.MT_BUILD='1.0 · 880ccb'</script>
+<script>window.MT_BUILD='1.0 · ab1abb'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Permanent+Marker&display=swap">
 <style>
@@ -215,7 +215,8 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .pc{border:1.5px solid var(--chalk2);color:var(--chalk)}
 .clq{align-self:center;min-width:64px}
 .clq[data-l=st]{background:var(--chalk);border-color:var(--chalk);color:#232725}
-.kl>li.rsel{display:block;border:0;padding:6px 0 2px}.rsel .lab{display:block;margin-bottom:6px}
+.rpk{margin:2px 0 16px}.rpk .lab{margin-bottom:6px}
+.rpb{margin-top:12px;width:100%;justify-content:space-between;min-height:46px;font-weight:500}.rpb b{margin-right:auto;margin-left:-2px}.rpb .chev{width:18px;height:18px;flex:none}
 .clq[aria-pressed=true]{background:#f7c600;border-color:#f7c600;color:#232725}
 #ksort{margin:6px 0 12px}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
@@ -277,6 +278,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .sc .l1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc small{display:block;font-size:12px;margin-top:2px;color:#f7c600;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc:active{transform:scale(.98)}
+@media(max-width:350px){#ksort button,#krp button{font-size:13.5px;padding:0 4px}}
 @media(max-width:380px){.sc{gap:5px;padding:4px 6px 4px 4px}.sc.fz{padding-left:9px}.sc svg{width:30px;height:30px}.sc b{font-size:20px}.sc .xw{display:none}.sc small{font-size:11px;white-space:normal}}
 .vsw{display:flex;margin:0 0 14px}.vsw button{flex:1 1 0}
 .wk{display:flex;gap:4px;margin:2px 0 0}
@@ -350,6 +352,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 <section class="view" id="v-maersche" aria-label="Kreuzliste">
   <div class="tafel">
     <div class="hrow"><h2>Kreuzliste</h2><button class="ch" id="addm">+ Marsch</button></div>
+    <div class="rpk"><span class="lab">Repertoire fürs Mischeln</span><div class="seg" id="krp" role="group" aria-label="Repertoire fürs Mischeln"><button data-rp="jg">Junge Garde</button><button data-rp="st">Stamm (alle)</button></div></div>
     <div class="seg" id="ksort" role="group" aria-label="Sortierung"><button data-k="abc">Alphabetisch</button><button data-k="clique">Clique-Repertoire</button></div>
     <p class="mt">Alles mit einem Räppli im Kästchen kommt ins Mischeln. Tippe aufs Kästchen zum An- und Abkreuzen, auf den Namen zum Bearbeiten.</p>
     <div class="chips" id="qs" role="group" aria-label="Schnellauswahl"></div>
@@ -601,8 +604,8 @@ function renderMode(){document.querySelectorAll('#mode button').forEach(b=>b.set
 function refreshStage(){if(P.spin)return;if(ui.mode=='rp'){layoutField(cand(),false);if(P.cur)showBig(false)}else{if(!P.cur&&onCount())nextHelge();else renderHelge(false)}renderCtl();renderToday()}
 function renderCtl(spinning){const c=$('#ctl'),m=P.cur&&byId(P.cur),st=stats(),rp=ui.mode=='rp',n=onCount();
  if(spinning)c.innerHTML='<h2>Die Räppli wirbeln …</h2><p class="mt">Gleich liegt einer obenauf.</p>';
- else if(!n)c.innerHTML='<h2>Der Topf ist leer</h2><p class="mt">Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.</p><button class="bt" data-go="maersche">Zur Kreuzliste</button>';
- else if(!m)c.innerHTML=`<h2>${rp?'Bereit zum Mischeln?':'Bereit für den ersten Helge?'}</h2><p class="mt">${n} Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.</p><button class="bt go" id="go">${rp?'Neu mischeln':'Los geht’s'}</button>`;
+ else if(!n)c.innerHTML='<h2>Der Topf ist leer</h2><p class="mt">Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.</p><button class="bt" data-go="maersche">Zur Kreuzliste</button>'+rpBtn();
+ else if(!m)c.innerHTML=`<h2>${rp?'Bereit zum Mischeln?':'Bereit für den ersten Helge?'}</h2><p class="mt">${n} Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.</p><button class="bt go" id="go">${rp?'Neu mischeln':'Los geht’s'}</button>${rpBtn()}`;
  else{const vo=VO.filter(([k])=>m.vo.includes(k)).map(([,l])=>`<span>${l}</span>`).join(''),g=goalOf(m.id),parts=[];
   if(!rp)parts.push(esc(m.name));if(m.easy)parts.push('Einfacher Marsch');parts.push(st.last[m.id]?`zuletzt ${ago(st.last[m.id])} · ${st.cnt[m.id]}× gespielt`:'noch nie eingetragen');
   c.innerHTML=`<p class="mt"><b>${parts.join(' · ')}</b>${g?`<br><span class="${cdown(g)[1]?'late':''}">Auswendig bis ${fG.format(noon(g.d))} – ${cdown(g)[0]}</span>`:''}</p>${vo?`<div class="vo">${vo}</div>`:''}${m.note?`<p class="mt">${esc(m.note)}</p>`:''}
@@ -622,18 +625,15 @@ function kRow(m,st){const abc=ui.ksort=='abc';return`<li><button class="box" dat
 function renderList(){const st=stats(),qn=nrm($('#q').value.trim());kcount();
  document.querySelectorAll('#ksort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==ui.ksort));
  const ms=S.marches.filter(m=>!qn||nrm(m.name).includes(qn)).sort((a,b)=>COLL.compare(a.name,b.name));let h;
- if(!S.marches.length&&!qn)h=wReady()?`<li class="empty">Noch keine Märsche. Füge das Repertoire der Clique ein oder tippe auf «+&nbsp;Marsch».<span class="pre"><button class="ch" data-pre="jg">${RPN.jg}</button><button class="ch" data-pre="st">${RPN.st}</button></span></li>`:'<li class="empty">Deine Märsche werden geladen …</li>';
+ if(!S.marches.length&&!qn)h=wReady()?'<li class="empty">Noch keine Märsche. Tippe auf «+&nbsp;Marsch».</li>':'<li class="empty">Deine Märsche werden geladen …</li>';
  else if(!ms.length)h='<li class="empty">Keine Märsche gefunden.</li>';
  else if(ui.ksort=='clique'){const g={jg:[],st:[],'':[]};for(const m of ms)g[rpOf(m)].push(m);
-  const nr=S.marches.filter(m=>rpOf(m)).length,isJ=nr>0&&S.marches.every(m=>m.on===(rpOf(m)=='jg')),isS=!isJ&&nr>0&&S.marches.every(m=>m.on===!!rpOf(m)),miss=repMissing().length;
-  h=`<li class="rsel"><span class="lab">Ankreuzen fürs Mischeln</span><div class="seg" role="group" aria-label="Repertoire ankreuzen"><button data-rp="jg" aria-pressed="${isJ}">Junge Garde</button><button data-rp="st" aria-pressed="${isS}">Stamm (alle)</button></div></li>`
-   +(g.jg.length?'<li class="lt">Junge Garde</li>'+g.jg.map(m=>kRow(m,st)).join(''):'')
+  h=(g.jg.length?'<li class="lt">Junge Garde</li>'+g.jg.map(m=>kRow(m,st)).join(''):'')
    +(g.st.length?'<li class="lt">Stamm</li>'+g.st.map(m=>kRow(m,st)).join(''):'')
    +(!g.jg.length&&!g.st.length?'<li class="empty">Noch kein Marsch im Repertoire.</li>':'')
-   +(g[''].length?'<li class="lt">Weitere Märsche</li>'+g[''].map(m=>kRow(m,st)).join(''):'')
-   +(miss&&!qn&&wReady()?`<li class="empty rmiss">${miss} ${miss==1?'Marsch':'Märsche'} aus Junge Garde und Stamm ${miss==1?'fehlt':'fehlen'} noch in deiner Liste.<span class="pre"><button class="ch" data-rpadd="1">Einfügen</button></span></li>`:'')}
+   +(g[''].length?'<li class="lt">Weitere Märsche</li>'+g[''].map(m=>kRow(m,st)).join(''):'')}
  else{let lt='';h=ms.map(m=>{const L1=letter(m.name),hd=L1!=lt?`<li class="lt" aria-hidden="true">${esc(L1)}</li>`:'';lt=L1;return hd+kRow(m,st)}).join('')}
- $('#mlist').innerHTML=h;
+ $('#mlist').innerHTML=h;{const c=rpCur();document.querySelectorAll('#krp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rp==c))}
  $('#ef').innerHTML=EF.map(([v,l])=>`<button data-v="${v}" aria-pressed="${S.easyF==v}">${l}</button>`).join('')}
 
 /* ---------- Blatt (Details, Suche, Datum) ---------- */
@@ -644,8 +644,8 @@ function cleanNew(){const m=smode=='m'&&byId(sid);if(m&&!m.name.trim()){S.marche
 function openSheet(id,focus){cleanNew();smode='m';sid=id;delArm=false;renderSheet();showSheet();if(focus)setTimeout(()=>$('#sname')?.focus(),60)}
 function openSearch(){cleanNew();smode='s';sid=null;renderSheet();showSheet();setTimeout(()=>{const q=$('#sq');if(q){q.focus();q.select()}},60)}
 function openDate(d){cleanNew();smode='d';SD=d;sid=null;renderSheet();showSheet()}
-function closeSheet(){if(smode=='w'&&!ui.setup){ui.setup=1;saveUI()}cleanNew();sid=null;smode=null;$('#sheet').classList.remove('on');document.body.style.overflow='';renderAll()}
-function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?'Marsch suchen':smode=='d'?'Auswendig-Ziel eintragen':smode=='b'?'Sicherung':smode=='w'?'Willkommen':smode=='h'?'Hilfe':'Marsch bearbeiten');if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp()}
+function closeSheet(){if(smode=='w'&&!ui.setup){ui.setup=1;saveUI();if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!TOUR&&!sheetOn())tourStart()},500)}cleanNew();sid=null;smode=null;$('#sheet').classList.remove('on');document.body.style.overflow='';renderAll()}
+function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?'Marsch suchen':smode=='d'?'Auswendig-Ziel eintragen':smode=='b'?'Sicherung':smode=='w'?'Willkommen':smode=='h'?'Hilfe':smode=='r'?'Repertoire wählen':'Marsch bearbeiten');if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp();else if(smode=='r')renderRpick()}
 const shHead=t=>`<div class="grab"></div><div class="sh">${t}<button class="x" id="sx" aria-label="Schliessen">×</button></div>`;
 function renderMarch(){const m=byId(sid);if(!m)return closeSheet();const st=stats(),tot=S.marches.filter(x=>x.on).reduce((a,x)=>a+wt(x,st),0),ch=m.on&&tot?wt(m,st)/tot*100:0,g=goalOf(m.id);
  $('#pn').innerHTML=`${shHead(`<span class="mt" style="margin:0">Nr. ${m.no}</span>`)}
@@ -866,7 +866,7 @@ async function flush(){clearTimeout(flT);if(!db||!uid||!live||flushing||!dirty.s
  updSync()}
 function syncState(){if(!tried)return'wait';if(CFG&&!FB)return fbFail?'off':'wait';if(CFG&&!fbUser)return'anon';if(!db||syncErr=='ro')return'local';if(syncErr=='hard')return'err';if(!live)return slow?'off':'wait';if(syncErr=='soft')return'off';return dirty.size||flushing?'up':'ok'}
 const SYT={wait:'Verbinde …',up:'Speichert …',ok:'Gespeichert',off:'Offline, auf dem Gerät',local:'Auf dem Gerät',anon:'Nicht angemeldet',err:'Nur auf dem Gerät'};
-function updSync(){const s=syncState(),el=$('#sync');if(el){el.dataset.s=s;el.querySelector('span').textContent=SYT[s]}if(smode=='b')renderBStat();const d=$('#sdat');if(d)d.innerHTML=datTxt();if(nagOn()!==lastNag)renderStrip();const wr=wReady();if(wr!==wasR){wasR=wr;if(!S.marches.length)renderList()}maybeWelcome()}
+function updSync(){const s=syncState(),el=$('#sync');if(el){el.dataset.s=s;el.querySelector('span').textContent=SYT[s]}if(smode=='b')renderBStat();const d=$('#sdat');if(d)d.innerHTML=datTxt();if(nagOn()!==lastNag)renderStrip();const wr=wReady();if(wr!==wasR){wasR=wr;if(!(wr&&ensureRep())&&!S.marches.length)renderList()}maybeWelcome()}
 let wasR=false;
 function onSnap(snap){let ch=false;const seen=new Set();
  for(const doc of snap.docs){const x=doc.data();if(!x)continue;
@@ -880,7 +880,7 @@ function onSnap(snap){let ch=false;const seen=new Set();
   if(!seen.has('state')&&S.u>0)dirty.add('state');
   for(const ym in H)if(!seen.has('h-'+ym)&&(H[ym].e.length||Object.keys(H[ym].x||{}).length))dirty.add('h-'+ym);
   setTimeout(srvBackup,4000)}
- if(ch){saveLocal();if(lbDay!==TODAY())locBackup();renderAll();if(smode=='w'&&hasData()){ui.setup=1;saveUI();closeSheet()}if(sheetOn()){if(smode=='b'){renderBList();renderTrash()}else if((smode=='m'||smode=='d')&&!$('#pn').contains(document.activeElement))renderSheet()}}
+ if(ch){ensureRep(true);saveLocal();if(lbDay!==TODAY())locBackup();renderAll();if(smode=='w'&&hasData()){ui.setup=1;saveUI();closeSheet()}if(sheetOn()){if(smode=='b'){renderBList();renderTrash()}else if((smode=='m'||smode=='d')&&!$('#pn').contains(document.activeElement))renderSheet()}}
  if(dirty.size)schedFlush(400);else updSync()}
 function listen(){if(unsub){try{unsub()}catch(_){}unsub=null}const myDb=db;try{unsub=db.collection(`data/users/${uid}`).onSnapshot(onSnap,e=>{console.warn('Sync',e);if(db!==myDb)return;live=false;
   if(e&&['revoked','not_granted','invalid_argument','capability_disabled','quota_exceeded'].includes(e.code)){if(e.code=='quota_exceeded')syncErr='hard';else db=null;return updSync()}
@@ -946,7 +946,7 @@ async function acctDel(){const pw=($('#adpw')||{}).value||'',msg=$('#amsg2'),say
  catch(e){console.warn('Konto löschen',e);acBusy=false;acDel=false;db=d;uid=u;listen();renderBackup();const m=$('#amsg2');if(m)m.textContent='Das Löschen hat nicht geklappt. Deine Daten sind noch da. Versuch es mit Internet nochmals.';return}
  acBusy=false;acDel=false;wipeDev();toast('Dein Konto und alle Daten darin sind gelöscht.');openWelcome()}
 function wipeDev(){try{localStorage.removeItem(LK);localStorage.removeItem(LB)}catch(_){}
- S=fresh();H={};shS=clone(S);shH={};dirty.clear();P.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();renderAll()}
+ S=fresh();H={};shS=clone(S);shH={};dirty.clear();P.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
 async function authOut(){if(!live||dirty.size||flushing)return toast('Noch ist nicht alles hochgeladen. Warte, bis oben «Gespeichert» steht.');
  if(!acArm){acArm=true;return renderBackup()}acArm=false;
  try{await FB.Au.signOut(FB.auth)}catch(e){return toast('Abmelden hat nicht geklappt.')}
@@ -978,11 +978,11 @@ function privHtml(){const op=String(window.MT_BETREIBER||'').trim();
 let TOUR=null;
 function tourSteps(){const n=t=>`nav [data-t="${t}"]`,rp=ui.mode=='rp';return[
  {t:[rp?'#field':'#easel'],x:rp?'Das sind deine Märsche, als Räppli. Tippe ins Feld, dann mischelt die App einen Marsch für dich heraus.':'Hier liegt der gezogene Marsch wie auf einem Notenständer. Wisch nach oben, dann kommt der nächste.'},
- {t:['#ctl'],x:'Hier startest du das Mischeln und siehst den gezogenen Marsch. Hast du ihn gespielt, tippst du auf «Gespielt». Dann kommt er heute nicht mehr dran.'},
+ {t:['#ctl'],x:'Hier startest du das Mischeln. Hast du den Marsch gespielt, tippst du auf «Gespielt». Mit «Repertoire» wählst du Junge Garde oder Stamm.'},
  {t:['#mode'],x:'Räppli oder Helge: zwei Arten zu mischeln. Beim Helge kommt ein Marsch nach dem anderen, wie Karten.'},
  {t:['#strip'],x:'Links dein Streak: so viele Tage in Folge hast du geübt. Rechts siehst du, wie lange es noch bis zum Morgestraich dauert.'},
  {t:['#srch'],x:'Mit der Lupe findest du jeden Marsch und trägst ihn direkt als gespielt ein.'},
- {t:[n('maersche')],x:'In der Kreuzliste wählst du, welche Märsche ins Mischeln kommen, zum Beispiel nur Junge Garde oder auch den Stamm.'},
+ {t:[n('maersche')],x:'In der Kreuzliste stehen alle Märsche. Dort kreuzt du einzelne an oder ab und trägst eigene Märsche ein.'},
  {t:[n('kal'),n('lernen'),n('verlauf')],x:'Im Kalender setzt du Auswendig-Ziele, auf der Lernliste stehen neue Märsche, und im Verlauf siehst du, was du gespielt hast.'},
  {t:['#sync'],x:'Hier siehst du, ob alles gespeichert ist. Tippe darauf für Sicherungen'+(CFG?' und dein Konto.':'.')},
  {t:['#help'],x:'Hast du eine Frage? Hinter dem Fragezeichen findest du die Hilfe. Viel Spass beim Üben!'}]}
@@ -1013,7 +1013,7 @@ function openHelp(){cleanNew();smode='h';sid=null;renderSheet();showSheet()}
 function helpQs(){const op=String(window.MT_BETREIBER||'').trim(),SA=!!window.MT_STANDALONE;return[
  ['Wie funktioniert das Mischeln?','Die App zieht zufällig einen der angekreuzten Märsche. Lieblingsmärsche, Märsche zum Üben und solche mit einem Auswendig-Ziel kommen öfter dran, einfache seltener. Was du heute schon gespielt hast, kommt erst morgen wieder.'],
  ['Räppli oder Helge, was ist der Unterschied?','Beim Räppli liegen alle Märsche im Feld, ein Tippen mischelt einen heraus. Beim Helge kommt ein Marsch nach dem anderen, wie Karten, und für den nächsten wischst du nach oben. Gezogen wird bei beiden gleich.'],
- ['Wie wähle ich Junge Garde oder Stamm?','In der Kreuzliste oben auf «Clique-Repertoire» tippen, dann auf «Junge Garde» oder «Stamm (alle)». Dann sind genau diese Märsche angekreuzt.'],
+ ['Wie wähle ich Junge Garde oder Stamm?','Unter «Üben» auf «Repertoire» tippen, oder in der Kreuzliste ganz oben wählen. Alle '+REP.length+' Märsche sind immer in deiner Kreuzliste. Angekreuzt sind nur die vom gewählten Repertoire, deine eigenen Märsche bleiben, wie sie sind.'],
  ['Wie nehme ich einen Marsch dazu oder raus?','In der Kreuzliste aufs Kästchen tippen: Mit Räppli kommt der Marsch ins Mischeln, ohne nicht. Einen neuen Marsch legst du mit «+ Marsch» an.'],
  ['Ich habe ohne App geübt. Wie trage ich das ein?','Oben auf die Lupe tippen, den Namen eintippen und «+ Heute» wählen. Oder in der Kreuzliste den Marsch öffnen und «Heute gespielt» tippen.'],
  ['Falsch eingetragen. Wie mache ich das rückgängig?','Gleich danach in der Meldung unten auf «Rückgängig» tippen. Später im Verlauf den Tag öffnen und beim Eintrag auf × tippen.'],
@@ -1030,6 +1030,7 @@ function helpQs(){const op=String(window.MT_BETREIBER||'').trim(),SA=!!window.MT
 function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
  $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Hilfe</h2>')}
  <button class="bt go" id="htour">Einführung ansehen</button><p class="mt" style="margin:8px 2px 0">Zeigt dir in einer halben Minute, wo was ist.</p>
+ <button class="bt" data-rpick="1" style="margin-top:16px">Repertoire wählen</button><p class="mt" style="margin:8px 2px 0">Junge Garde oder Stamm: welche Märsche ins Mischeln kommen.</p>
  <span class="lab" style="display:block;margin-top:22px">Häufige Fragen</span>
  <div class="faq">${helpQs().map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
  ${op?`<p class="mt" style="margin:16px 2px 0">Weitere Fragen: ${esc(op)}</p>`:''}`}
@@ -1037,29 +1038,51 @@ function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
 /* ---------- Willkommen & Sicherungs-Erinnerung ---------- */
 function openWelcome(){smode='w';sid=null;renderSheet();showSheet()}
 function renderWelcome(){const ex=esc(REP.slice(0,3).map(x=>x[0]).join(', '));
- $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">Willkommen!</h2><p class="mt">Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle ${REP.length} Märsche von Junge Garde und Stamm kommen in deine Kreuzliste. Wo spielst du?</p>
+ $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">Willkommen!</h2><p class="mt">Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle ${REP.length} Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?</p>
  <button class="bt go" id="wjg" style="margin-top:6px">${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind die ${nJG} Märsche der Jungen Garde, zum Beispiel ${ex}.</p>
  <button class="bt go" id="wst" style="margin-top:16px">${RPN.st}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind alle ${REP.length} Märsche, auch die vom Stamm.</p>
- <p class="mt" style="margin:16px 2px 0">Umschalten geht jederzeit in der Kreuzliste unter «Clique-Repertoire». Weitere Märsche trägst du selbst ein.</p>
- <div class="fld" style="margin:10px 0 0"><button class="ch" id="wempty">Ohne Vorlage starten</button></div>
- ${CFG?'<div class="fld" style="margin-bottom:0"><button class="ch" id="wlogin">Ich habe schon ein Konto: anmelden</button></div>':''}
+ <p class="mt" style="margin:16px 2px 0">Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.</p>
+ ${CFG?'<div class="fld" style="margin:12px 0 0"><button class="ch" id="wlogin">Ich habe schon ein Konto: anmelden</button></div>':''}
  <p class="mt" style="margin:18px 2px 0">${db?'Deine Daten werden online und auf diesem Gerät gespeichert.':'Alles wird auf diesem Gerät gespeichert und funktioniert auch ohne Internet.'}</p>`}
-function usePre(k){if(!RPN[k])return;ui.setup=1;saveUI();if(smode=='w')closeSheet();if(S.marches.length)return;if(!wReady())return toast('Einen Moment, deine Daten laden noch.');
- S.marches=REP.map(([n,r,t],i)=>({id:'rp'+(i+1),no:i+1,name:n,fav:false,cl:r,lvl:0,easy:false,on:k=='st'||r=='jg',vo:[],note:PNT[t]||''}));
- if(S.next<=REP.length)S.next=REP.length+1;ui.ksort='clique';saveUI();saveS();renderAll();if(ui.tab=='ueben')refreshStage();toast(`${REP.length} Märsche eingefügt, ${onCount()} angekreuzt.`);if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!sheetOn())tourStart()},700)}
-/* Repertoire in bestehende Listen einfügen: gleiche Märsche (auch andere Schreibweise) werden erkannt */
+/* Repertoire: Junge Garde = nur JG angekreuzt, Stamm = alle. Eigene Märsche ausserhalb des Repertoires bleiben, wie sie sind */
+const rpTick=k=>{let n=0;for(const m of S.marches){const r=rpOf(m);if(!r)continue;const on=k=='st'||r=='jg';if(m.on!==on){m.on=on;n++}}return n};
+function rpCur(){const R=S.marches.filter(m=>rpOf(m));if(!R.length)return'';if(R.every(m=>m.on===(rpOf(m)=='jg')))return'jg';if(R.every(m=>m.on))return'st';return''}
+const RPL={jg:'Junge Garde',st:'Stamm','':'eigene Auswahl'};
+const rpBtn=()=>`<button class="ch rpb" data-rpick="1" aria-label="Repertoire wählen, jetzt: ${RPL[rpCur()]}">Repertoire: <b>${RPL[rpCur()]}</b>${ic.chev}</button>`;
+function usePre(k){if(!RPN[k])return;ui.setup=1;ui.ksort='clique';saveUI();if(smode=='w')closeSheet();if(!wReady())return toast('Einen Moment, deine Daten laden noch.');ensureRep(true);
+ if(rpTick(k))saveS();renderAll();if(ui.tab=='ueben')refreshStage();toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} Märsche angekreuzt.`);if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!sheetOn())tourStart()},700)}
+/* Das Repertoire ist immer in der Liste. Vorlage-Märsche tragen Zeitstempel 0: Jeder echte Eintrag (anderes Gerät, Konto, Sicherung) geht ihnen vor */
 const RPA={saggado:'saggodo',whisky:'whiskysoda',sambremeuse:'sambreetmeuse',snunnefirzli:'nunnefirzli',ohremygeli:'ohremyggeli'};
 const rk=s=>{const k=nrm(s).replace(/[^a-z0-9]/g,'');return RPA[k]||k};
-function repMissing(){const have=new Set(S.marches.map(m=>rk(m.name)));return REP.map((r,i)=>[r,i]).filter(([r,i])=>!have.has(rk(r[0]))&&!S.del['rp'+(i+1)])}
-function addRep(){if(!wReady())return toast('Einen Moment, deine Daten laden noch.');const have=new Map();for(const m of S.marches){const k=rk(m.name);if(!have.has(k))have.set(k,m)}
- let add=0,mk=0;REP.forEach(([n,r,t],i)=>{const m=have.get(rk(n));if(m){if(!rpOf(m)){m.cl=r;mk++}if(t&&!m.note.trim())m.note=PNT[t];return}
-  if(S.del['rp'+(i+1)])return;let id='rp'+(i+1);if(byId(id))id=nid('m');S.marches.push({id,no:S.next++,name:n,fav:false,cl:r,lvl:0,easy:false,on:false,vo:[],note:PNT[t]||''});add++});
- saveS();renderList();renderToday();toast(add?`${add} ${add==1?'Marsch':'Märsche'} eingefügt, noch nicht angekreuzt.`:'Alles schon da.')}
-function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));S.marches.forEach(m=>m.on=k=='jg'?rpOf(m)=='jg':rpOf(m)!='');saveS();renderList();renderToday();
- toast(`${k=='jg'?'Nur Junge Garde':'Junge Garde und Stamm'}: ${onCount()} angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday()})}
+const RPK=new Map(REP.map(r=>[rk(r[0]),r]));
+const pristine=m=>/^rp\d+$/.test(m.id)&&life(m)===0;
+function ensureRep(quiet){if(!wReady()||acBusy)return false;const empty=!S.marches.length,by=new Map();
+ for(const m of S.marches){const k=rk(m.name);by.set(k,(by.get(k)||0)+1)}
+ // 1) Vorlage-Marsch doppelt (derselbe Marsch ist schon unter anderer Nummer da, z. B. nach Anmeldung oder Sicherung): Vorlage weg
+ const drop=new Set(S.marches.filter(m=>pristine(m)&&by.get(rk(m.name))>1).map(m=>m.id));
+ if(drop.size){S.marches=S.marches.filter(m=>!drop.has(m.id));shS.marches=shS.marches.filter(m=>!drop.has(m.id));for(const id of drop)S.del[id]=Math.max(+S.del[id]||0,1)}
+ // 2) eigene Märsche, die zum Repertoire gehören, zuordnen (ausser du hast sie selbst auf «Keins» gestellt)
+ let tag=0;for(const m of S.marches){if(rpOf(m))continue;const r=RPK.get(rk(m.name));if(!r)continue;const t=m.ts||{};if((+t.cl||0)>(+t.name||0))continue;m.cl=r[1];tag++}
+ // 3) fehlende Märsche einfügen; in eine leere Liste mit Junge Garde angekreuzt, sonst nicht angekreuzt. Selbst gelöschte bleiben weg
+ const have=new Set(S.marches.map(m=>rk(m.name))),gone=new Set(S.trash.filter(t=>t.k=='m'&&!byId(t.it.id)).map(t=>rk(t.it.name)));let add=0;
+ REP.forEach(([n,r,t],i)=>{const id='rp'+(i+1);if(have.has(rk(n))||gone.has(rk(n))||byId(id)||S.del[id])return;
+  const m={id,no:empty?i+1:S.next++,name:n,fav:false,cl:r,lvl:0,easy:false,on:empty&&r=='jg',vo:[],note:PNT[t]||'',ts:Object.fromEntries(MF.map(f=>[f,0]))};
+  S.marches.push(m);shS.marches.push(clone(m));add++});
+ if(!drop.size&&!tag&&!add)return false;
+ if(empty&&add){S.next=Math.max(S.next,REP.length+1);ui.ksort='clique';saveUI()}
+ if(tag){preBak();stamp()}mark('state',700);
+ if(!quiet){renderAll();if(ui.tab=='ueben')refreshStage()}return true}
+function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));rpTick(k);saveS();renderList();renderToday();if(ui.tab=='ueben')refreshStage();
+ toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} Märsche angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday();if(ui.tab=='ueben')refreshStage()})}
+function openRpick(){smode='r';sid=null;renderSheet();showSheet()}
+function renderRpick(){const c=rpCur(),own=S.marches.some(m=>!rpOf(m));
+ $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Repertoire</h2>')}
+ <p class="mt">Alle ${REP.length} Märsche von Junge Garde und Stamm sind in deiner Kreuzliste. Wähle, welche davon ins Mischeln kommen.</p>
+ <button class="bt${c=='jg'?' go':''}" data-rp="jg" aria-pressed="${c=='jg'}" style="margin-top:6px">${c=='jg'?ic.check:''}${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind die ${nJG} Märsche der Jungen Garde.</p>
+ <button class="bt${c=='st'?' go':''}" data-rp="st" aria-pressed="${c=='st'}" style="margin-top:16px">${c=='st'?ic.check:''}${RPN.st}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind alle ${REP.length} Märsche, auch die vom Stamm.</p>
+ <p class="mt" style="margin:16px 2px 0">${c?'':'Im Moment hast du eine eigene Auswahl angekreuzt. '}${own?'Deine eigenen Märsche bleiben dabei, wie sie sind. ':''}Einzelne Märsche an- und abkreuzen kannst du in der Kreuzliste.</p>`}
 function welcomeClick(b){
  if(b.id=='wjg')usePre('jg');else if(b.id=='wst')usePre('st');
- else if(b.id=='wempty'){ui.setup=1;ui.tab='maersche';saveUI();closeSheet();renderAll();scrollTo(0,0);if(!ui.tour)setTimeout(()=>tourStart('maersche'),400);else toast('Tippe auf «+ Marsch» für deinen ersten Marsch.')}
  else if(b.id=='wlogin'){ui.setup=1;saveUI();openBackup();setTimeout(()=>{const e=$('#aem');if(e)e.focus()},80)}}
 /* Willkommen erst zeigen, wenn klar ist, dass es noch keine Daten gibt (sonst würde eine Vorlage in bestehende Daten gemischt) */
 let wT=0;const wReady=()=>tried&&(CFG?(!fbUser||live):(!db||live));
@@ -1094,7 +1117,7 @@ function restore(bS,bH){const s=migS(clone(bS));if(!s)return null;locBackup('vor
  for(const ym in isO(bH)?bH:{}){if(!/^\d{4}-\d{2}$/.test(ym))continue;const b=migH(clone(bH[ym]));if(!H[ym])H[ym]={u:0,e:[],x:{}};const have=new Set(H[ym].e.map(ek));let add=0;
   for(const e of b.e)if(!have.has(ek(e))){H[ym].e.push({t:e.t,m:e.m,n:e.n});add++}
   if(add){H[ym].e.sort((p,q)=>p.t-q.t);ne+=add;saveH(ym)}}
- renderAll();return{nm,nt,ne,nu}}
+ ensureRep(true);renderAll();return{nm,nt,ne,nu}}
 function trashL(){const seen=new Set(),out=[];S.trash.forEach((t,i)=>{const id=t.it.id;if(seen.has(id))return;seen.add(id);if(t.k=='m'?byId(id):S.todo.some(x=>x.id===id))return;out.push([t,i])});return out}
 function unTrash(i){const t=S.trash[i];if(!t)return null;
  if(t.k=='m'){if(!byId(t.it.id))S.marches.push(clone(t.it));for(const g of t.g||[])if(!S.goals.some(x=>x.id===g.id))S.goals.push(clone(g));S.marches.sort((p,q)=>(p.no||0)-(q.no||0))}
@@ -1134,7 +1157,8 @@ new ResizeObserver(()=>{const f=$('#field'),w=f.clientWidth;if(w&&Math.abs(w-las
   else{p.style.transition='transform .2s ease-out';p.style.transform='';setTimeout(()=>{p.style.transition=''},220)}};
  pd.addEventListener('pointerup',end);pd.addEventListener('pointercancel',end)}
 $('#ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=byId(P.cur);
- if(b.id=='go')next();
+ if(b.dataset.rpick)openRpick();
+ else if(b.id=='go')next();
  else if(b.id=='done')done();
  else if(b.id=='skip'){if(P.cur)P.skip.add(P.cur);next()}
  else if(m&&b.id=='cfav'){m.fav=!m.fav;saveS();renderCtl();renderList()}
@@ -1143,7 +1167,8 @@ $('#q').oninput=renderList;
 $('#ksort').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.ksort=b.dataset.k;saveUI();renderList()};
 $('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const prev=new Map(S.marches.map(m=>[m.id,m.on])),f=QS[+b.dataset.q][1];S.marches.forEach(m=>m.on=!!f(m));saveS();renderList();renderToday();
  toast(`${b.textContent}: ${onCount()} angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday()})};
-$('#mlist').onclick=e=>{const pr=e.target.closest('[data-pre]');if(pr)return usePre(pr.dataset.pre);const rs=e.target.closest('[data-rp]');if(rs)return rpSel(rs.dataset.rp);if(e.target.closest('[data-rpadd]'))return addRep();const bx=e.target.closest('.box');if(bx){const m=byId(bx.dataset.id);if(!m)return;m.on=!m.on;saveS();bx.setAttribute('aria-pressed',m.on);bx.innerHTML=boxSvg(m,true);kcount();renderToday();return}
+$('#krp').onclick=e=>{const b=e.target.closest('[data-rp]');if(b)rpSel(b.dataset.rp)};
+$('#mlist').onclick=e=>{const bx=e.target.closest('.box');if(bx){const m=byId(bx.dataset.id);if(!m)return;m.on=!m.on;saveS();bx.setAttribute('aria-pressed',m.on);bx.innerHTML=boxSvg(m,true);kcount();renderToday();return}
  const cq=e.target.closest('[data-cl]');if(cq){const m=byId(cq.dataset.cl);if(!m)return;const r=rpOf(m);m.cl=r=='jg'?'st':r=='st'?'':'jg';saveS();cq.outerHTML=clqBtn(m);kcount();return}
  const it=e.target.closest('.it');if(it)openSheet(it.dataset.id)};
 $('#ef').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.easyF=+b.dataset.v;saveS();renderList()};
@@ -1162,6 +1187,8 @@ pn.addEventListener('change',e=>{if(e.target.id=='bfile'){const f=e.target.files
  else if(id=='sgoal'){const v=e.target.value;if(v)setGoal(m.id,v);else{S.goals=S.goals.filter(g=>!(g.m===m.id&&!g.done));saveS()}renderMarch();renderCal()}});
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='sx')return closeSheet();
+ if(b.dataset.rpick)return openRpick();
+ if(smode=='r'){if(b.dataset.rp){const k=b.dataset.rp;closeSheet();rpSel(k)}return}
  if(smode=='w')return welcomeClick(b);
  if(smode=='h'){if(b.id=='htour'){closeSheet();setTimeout(()=>tourStart(),250)}return}
  if(smode=='b')return backupClick(b);
