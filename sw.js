@@ -1,7 +1,7 @@
 // Marschtrainer – Offline-Speicher (Service Worker)
 // Die App-Dateien werden auf dem Gerät zwischengespeichert, damit die App auch ohne Internet startet.
 // Deine Daten (Märsche, Verlauf) liegen nicht hier, sondern im Speicher der App.
-const V = 'marschtrainer-ab1abb7307';
+const V = 'marschtrainer-c965b632c9';
 const EXT = 'marschtrainer-ext';
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 

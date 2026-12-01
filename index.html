@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script src="config.js"></script>
-<script>window.MT_BUILD='1.0 · ab1abb'</script>
+<script>window.MT_BUILD='1.0 · c965b6'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Permanent+Marker&display=swap">
 <style>
@@ -186,6 +186,11 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .hr{display:flex;align-items:center;gap:6px;flex:none}
 .srch{flex:none;width:44px;height:44px;border:3px solid transparent;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(#323834,#252a27) padding-box,linear-gradient(135deg,#f3dcaa,#c99a55) border-box;box-shadow:0 3px 8px rgba(60,30,5,.35)}
 .srch svg{width:23px;height:23px}
+nav .ofb{display:none}body.off nav{grid-template-columns:repeat(3,minmax(0,1fr))}body.off nav button{display:none}body.off nav .ofb{display:flex}body.off nav button[aria-current=page] .ico{color:#2b2f2d}
+.wkl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.wkl>li{border:2px solid var(--line);border-radius:12px;padding:12px}.wkl>li.empty{border-style:dashed;color:var(--chalk2)}
+.wkh{display:flex;align-items:center;gap:10px}.wkh b{flex:1;font-size:19px;min-width:0;overflow-wrap:anywhere}.wkh .nr{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#fff,#f3f0e7 55%,#bcb5a2);color:#1d2433;font:700 17px Barlow,sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.wkl .lab{display:block;margin-top:10px}.wkl textarea.inp{min-height:76px;resize:vertical}
+.lgs{display:grid;gap:10px;margin-top:6px}.lgo{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:none;color:var(--chalk);min-height:64px}.lgo b{display:block;font-size:17px}.lgo small{display:block;margin-top:3px;color:var(--chalk2);font-size:14px}.lgo i{font-style:normal;font-weight:700;font-size:20px}.lgo.on{border-color:var(--chalk);background:rgba(255,255,255,.06)}
 .hlp span{font:700 25px/1 'Barlow Condensed',sans-serif;margin-top:-1px}
 .tour{position:fixed;inset:0;z-index:95;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tour .hole{position:fixed;left:0;top:0;width:0;height:0;border-radius:14px;box-shadow:0 0 0 200vmax rgba(24,14,4,.74);outline:3px solid #f7c600;outline-offset:2px;transition:left .32s,top .32s,width .32s,height .32s;pointer-events:none}
@@ -215,10 +220,12 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .pc{border:1.5px solid var(--chalk2);color:var(--chalk)}
 .clq{align-self:center;min-width:64px}
 .clq[data-l=st]{background:var(--chalk);border-color:var(--chalk);color:#232725}
-.rpk{margin:2px 0 16px}.rpk .lab{margin-bottom:6px}
-.rpb{margin-top:12px;width:100%;justify-content:space-between;min-height:46px;font-weight:500}.rpb b{margin-right:auto;margin-left:-2px}.rpb .chev{width:18px;height:18px;flex:none}
+.rpb{position:relative;margin-top:12px;width:100%;justify-content:space-between;min-height:46px;font-weight:500}.rpb b{margin-left:2px}.rpb .chev{transform:rotate(90deg)}
+.rpb select{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.rpb:focus-within{outline:2px solid var(--chalk);outline-offset:2px}
+.kl>li.rsel{display:block;border:0;padding:2px 0 6px}.kl>li.rsel .rpb{margin-top:0}
 .clq[aria-pressed=true]{background:#f7c600;border-color:#f7c600;color:#232725}
-#ksort{margin:6px 0 12px}
+#ksort,#wksel{margin:6px 0 12px}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
 .calhd .ch{width:46px;justify-content:center;font-size:26px;padding:0}
 .cm{text-align:center}
@@ -236,6 +243,8 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .cd.tdy .dn{color:#f7c600}
 .cd.late{border-color:#ff9086}
 .gl{list-style:none;margin:0;padding:0}
+.kchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}.kchips .ch,.kpick .ch{min-height:38px;font-size:14px;padding:0 11px;gap:7px}.kpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kd{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 0 1.5px rgba(0,0,0,.3)}.gn small .kd{width:9px;height:9px;margin-right:5px;vertical-align:0}
 .gr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1.5px dashed var(--line)}
 .gr.ok .gn{opacity:.6}
 .gn{flex:1;border:0;background:none;text-align:left;font-weight:600;font-size:17px;padding:4px 0;min-height:48px}
@@ -278,7 +287,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .sc .l1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc small{display:block;font-size:12px;margin-top:2px;color:#f7c600;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc:active{transform:scale(.98)}
-@media(max-width:350px){#ksort button,#krp button{font-size:13.5px;padding:0 4px}}
+@media(max-width:350px){#ksort button{font-size:13.5px;padding:0 4px}}
 @media(max-width:380px){.sc{gap:5px;padding:4px 6px 4px 4px}.sc.fz{padding-left:9px}.sc svg{width:30px;height:30px}.sc b{font-size:20px}.sc .xw{display:none}.sc small{font-size:11px;white-space:normal}}
 .vsw{display:flex;margin:0 0 14px}.vsw button{flex:1 1 0}
 .wk{display:flex;gap:4px;margin:2px 0 0}
@@ -328,9 +337,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 </head>
 <body>
 <div class="bg"><div class="deco" id="deco"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="ppg" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f0e7"/><stop offset="1" stop-color="#bcb5a2"/></radialGradient></defs></svg>
 <header class="top">
   <div><div class="title">Marschtrainer</div><button class="sync" id="sync" data-s="wait" aria-label="Speicherstand und Sicherung"><i></i><span>Verbinde …</span></button></div>
-  <div class="hr"><div class="modes" id="mode" role="group" aria-label="Übungsart"><button data-m="rp">Räppli</button><button data-m="helge">Helge</button></div><button class="srch" id="srch" aria-label="Marsch suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="srch hlp" id="help" aria-label="Hilfe und Einführung"><span aria-hidden="true">?</span></button></div>
+  <div class="hr"><div class="modes" id="mode" role="group" aria-label="Übungsart"><button data-m="rp">Räppli</button><button data-m="helge">Helge</button></div><button class="srch" id="srch" aria-label="Marsch suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="srch hlp" id="help" aria-label="Hilfe und Einführung"><span aria-hidden="true">?</span></button><button class="srch" id="lang" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 </header>
 <main>
 <section class="view" id="v-ueben" aria-label="Üben">
@@ -352,7 +362,6 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 <section class="view" id="v-maersche" aria-label="Kreuzliste">
   <div class="tafel">
     <div class="hrow"><h2>Kreuzliste</h2><button class="ch" id="addm">+ Marsch</button></div>
-    <div class="rpk"><span class="lab">Repertoire fürs Mischeln</span><div class="seg" id="krp" role="group" aria-label="Repertoire fürs Mischeln"><button data-rp="jg">Junge Garde</button><button data-rp="st">Stamm (alle)</button></div></div>
     <div class="seg" id="ksort" role="group" aria-label="Sortierung"><button data-k="abc">Alphabetisch</button><button data-k="clique">Clique-Repertoire</button></div>
     <p class="mt">Alles mit einem Räppli im Kästchen kommt ins Mischeln. Tippe aufs Kästchen zum An- und Abkreuzen, auf den Namen zum Bearbeiten.</p>
     <div class="chips" id="qs" role="group" aria-label="Schnellauswahl"></div>
@@ -363,13 +372,14 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
   <div class="tafel">
     <h3>Einfache Märsche beim Mischeln</h3>
     <div class="seg" id="ef" role="group" aria-label="Häufigkeit einfache Märsche"></div>
-    <p class="mt" style="margin:12px 0 0">So wird gewichtet: Favoriten ×2,5 · Nochmals üben ×2 · Stark üben ×3,5 · über zwei Wochen nicht gespielt ×1,4 · Auswendig-Ziel in den nächsten 3 Wochen ×2, überfällig ×2,5 · gestern gespielt nur halb so oft. Was du heute schon gespielt hast, kommt erst morgen wieder.</p>
+    <p class="mt" style="margin:12px 0 0">So wird gewichtet: Favoriten ×2,5 · Nochmals üben ×2 · Stark üben ×3,5 · über zwei Wochen nicht gespielt ×1,4 · Auswendig-Ziel in den nächsten 3 Wochen ×2, überfällig ×2,5 (Kalender Fasnacht ×2,5 und ×3, schon vorher ×1,2 · Will ich lernen ×1,5 und ×1,8) · gestern gespielt nur halb so oft. Was du heute schon gespielt hast, kommt erst morgen wieder.</p>
   </div>
 </section>
 
 <section class="view" id="v-kal" aria-label="Auswendig-Kalender">
   <div class="tafel">
     <h2>Auswendig-Kalender</h2><p class="mt">Tippe auf ein Datum und wähle den Marsch, den du bis dann auswendig können musst.</p>
+    <div class="kchips" id="kchips" role="group" aria-label="Welche Kalender zeigen"></div>
     <div class="calhd"><button class="ch" id="cprev" aria-label="Vorheriger Monat">‹</button><div class="cm"><b id="cmon"></b><button class="lnk" id="ctoday">Heute</button></div><button class="ch" id="cnext" aria-label="Nächster Monat">›</button></div>
     <div class="cal" id="cal"></div>
   </div>
@@ -384,6 +394,16 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
     <h2>Lernliste</h2><p class="mt" id="tcount"></p>
     <form class="add" id="tform"><input class="inp" id="tin" placeholder="Welchen Marsch willst du lernen?" aria-label="Marsch zur Lernliste hinzufügen" autocomplete="off"><button class="bt go">Dazu</button></form>
     <ul class="tl" id="tlist"></ul>
+  </div>
+</section>
+
+<section class="view" id="v-wk" aria-label="Wettkampfmärsche">
+  <div class="tafel">
+    <h2>Wettkampfmärsche</h2>
+    <div class="seg" id="wksel" role="group" aria-label="Offizielles für Junge oder Alte"><button data-k="j">Junge</button><button data-k="a">Alte</button></div>
+    <p class="mt" id="wkinfo"></p>
+    <ol class="wkl" id="wkl"></ol>
+    <div id="wkadd"></div>
   </div>
 </section>
 
@@ -406,42 +426,51 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
   <button data-t="kal"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="2.1" fill="currentColor"/></svg>Kalender</button>
   <button data-t="lernen"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h12a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18.5a2 2 0 0 1 2-2h12M9 8h6M9 11.5h4"/></svg>Lernliste</button>
   <button data-t="verlauf"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path d="M12 11v3.5l2.3 1.4"/></svg>Verlauf</button>
+  <button data-t="losen" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M4.6 9.6c4.6 2.4 10.2 2.4 14.8 0"/><circle cx="9" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>Löseln</button>
+  <button data-t="wk" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.5l3.6 7.3M17 2.5l-3.6 7.3"/><circle cx="12" cy="15.5" r="5.8"/><path d="M12 12.6l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z" fill="currentColor" stroke="none"/></svg>Märsche</button>
+  <button data-t="einsp" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5L20.5 5.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M6.6 16.1l1.6 2M15.4 9.4l1.6 2" stroke="#222624" stroke-width="1.2"/><g fill="#222624"><circle cx="9.3" cy="14.1" r=".95"/><circle cx="11.5" cy="12.4" r=".95"/><circle cx="13.7" cy="10.7" r=".95"/></g><path d="M18 2.5q2 1 1.5 3M21 3.5q1.5 1.5 0 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Einspielen</button>
 </nav>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+/* ---------- Sprache: wird pro Gerät gespeichert. Übersetzt ist nur, was in der Tabelle steht, der Rest bleibt Hochdeutsch ---------- */
+const LNK='marschtrainer-lang',LANG=(()=>{try{return localStorage.getItem(LNK)=='bs'?'bs':'de'}catch(e){return'de'}})();
+const L10N=LANG=='bs'?{"Morgen": "Morn", "um 4 isch Morgestraich!": "am 4i isch Morgestraich!", "neuer Rekord!": "neye Rekord!", "heute geübt ✓": "hitt güebt ✓", "heute noch üben!": "hitt no yyebe!", "leg heute los!": "leg hitt los!", "in Folge": "in Folg!", "Ziele": "Ziel", "Zeit für eine Sicherung.": "Zyt fyr e Sicherig.", "Letzte Datei:": "Letschti Datei:", "Du hast noch nie eine Datei gespeichert.": "Du hesch no nie e Datei gspeicheret.", "Speichern": "Speichere", "Kein Räppli im Topf": "Kaini Räppli im Sagg", "Nach oben wischen für den nächsten Helge": "Nach oobe wüsche fyr die neggsti Helge", "Alles aus dem Topf kam heute schon dran – jetzt geht es von vorne los.": "Alles vom Sagg isch hitt scho draachoo- jetzt fohts vo vorne aa!", "Bereit?": "Baraad?", "Topf leer": "Sagg leer", "zuletzt": "z'letscht", "noch nie gespielt": "no nie gspielt", "auswendig bis": "uswändig bis", "nicht angekreuzt": "nid aagryzlet", "Die Räppli wirbeln …": "D'Räppli flattere duur d'Luft …", "Gleich liegt einer obenauf.": "Glii kunnt eins.", "Der Topf ist leer": "Dr Sagg isch leer", "Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.": "Gryz in de Gryzlilischte aa, welli Märsch in sagg sötte.", "Zur Kreuzliste": "Zur Gryzlilischte", "Bereit zum Mischeln?": "Baraad zem Mischle?", "Bereit für den ersten Helge?": "Baraad fyr die erschti Helge?", "Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.": "Märsch im Sagg. Lieblings-Märsch, Yyebigsmärsch und Uswändig-Ziel kömme öfters, die aifachere sältener.", "Neu mischeln": "Ney mischle", "Los geht’s": "Los gohts", "Einfacher Marsch": "Aifache Marsch", "× gespielt": "× gspielt", "noch nie eingetragen": "No nie yytrage", "Gespielt": "Gspielt", "Nächster Helge": "Neggsti Helge", "Märsche": "Märsch", "Heute noch nichts gespielt": "Hitt no nyt gspielt", "im Topf ·": "im Sagg ·", "» eingetragen": "» yytrage", "Kreuzliste": "Gryzlilischte", "Alles mit einem Räppli im Kästchen kommt ins Mischeln. Tippe aufs Kästchen zum An- und Abkreuzen, auf den Namen zum Bearbeiten.": "Alli mit emene Räppli im Kästli kömme ins Mischle. Tipp uf e Kästli zem Aa- und Abgryzle.", "Marsch suchen …": "Marsch sueche …", "Einfache Märsche beim Mischeln": "Aifachi Märsch bim Mischle", "So wird gewichtet: Favoriten ×2,5 · Nochmals üben ×2 · Stark üben ×3,5 · über zwei Wochen nicht gespielt ×1,4 · Auswendig-Ziel in den nächsten 3 Wochen ×2, überfällig ×2,5 (Kalender Fasnacht ×2,5 und ×3, schon vorher ×1,2 · Will ich lernen ×1,5 und ×1,8) · gestern gespielt nur halb so oft. Was du heute schon gespielt hast, kommt erst morgen wieder.": "So wird gwichtet: Lieblings-Märsch x2.5, Nomol yyebe x2, stark yyebe x3.5, über zwei Wuche nid gspielt x1.4, Uswändig-Ziel in de neggste 3 Wuche x2, überfellig x2.5. Geschtert gspielti Märsch kenne nur halb so oft draachoo. Was du hitt scho gspielt hesch, ka erst morn wider koo.", "Alle": "Alli", "Keine": "Kaini", "Nur Junge Garde": "Nur Jungi Garde", "Junge Garde + Stamm": "Jungi Garde + Stamm", "Ohne einfache": "Ooni die aifache", "Nur Favoriten": "Nur d'Lieblings", "Nur zu üben": "Nur zem yyebe", "Selten": "Sälte", "Sehr selten": "Sehr sälte", "angekreuzt": "aagryzlet", "kein Repertoire": "kai Repetoire", "Ohne Namen": "Ooni Name", "Deine Märsche werden geladen …": "Dini Märsch wärde glaade …", "Keine Märsche gefunden.": "Kaini Märsch gfunde.", "Stamm (alle)": "Stamm (alli)", "Noch kein Marsch im Repertoire.": "No kai Marsch im Repetoire.", "Weitere Märsche": "Witeri Märsch", "Märsche angekreuzt": "Märsch aagryzlet", "eigene Auswahl": "eigeni Uswahl", "Junge Garde": "Jungi Garde", "Pfeifermarsch": "Pfyffermarsch", "Trommelmarsch": "Drummelmarsch", "Nochmals": "Nomol", "Stark üben": "Stark yyebe", "Marsch suchen": "Marsch sueche", "Auswendig-Ziel eintragen": "Uswändig-Ziel yytrage", "Sicherung": "Sicherig", "Willkommen": "Willkomme", "Marsch bearbeiten": "Marsch bearbeite", "Name des Marsches": "Name vom Marsch", "Angekreuzt": "Aagryzlet", "kommt beim Mischeln dran": "kunnt draa bim Mischle", "kommt nicht ins Mischeln": "kunnt nid draa bim Mischle", "Repertoire der Clique": "Repetoire vo de Clique", "Übungsstand": "Yyebigsstand", "Auswendig können bis": "Uswändig könne bis", "Kann ich ✓": "Ka yych ✓", "Lieblingsmarsch": "Lieblings-Marsch", "Als Lieblingsmarsch markieren": "Als Lieblings-Marsch markiere", "Stimmen, die du kannst": "Stimme, wo du kasch", "Notiz – z. B. weitere Stimmen, Tempo, heikle Stellen": "Notize zem Marsch", "kommt beim Mischeln seltener": "kunnt bim Mischle sältener", "× gespielt · zuletzt": "× gspielt · z'letscht", "Noch nie gespielt": "No nie gspielt", "· Chance im ganzen Topf:": "· Chance im ganze Sagg:", "Jetzt üben": "Jetzt yyebe", "Heute gespielt": "Hitt gspielt", "Wirklich löschen? Nochmals tippen": "Wirkligg lösche?", "Marsch löschen": "Marsch lösche", "Name eintippen, z. B. «fritz» …": "Name yytippe …", "Zuletzt gespielt": "Z'letscht gspielt", "+ Heute": "+ Hitt", "Tippe ein paar Buchstaben – passende Märsche erscheinen sofort.": "Tipp e paar Buechstabe- die Passende Märsch kömme sofort.", "Kein Marsch mit diesem Namen.": "Kai Marsch mit däm Name.", "» auf die Lernliste": "» uf d'Lernlischte", "Als neuen Marsch anlegen": "Als neye Marsch aalege", "Auswendig-Kalender": "Uswändig Kaländer", "Tippe auf ein Datum und wähle den Marsch, den du bis dann auswendig können musst.": "Tipp uf e Datum und wähl dä Marsch, wo du bis denn muesch uswändig könne.", "Heute": "Hitt", "Überblick": "Überbligg", "kann ich auswendig ✓": "ka yych uswändig ✓", "noch": "no", "Tage": "Täg", "morgen!": "morn!", "heute!": "hitt!", "Geschafft ✓": "Gschafft!", "Kann ich": "Ka yych", "Dieser Tag ist schon vorbei.": "Dä Tag isch scho verbii.", "Für diesen Tag ist noch nichts eingetragen.": "Fyr dä Tag isch no nyt yytrage.", "Marsch eintragen": "Marsch yytrage", "Vorschläge: zum Üben markiert": "Vorschläg: zem Yyebe markiert", "Eintragen": "Yytrage", "noch auswendig zu lernen": "no uswändig lerne", "Noch keine Ziele. Tippe oben auf ein Datum und wähle einen Marsch.": "No kaini Ziel, Tipp oobe uf e Datum und wähl e Marsch.", "Geschafft (": "Gschafft (", "» kannst du auswendig – super!": "» kasch du uswändig-scheen!!", "Ziel für «": "Ziel fyr «", "» entfernt": "» entfärnt", "Keiner": "Kaine", "Ohne Kalender": "Ooni Kaländer", "In diesem Kalender ist nichts offen.": "In döm Kaländer isch nyt offe.", "Lernliste": "Lernlischte", "Welchen Marsch willst du lernen?": "Welle Marsch willsch du lerne?", "Dazu": "Dezue", ", die du noch lernen willst.": ", welli du no lerne willsch.", "Märsche, die du noch lernen willst.": "Märsch, wo du no lerne willsch.", "Am Lernen": "Am lerne", "Noch nicht angefangen": "No nid aagfange", "Kann ich → Kreuzliste": "Ka yych → Gryzlilischte", "Noch nichts auf der Liste. Schreib oben einen Marsch hinein, den du lernen willst.": "No nyt isch uf dr Lischte. Schrieb e Marsch iine, wo du lerne willsch.", "Tippe auf einen Ordner, um die Märsche dieses Tages zu sehen.": "Tipp uf e Ordner, um d'Märsch vo däm Tag z'gseh.", "Gestern": "Geschtert", "Noch nichts gespielt. Sobald du beim Üben auf «Gespielt» tippst, landet der Marsch hier – in einem Ordner pro Tag.": "No nyt gspielt- Sobald du bim Yyebe uf «Gspielt» klickt hesch, landet dä Marsch do- in einem Ordner pro Tag.", "nicht geübt": "nid güebt.", "Tippe auf einen Tag.": "Tipp uf e Tag.", ", heute noch offen": ", hitt no offe", "Rekord: Tage am Stück": "Rekord: Täg am Stück!", "Märsche diese Woche, an": "Märsch die Wuche, am", "Märsche total": "Märsch total", ", seit": ", syt em", "Diese Woche": "Die Wuche", "Übungstage": "Yyebigstäg", "Die letzten 12 Wochen. Jedes Räppli ist ein Tag, an dem du geübt hast, je heller, desto mehr Märsche.": "Die letschte 12 Wuche. Jedes Räppli isch e Tag, a däm du güebt hesch, je heller, desto meh Märsch.", "5+ Märsche": "5+ Märsch", "Märsche pro Woche": "Märsch pro Wuche", "Woche ab": "Wuche ab", "Am meisten gespielt": "Am meischte gspielt", "Noch nichts gespielt.": "No nyt gspielt.", "Lange nicht mehr gespielt": "Lang nümme gspielt", "Aus dem Topf, am längsten her zuerst.": "Us em Sagg, am längste här zerst.", "Kein Marsch angekreuzt.": "Kai Marsch aagryzlet.", "Auswendig-Ziele:": "Uswändig-Ziel:", "geschafft ·": "gschafft ·", "Bis zum Morgestraich noch": "Bis zem Morgestraich no", "offen.": "offe.", "Deine Daten": "Dini Date", "Alles gespeichert, auf dem Gerät und in deinem Konto. Jeden Tag entsteht automatisch eine Sicherung.": "Alles gspeicheret, uf däm Grät und in dim Konto. Jede Tag entstoht automatisch e Sicherig.", "Gespeichert": "Gspeicheret", "Willkommen!": "Willkomme!", "Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle": "Dr Marschtrainer hilft dir bim Yyebe vo dine Märsch. Alli", "Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?": "Märsch vo de Junge Garde und vom Stamm sin scho in dinere Gryzlilischte. Wo spielsch du?", "Angekreuzt sind die": "Aagryzlet sin d'", "Märsche der Jungen Garde, zum Beispiel": "Märsch vo de Junge Garde, zem Bispiel", "Angekreuzt sind alle": "Aagryzlet sin alli", "Märsche, auch die vom Stamm.": "Märsch, au die vom Stamm.", "Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.": "Umschalte goht jederzyt mit em Knopf «Repetoire». Witeri Märsch kasch du säber yytrage.", "Märsche angekreuzt.": "Märsch aagryzlet.", "Tippe auf «+ Marsch» für deinen ersten Marsch.": "Tipp uf «+ Marsch» fyr di erschti Marsch.", "Kalender": "Kaländer", "Neu löseln": "Ney lösle", "Beim Einspielen kommen deine angekreuzten Lieblingsmärsche dran. Wettkampfmärsche sind nicht dabei.": "Bim yyspiele kömme dini aagryzlete Lieblings-Märsch draa. Wettkampf-Märsch sin nid debii.", "Bereit zum Einspielen?": "Baraad zem yyspiele?", "Lieblingsmärsche": "Lieblings-Märsch", "im Topf, ohne deine Wettkampfmärsche.": "im Sagg, ooni dini Wettkampf-Märsch.", "Die Kugeln rollen …": "D'Bäll rolle...", "Gleich ist eine gezogen.": "Glii hesch eine zooge.", "Zu den Märschen": "Zu de Märsch", "Bereit zum Löseln?": "Baraad zem Lösle?", "in der Lostrommel. Jeder kann drankommen, wie beim Offiziellen.": "im Offizielle-Säggli. Jede ka draachoo, wie bim Offizielle.", "Entfernen": "Entfärne", "Notizen": "Notize", "z. B. Einsatz, heikle Stellen, wo atmen": "z.B Intepretation, Värs wo no verbesserigspotenzial hän", "Noch keine Wettkampfmärsche.": "No kaini Wettkampf-Märsch.", "Marsch dazunehmen (": "Marsch dezuenäh (", "Name eintippen …": "Name yytippe ...", "» als neuen Marsch anlegen": "» als neye Marsch aalege", "kommt auch in die Kreuzliste, nicht angekreuzt": "kunnt au in d'Gryzlilischte, nid aagryzlet", "» angelegt und als Wettkampfmarsch eingetragen": "» hinterleggt und als Wettkampf-Marsch yytrage", "» ist jetzt ein Wettkampfmarsch": "» isch jetzt e Wettkampf-Marsch", "Offizielles": "Offiziells", "Offiziellen-Modus beenden": "Offizielle-Modus beände", "In den Offiziellen-Modus wechseln": "In dr Offizielle-Modus wächsle", "Zurück zum normalen Marschtrainer. Deine Wettkampfmärsche bleiben gespeichert.": "Zrugg zem normale Marschtrainer. Dini Wettkampf-Date blibe gspeicheret.", "Löseln, Wettkampfmärsche und Einspielen: alles fürs Offizielle.": "Lösle, Wettkampf-Märsch und yyspiele: Alles fyrs Offizielle.", "Offizieller Modus ist an. Beim Zahnrad schaltest du ihn wieder aus.": "Dr Offizielle-Modus isch aa. Bim Zahnrad schaltisch du ihn wider us.", "Zurück im normalen Marschtrainer.": "Zrugg zem normale Marschtrainer.", "» ist kein Wettkampfmarsch mehr": "» isch kai Wettkampf-Marsch me.", "Junge": "Jungi", "Alte": "Alti", "Jungen": "Jungi", "Alten": "Alti", "Auswendig bis": "Uswändig bis zem", "Trag unter «Märsche» deine": "Träg unter «Märsch» dini", "Wettkampfmärsche ein. Beim Löseln wird einer davon ausgelost.": "Wettkampf-Märsch yy. Bim Lösle wird eine devo usglööslet.", "Bei den": "Bi de", "sind es": "sin es", ", es fehlen noch": ", es fähle no", "Märsche ergänzen": "Märsch ergänze", "gespielt": "gspielt", "Wettkampfmärschen": "Wettkampf-Märsch", "gibst du": "gisch du", "Märsche an. Beim Löseln wird einer davon ausgelost, beim Einspielen sind sie nicht dabei.": "Märsch aa. Bim Lösle wird eine devo usglööslet, bim yyspiele sin die nid debii.", "Wettkampfmärsche sind eingetragen. Zum Wechseln zuerst einen entfernen.": "Wettkampf-Märsch sin yytrage. Zem wächsle bitte zerst eine entfärne.", "Junge Garde ·": "Jungi Garde ·", "Zuletzt hochgeladen um": "Z'letscht hochglade um", "Betrieben von:": "Betriebe vo:", "Montag": "Mäntig", "Dienstag": "Zystig", "Mittwoch": "Mittwuch", "Donnerstag": "Donnstig", "Freitag": "Frytig", "Samstag": "Samstig", "Sonntag": "Sunntig", "Januar": "Jänner", "März": "Merz", "August": "Auguscht", "September": "Septämber", "November": "Novämber", "Dezember": "Dezämber"}:{},TX=s=>L10N[s]||s;
+if(LANG=='bs'){document.documentElement.lang='gsw';const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ for(let n;(n=w.nextNode());){const p=n.parentNode&&n.parentNode.nodeName;if(p=='SCRIPT'||p=='STYLE')continue;const t=n.nodeValue.trim();if(t&&L10N[t])n.nodeValue=n.nodeValue.replace(t,L10N[t])}
+ document.querySelectorAll('[placeholder],[title]').forEach(e=>{for(const a of['placeholder','title']){const v=(e.getAttribute(a)||'').trim();if(L10N[v])e.setAttribute(a,L10N[v])}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF=[["Spitzbueb","12"],["Arabi","1"],["Basler Dybli","123"],["Ryslaifer","1"],["10 Värs","1"],["Saggado","1"],["Dudelsagg","1"],["Gluggsi","1"],["Wettstaimarsch","Z"],["Läggerli","1"],["Die Alte","1"],["Glopfgaischt","3"],["Route Symfonie","2"],["Whisky","1"],["Unggle Sam","12Z"],["Sambre Meuse","1"],["Calvados","2"],["Ueli","1"],["Yankee","2"],["Pinoccio","1"],["Rhysprung","1"],["Gässler","1"],["S’Nunnefirzli","1"],["Fyyrvogel","1"],["Hanswurst","1"],["Rossbolle","1"],["Naarebaschi","1"],["Dr Verhäxt","1"],["Retraite","1"],["Dr Keenig","1"],["Luuser","1"],["Fritzli","1"],["Apollo","1"],["Zigünere","1"],["Fischmärt","1"],["Rossignol","1"],["Altfrangg","1"],["Naareschiff","1"],["Synkopia","1"],["Mètzgede","1"],["Dr Seibi","1"],["Olaf & Olivia","1"],["Balconia","1"],["Lumpesammler","1"],["Hummer","1"]];
 const VO=[['1','1. Stimme'],['2','2. Stimme'],['3','3. Stimme'],['Z','Zierstimme']];
-const LVS=['Sitzt','Nochmals','Stark üben'];
+const LVS=['Sitzt',TX("Nochmals"),TX("Stark üben")];
 /* Repertoire der Clique: jg = Junge Garde, st = nur Stamm (der Stamm spielt alle). P = Pfeifermarsch, T = Trommelmarsch */
 const REP=[["Spitzbueb","jg"],["Arabi","jg"],["Basler Dybli","jg"],["Ryslaifer","jg"],["10 Värs","jg"],["Saggodo","jg"],["Dudelsagg","jg"],["Gluggsi","jg"],["Wettstaimarsch","jg"],["Läggerli","jg"],["Die Alte","jg"],["Glopfgaischt","jg"],["Route-Symfonie","jg"],["Whisky Soda","jg"],["Unggle Sam","jg"],["Sambre et Meuse","jg"],["Calvados","jg","P"],["Altfrangg","jg"],
  ["Auprès de ma Blonde","st"],["Basler Festspiel Märsch","st"],["Basler Marsch","st"],["Faschtewaije","st","T"],["Festival Marsch","st"],["Fischmärt","st"],["Mätzli","st","T"],["Neye Glaibasler","st"],["Nunne-Firzli","st"],["Ohremyggeli","st"],["Pfeifer-Retraite","st"],["Pfyffergruess","st"],["Pumperniggel","st","T"],["Rhysprung","st","P"],["Rossignol","st"],["Ueli","st","T"],["3. Värs","st"],["Yankee","st"],["z'Basel","st"]];
-const RPN={jg:'Junge Garde',st:'Stamm'},PNT={P:'Pfeifermarsch',T:'Trommelmarsch'};
+const RPN={jg:TX("Junge Garde"),st:'Stamm'},PNT={P:TX("Pfeifermarsch"),T:TX("Trommelmarsch")};
 const JGN=new Set(REP.filter(r=>r[1]=='jg').map(r=>r[0])),nJG=JGN.size;
 const rpOf=m=>m.cl===true||m.cl==='jg'?'jg':m.cl==='st'?'st':'';
 /* früher war «cl» nur ja/nein: ja = Junge Garde (bei der Stamm-Vorlage vom 30.11. je nach Marsch) */
 const rpMig=m=>m.cl===true?(/^st\d+$/.test(m.id)&&!JGN.has(m.name)?'st':'jg'):m.cl==='jg'||m.cl==='st'?m.cl:'';
-const fresh=()=>({u:0,next:1,easyF:.35,ts:{},del:{},trash:[],todo:[],goals:[],marches:[]});
+const fresh=()=>({u:0,next:1,easyF:.35,ts:{},del:{},trash:[],todo:[],goals:[],comp:[],ok:'j',marches:[]});
 const LK='marschtrainer-v1',UK='marschtrainer-ui',LB='marschtrainer-bak';
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const lset=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}};
 
 /* ---------- Datenmodell: jedes Feld trägt einen Zeitstempel, damit beim Zusammenführen nie etwas überschrieben wird ---------- */
-const MF=['name','no','fav','cl','lvl','easy','on','vo','note'],TF=['name','st'],GF=['m','d','done'];
+const MF=['name','no','fav','cl','lvl','easy','on','vo','note'],TF=['name','st'],GF=['m','d','done','k'],CF=['m','tempo','note','k'];
 const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const tv=v=>JSON.stringify(v===undefined?null:v);
 const nid=p=>p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);
 const isO=o=>!!o&&typeof o=='object'&&!Array.isArray(o);
 const ek=e=>e.t+'|'+e.m;
 function migS(s){if(!isO(s)||!Array.isArray(s.marches))return null;const b=+s.u||0;s.u=b;
- s.todo=Array.isArray(s.todo)?s.todo:[];s.goals=Array.isArray(s.goals)?s.goals:[];
+ s.todo=Array.isArray(s.todo)?s.todo:[];s.goals=Array.isArray(s.goals)?s.goals:[];s.comp=Array.isArray(s.comp)?s.comp:[];
  if(!isO(s.del)){s.del={};if(b>0){const have=new Set(s.marches.map(m=>m&&m.id));for(let i=1;i<=DEF.length;i++)if(!have.has('m'+i))s.del['m'+i]=b}}
- s.trash=Array.isArray(s.trash)?s.trash.filter(t=>t&&isO(t.it)&&t.it.id):[];s.ts=isO(s.ts)?s.ts:{};if(s.ts.easyF==null)s.ts.easyF=b;
+ s.trash=Array.isArray(s.trash)?s.trash.filter(t=>t&&isO(t.it)&&t.it.id):[];s.ts=isO(s.ts)?s.ts:{};if(s.ts.easyF==null)s.ts.easyF=b;if(s.ok!=='a')s.ok='j';if(s.ts.ok==null)s.ts.ok=0;
  if(typeof s.easyF!='number')s.easyF=.35;if(!(s.next>0))s.next=s.marches.length+1;
- s.marches=s.marches.filter(m=>isO(m)&&m.id);s.todo=s.todo.filter(t=>isO(t)&&t.id);s.goals=s.goals.filter(g=>isO(g)&&g.id);
- for(const[L,F]of[[s.marches,MF],[s.todo,TF],[s.goals,GF]])for(const it of L)if(!isO(it.ts)){it.ts={};for(const f of F)it.ts[f]=b}
+ s.marches=s.marches.filter(m=>isO(m)&&m.id);s.todo=s.todo.filter(t=>isO(t)&&t.id);s.goals=s.goals.filter(g=>isO(g)&&g.id);s.comp=s.comp.filter(c=>isO(c)&&c.id);for(const c of s.comp)if(c.k!=='a')c.k='j';
+ for(const[L,F]of[[s.marches,MF],[s.todo,TF],[s.goals,GF],[s.comp,CF]])for(const it of L)if(!isO(it.ts)){it.ts={};for(const f of F)it.ts[f]=b}
  for(const m of s.marches){if(!Array.isArray(m.vo))m.vo=[];if(m.note==null)m.note='';if(m.name==null)m.name='';m.cl=rpMig(m)}
  return s}
 const migH=b=>({u:+(b&&b.u)||0,e:Array.isArray(b&&b.e)?b.e.filter(e=>isO(e)&&e.t&&e.m):[],x:isO(b&&b.x)?b.x:{}});
@@ -454,12 +483,12 @@ const idOrd=(p,q)=>p.id<q.id?-1:p.id>q.id?1:0;
 function mList(A,B,F,del,ord){const m=new Map();for(const x of A)m.set(x.id,[x,null]);for(const y of B){const p=m.get(y.id);if(p)p[1]=y;else m.set(y.id,[null,y])}
  const out=[];for(const[id,[x,y]]of m){const r=mItem(x,y,F),dt=+del[id]||0;if(dt>0&&dt>=life(r))continue;out.push(r)}return out.sort(ord||idOrd)}
 function mergeS(a,b){const del={...a.del};for(const k in b.del)del[k]=Math.max(+del[k]||0,+b.del[k]||0);
- const ea=+(a.ts&&a.ts.easyF)||0,eb=+(b.ts&&b.ts.easyF)||0,tm=new Map();
+ const ea=+(a.ts&&a.ts.easyF)||0,eb=+(b.ts&&b.ts.easyF)||0,oa=+(a.ts&&a.ts.ok)||0,ob=+(b.ts&&b.ts.ok)||0,tm=new Map();
  for(const t of[...a.trash,...b.trash])tm.set(t.k+'|'+t.it.id+'|'+t.at,t);
- return{u:Math.max(a.u||0,b.u||0),next:Math.max(a.next||1,b.next||1),easyF:ea>eb?a.easyF:eb>ea?b.easyF:Math.max(a.easyF,b.easyF),ts:{easyF:Math.max(ea,eb)},del,
+ return{u:Math.max(a.u||0,b.u||0),next:Math.max(a.next||1,b.next||1),easyF:ea>eb?a.easyF:eb>ea?b.easyF:Math.max(a.easyF,b.easyF),ok:oa>ob?a.ok:ob>oa?b.ok:a.ok=='a'||b.ok=='a'?'a':'j',ts:{easyF:Math.max(ea,eb),ok:Math.max(oa,ob)},del,
   trash:[...tm.entries()].sort((p,q)=>q[1].at-p[1].at||(p[0]<q[0]?-1:1)).slice(0,40).map(p=>clone(p[1])),
   marches:mList(a.marches,b.marches,MF,del,(p,q)=>(p.no||0)-(q.no||0)||idOrd(p,q)),todo:mList(a.todo,b.todo,TF,del),
-  goals:mList(a.goals,b.goals,GF,del,(p,q)=>p.d<q.d?-1:p.d>q.d?1:idOrd(p,q))}}
+  goals:mList(a.goals,b.goals,GF,del,(p,q)=>p.d<q.d?-1:p.d>q.d?1:idOrd(p,q)),comp:mList(a.comp||[],b.comp||[],CF,del)}}
 function mergeH(a,b){const x={...a.x};for(const k in b.x)x[k]=Math.max(+x[k]||0,+b.x[k]||0);const m=new Map();
  for(const e of[...a.e,...b.e]){const k=ek(e),p=m.get(k);if(!p||(e.a||e.t)>(p.a||p.t))m.set(k,e)}
  return{u:Math.max(a.u||0,b.u||0),x,e:[...m.values()].filter(e=>(e.a||e.t)>(+x[ek(e)]||0)).sort((p,q)=>p.t-q.t||(p.m<q.m?-1:1)).map(clone)}}
@@ -472,12 +501,16 @@ const dirty=new Set(Array.isArray(cache&&cache.dirty)?cache.dirty.filter(k=>type
 cache=null;
 let shS=clone(S),shH=clone(H);
 const fix=()=>{const r=migS(S);if(r)S=r};
-const ui=Object.assign({tab:'ueben',mode:'rp',ksort:'abc',vtab:'hist',xp:0},lget(UK)||{});
+const ui=Object.assign({tab:'ueben',mode:'rp',ksort:'abc',vtab:'hist',xp:0,kf:'all'},lget(UK)||{});
 if(ui.vtab!='stat')ui.vtab='hist';
 if(ui.mode!='rp'&&ui.mode!='helge')ui.mode='rp';
-if(!['ueben','maersche','kal','lernen','verlauf'].includes(ui.tab))ui.tab='ueben';
+if(!['ueben','maersche','kal','lernen','verlauf','losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
+if(ui.off&&!['losen','wk','einsp','maersche'].includes(ui.tab))ui.tab='losen';if(!ui.off&&['losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
 const saveUI=()=>lset(UK,ui);
-const P={cur:null,skip:new Set(),spin:false,note:''};
+/* Drei Übungsflächen mit eigenem Zustand: Üben, Löseln und Einspielen (die letzten zwei im Offiziellen-Modus) */
+const mkP=()=>({cur:null,skip:new Set(),spin:false,note:''}),PS={ueben:mkP(),losen:mkP(),einsp:mkP()};
+const stg=()=>ui.tab=='ueben'||ui.tab=='losen'||ui.tab=='einsp',ctx=()=>ui.tab=='losen'||ui.tab=='einsp'?ui.tab:'ueben',md=()=>ui.tab=='losen'?'rp':ui.mode;
+const P=new Proxy({},{get:(_,k)=>PS[ctx()][k],set:(_,k,v)=>{PS[ctx()][k]=v;return true}});
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Räppli-Formen ---------- */
@@ -501,9 +534,14 @@ const ic={
  folder:'<svg class="fold" viewBox="0 0 36 28" aria-hidden="true"><path fill="#b4843c" d="M1 4a2 2 0 0 1 2-2h9l3 3h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/><rect class="pp" x="6" y="5" width="22" height="15" rx="1" fill="#fffdf6"/><circle class="pp" cx="23" cy="9" r="2.6" fill="#e6332a"/><path class="fr" fill="#efcd88" d="M1 10h33v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>',
  chev:'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 document.querySelectorAll('nav .rb path').forEach((p,i)=>p.setAttribute('d',blob(11+i)));
-(()=>{const r=rng(9);let h='';for(let i=0;i<70;i++){const s=7+r()*12,c=COL[Math.floor(r()*COL.length)][0],round=r()<.4,sd=Math.floor(r()*40)+1;
+const MED=[['#f2c94c','#a07410'],['#dfe3e8','#858e98'],['#e3a06a','#8f5222']];
+const STAR=(()=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?6.8:15.5;d+=(i?'L':'M')+(50+R*Math.cos(a)).toFixed(1)+' '+(67+R*Math.sin(a)).toFixed(1)}return d+'Z'})();
+const medal=(k,c1)=>{const[c,s]=MED[k%3];return`<svg viewBox="0 0 100 100"><path d="M27 0h17l12 40H41z" fill="${c1}"/><path d="M73 0H56L44 40h15z" fill="${shade(c1,.72)}"/><circle cx="51.5" cy="69" r="28" fill="rgba(70,35,5,.3)"/><circle cx="50" cy="67" r="28" fill="${c}" stroke="${s}" stroke-width="5"/><path d="${STAR}" fill="${s}" opacity=".6"/></svg>`};
+function drawDeco(){const r=rng(9);let h='';
+ if(ui.off){for(let i=0;i<44;i++){const s=15+r()*14,c=COL[Math.floor(r()*7)][0];h+=`<span style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;transform:rotate(${Math.floor(r()*70-35)}deg)">${medal(Math.floor(r()*3),c)}</span>`}$('#deco').innerHTML=h;return}
+ for(let i=0;i<70;i++){const s=7+r()*12,c=COL[Math.floor(r()*COL.length)][0],round=r()<.4,sd=Math.floor(r()*40)+1;
  h+=`<span style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;transform:rotate(${Math.floor(r()*360)}deg)"><svg viewBox="0 0 100 100">${round?`<circle cx="50" cy="52" r="45" fill="rgba(70,35,5,.3)"/><circle cx="50" cy="50" r="45" fill="${c}"/>`:`<path d="${blob(sd)}" fill="${c}" stroke="${shade(c,.7)}" stroke-width="5"/>`}</svg></span>`}
- $('#deco').innerHTML=h})();
+ $('#deco').innerHTML=h}
 
 /* ---------- Daten & Hilfen ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -511,7 +549,9 @@ const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+
 const TODAY=()=>dk(Date.now());
 const dd=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
 const noon=k=>Date.parse(k+'T12:00');
-const F=(o)=>new Intl.DateTimeFormat('de-CH',o);
+/* Wochentage und Monate auf Baseldytsch, wenn sie übersetzt sind (nur ganze Namen, Abkürzungen bleiben) */
+const DTN=new Set(['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']);
+const F=(o)=>{const f=new Intl.DateTimeFormat('de-CH',o);return LANG=='bs'?{format:t=>f.format(t).replace(/[A-Za-zÄÖÜäöü]+/g,w=>DTN.has(w)&&L10N[w]||w)}:f};
 const fW=F({weekday:'long'}),fD=F({day:'numeric',month:'long',year:'numeric'}),fT=F({hour:'2-digit',minute:'2-digit'}),fS=F({day:'numeric',month:'short'}),fMon=F({month:'long',year:'numeric'}),fWD=F({weekday:'long',day:'numeric',month:'long',year:'numeric'}),fG=F({weekday:'short',day:'numeric',month:'short'});
 const ago=t=>{const d=dd(TODAY(),dk(t));return d<=0?'heute':d==1?'gestern':d<14?`vor ${d} Tagen`:fS.format(t)};
 const entries=()=>Object.values(H).flatMap(b=>b.e||[]);
@@ -519,20 +559,34 @@ function stats(){const last={},cnt={};for(const e of entries()){cnt[e.m]=(cnt[e.
 const todayList=()=>{const k=TODAY();return(H[k.slice(0,7)]?.e||[]).filter(e=>dk(e.t)===k)};
 const byId=id=>S.marches.find(m=>m.id===id);
 const onCount=()=>S.marches.filter(m=>m.on).length;
+/* Offizielles für Junge (3 Wettkampfmärsche) oder Alte (5). Jede Gruppe hat ihre eigene Liste */
+const wkK=()=>S.ok=='a'?'a':'j',wkN=()=>wkK()=='a'?5:3,WKG={j:TX("Jungen"),a:TX("Alten")};
+const wkL=()=>S.comp.filter(c=>(c.k||'j')==wkK()).map(c=>({c,m:byId(c.m)})).filter(x=>x.m),wkIds=()=>new Set(wkL().map(x=>x.m.id)),compOf=id=>S.comp.find(c=>c.m===id&&(c.k||'j')==wkK());
+/* Was im Topf liegt: Üben = alle angekreuzten, Löseln = die Wettkampfmärsche, Einspielen = angekreuzte Lieblingsmärsche ohne Wettkampfmärsche */
+function pool(c=ctx()){if(c=='losen')return wkL().map(x=>x.m);if(c=='einsp'){const w=wkIds();return S.marches.filter(m=>m.on&&m.fav&&!w.has(m.id))}return S.marches.filter(m=>m.on)}
+const potN=()=>pool().length;
 const COLL=new Intl.Collator('de-CH',{numeric:true,sensitivity:'base'});
 const letter=n=>{const c=(n||'?').normalize('NFD')[0].toUpperCase();return/[0-9]/.test(c)?'0–9':/[A-Z]/.test(c)?c:'#'};
 
 /* ---------- Auswendig-Ziele ---------- */
 const goalOf=id=>S.goals.find(g=>g.m===id&&!g.done);
-function cdown(g){if(g.done)return['kann ich auswendig ✓',false];const d=dd(g.d,TODAY());return d>1?[`noch ${d} Tage`,false]:d==1?['morgen!',true]:d==0?['heute!',true]:[`${-d} ${d==-1?'Tag':'Tage'} überfällig`,true]}
-function setGoal(mid,d){S.goals=S.goals.filter(g=>!(g.m===mid&&!g.done));S.goals.push({id:'g'+Date.now().toString(36)+Math.floor(Math.random()*1e4),m:mid,d,done:false});saveS()}
+/* Kalender fürs Auswendiglernen. Ziele von vor dem Update haben keinen (k leer) */
+const KAL=[['fas','Fasnacht','#e6332a'],['gas','Gässle','#1f6fd1'],['will','Will ich lernen','#2aa34a']],KN={fas:'Fasnacht',gas:'Gässle',will:'Will ich lernen'},KC={fas:'#e6332a',gas:'#1f6fd1',will:'#2aa34a','':'#a3a8a5'};
+const kOf=g=>KN[g&&g.k]?g.k:'',kDot=k=>`<span class="kd" style="background:${KC[k]||KC['']}" aria-hidden="true"></span>`;
+const miniK=(m,k,dim)=>{const c=KC[k]||KC[''];return`<svg class="mr${dim?' dim':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="${shp(m)}" fill="${c}" stroke="${shade(c,.6)}" stroke-width="7"/></svg>`};
+/* So stark zieht ein Ziel beim Mischeln: [überfällig, in den nächsten 3 Wochen, später] */
+const KW={fas:[3,2.5,1.2],gas:[2.5,2,1],will:[1.8,1.5,1],'':[2.5,2,1]};
+function cdown(g){if(g.done)return[TX("kann ich auswendig ✓"),false];const d=dd(g.d,TODAY());return d>1?[`${TX("noch")} ${d} ${TX("Tage")}`,false]:d==1?[TX("morgen!"),true]:d==0?[TX("heute!"),true]:[`${-d} ${d==-1?'Tag':TX("Tage")} überfällig`,true]}
+function setGoal(mid,d,k){const o=goalOf(mid);if(o){o.d=d;if(k!==undefined)o.k=k;S.goals=S.goals.filter(g=>g===o||!(g.m===mid&&!g.done))}else S.goals.push({id:'g'+Date.now().toString(36)+Math.floor(Math.random()*1e4),m:mid,d,done:false,k:k||''});saveS()}
 
 /* ---------- Gewichtung & Auswahl ---------- */
-function wt(m,st){let w=m.easy?S.easyF:1;if(m.fav)w*=2.5;w*=[1,2,3.5][m.lvl]||1;const g=goalOf(m.id);if(g){const d=dd(g.d,TODAY());w*=d<0?2.5:d<=21?2:1}
+function wt(m,st){let w=m.easy?S.easyF:1;if(m.fav)w*=2.5;w*=[1,2,3.5][m.lvl]||1;const g=goalOf(m.id);if(g){const d=dd(g.d,TODAY()),f=KW[kOf(g)];w*=d<0?f[0]:d<=21?f[1]:f[2]}
  const l=st.last[m.id];if(!l)return w*1.4;const d=dd(TODAY(),dk(l));return w*(d<1?.25:d<2?.5:d<3?.75:d>=14?1.4:1)}
-function cand(){const st=stats(),td=new Set(todayList().map(e=>e.m)),p=S.marches.filter(m=>m.on);if(!p.length)return[];
+function cand(){const st=stats(),c=ctx(),td=new Set(todayList().map(e=>e.m)),p=pool(c);if(!p.length)return[];
+ /* Löseln wie beim Offiziellen: jeder Wettkampfmarsch gleich wahrscheinlich, auch zweimal hintereinander */
+ if(c=='losen')return p.map(m=>({m,w:1}));
  let k=p.filter(m=>!td.has(m.id)&&!P.skip.has(m.id));
- if(!k.length){P.skip.clear();k=p.filter(m=>!td.has(m.id));if(!k.length){k=p;P.note='Alles aus dem Topf kam heute schon dran – jetzt geht es von vorne los.'}}
+ if(!k.length){P.skip.clear();k=p.filter(m=>!td.has(m.id));if(!k.length){k=p;P.note=TX("Alles aus dem Topf kam heute schon dran – jetzt geht es von vorne los.")}}
  if(k.length>1&&P.cur)k=k.filter(m=>m.id!==P.cur);
  return k.map(m=>({m,w:wt(m,st)}))}
 function wpick(k){const tot=k.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot;for(let i=0;i<k.length;i++){r-=k[i].w;if(r<=0)return i}return k.length-1}
@@ -541,51 +595,54 @@ function wpick(k){const tot=k.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot;for
 function lines(name,max){if(name.length<=max||!name.includes(' '))return[name];const w=name.split(' ');let best=[name],bd=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.max(a.length,b.length);if(d<bd){bd=d;best=[a,b]}}return best}
 function rpSvg(m){const[c,l]=colOf(m),tc=l?'#fff':'#1d2433',L=lines(m.name||'?',9),y0=L.length>1?42.5:50,b=shp(m);
  return`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${b}" fill="rgba(70,35,5,.3)" transform="translate(1.5 3)"/><path d="${b}" fill="${c}" stroke="${shade(c,.68)}" stroke-width="2"/>${L.map((t,i)=>`<text x="50" y="${y0+i*15}" dy=".35em" text-anchor="middle" fill="${tc}"${t.length*6.9>78?' textLength="78" lengthAdjust="spacingAndGlyphs"':''}>${esc(t)}</text>`).join('')}</svg>`}
+function ballSvg(m){const L=lines(m.name||'?',9),y0=L.length>1?42.5:50;
+ return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="51.5" cy="53" r="45" fill="rgba(70,35,5,.3)"/><circle cx="50" cy="50" r="45" fill="url(#ppg)" stroke="#a69e88" stroke-width="1.2"/><path d="M17 27Q50 39 83 27" fill="none" stroke="#dcd6c6" stroke-width="1.3"/>${L.map((t,i)=>`<text x="50" y="${y0+i*15}" dy=".35em" text-anchor="middle" fill="#1d2433"${t.length*6.9>76?' textLength="76" lengthAdjust="spacingAndGlyphs"':''}>${esc(t)}</text>`).join('')}</svg>`}
 const tf=(x,y,r,s)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${r.toFixed(0)}deg) scale(${s.toFixed(2)})`;
 function cells(n,W,H){const cols=Math.max(2,Math.min(9,Math.round(W/Math.sqrt(W*H/n*1.45)))),rows=Math.ceil(n/cols),cw=W/cols,rh=H/rows,s=Math.min(cw*.98,rh*1.5,120),cs=[];
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cs.push({x:(c+.5+(rows>1?(r%2?.22:-.22):0))*cw+(Math.random()-.5)*cw*.14,y:(r+.5)*rh+(Math.random()-.5)*rh*.1,r:(Math.random()-.5)*60,row:r});
  for(let i=cs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cs[i],cs[j]]=[cs[j],cs[i]]}
  return{cs,s}}
 const POS={};let lastW=0;
-function layoutField(k,anim){const f=$('#field'),W=f.clientWidth,H=f.clientHeight;f.querySelectorAll('.rp').forEach(e=>e.remove());$('#fmsg').hidden=k.length>0||!W;if(!k.length||!W)return;lastW=W;
+function layoutField(k,anim){const f=$('#field'),W=f.clientWidth,H=f.clientHeight,cx0=ctx(),ball=cx0=='losen';f.querySelectorAll('.rp').forEach(e=>e.remove());
+ $('#fmsg').textContent=ball?'Noch keine Wettkampfmärsche':cx0=='einsp'?'Kein Lieblingsmarsch im Topf':TX("Kein Räppli im Topf");$('#fmsg').hidden=k.length>0||!W;if(!k.length||!W)return;lastW=W;
  /* Alle angekreuzten Märsche liegen sichtbar im Feld und wirbeln mit. Gezogen wird aber nur aus k (heute Gespieltes ist nicht im Topf). */
- const st=stats(),inK=new Map(k.map(x=>[x.m.id,x])),all=S.marches.filter(m=>m.on).map(m=>inK.get(m.id)||{m,w:wt(m,st)});
+ const st=stats(),inK=new Map(k.map(x=>[x.m.id,x])),all=pool(cx0).map(m=>inK.get(m.id)||{m,w:ball?1:wt(m,st)});
  const{cs,s}=cells(all.length,W,H),wmax=Math.max(...all.map(x=>x.w)),cx=W/2,cy=H/2,dir=Math.random()<.5?1:-1,els=[];
  all.forEach((x,i)=>{const c=cs[i],sz=s*(.84+.28*x.w/wmax),n={x:Math.min(W-sz*.42,Math.max(sz*.42,c.x)),y:c.y,r:c.r,s:sz},el=document.createElement('div');
-  el.className='rp';el.dataset.id=x.m.id;el.style.width=el.style.height=sz.toFixed(1)+'px';el.style.zIndex=c.row+1;el.innerHTML=rpSvg(x.m);el.style.transform=tf(n.x,n.y,n.r,1);el._p=n;els.push([el,POS[x.m.id],n]);POS[x.m.id]=n});
+  el.className=ball?'rp ball':'rp';el.dataset.id=x.m.id;el.style.width=el.style.height=sz.toFixed(1)+'px';el.style.zIndex=c.row+1;el.innerHTML=ball?ballSvg(x.m):rpSvg(x.m);el.style.transform=tf(n.x,n.y,n.r,1);el._p=n;els.push([el,POS[x.m.id],n]);POS[x.m.id]=n});
  f.append(...els.map(e=>e[0]));
  if(anim)for(const[el,o0,n]of els){const o=o0||{x:cx+(Math.random()-.5)*60,y:cy+(Math.random()-.5)*60,r:0},a0=Math.atan2(o.y-cy,o.x-cx),r0=Math.max(70,Math.hypot(o.x-cx,o.y-cy)),fr=[tf(o.x,o.y,o.r,1)];
   for(let j=1;j<=4;j++){const ang=a0+dir*j*1.3,rad=r0*(j==2||j==3?.3:.62)+Math.random()*30;fr.push(tf(cx+rad*Math.cos(ang),cy+rad*Math.sin(ang),o.r+dir*j*150,1+Math.random()*.25))}
   fr.push(tf(n.x,n.y,n.r,1));el.animate(fr.map(t=>({transform:t})),{duration:950+Math.random()*150,easing:'cubic-bezier(.4,.05,.3,1)'})}}
 function hideBig(){$('#big').hidden=true;const f=$('#field');f.classList.remove('dim');f.querySelectorAll('.rp.sel').forEach(e=>e.classList.remove('sel'))}
-function showBig(anim){const m=byId(P.cur),b=$('#big'),f=$('#field');if(!m||ui.mode!='rp')return hideBig();
+function showBig(anim){const m=byId(P.cur),b=$('#big'),f=$('#field'),ball=ctx()=='losen';if(!m||md()!='rp')return hideBig();
  const W=f.clientWidth,H=f.clientHeight,s=Math.min(W*.82,H*.88,330),[c,l]=colOf(m),bl=shp(m),L=lines(m.name,9),len=Math.max(...L.map(x=>x.length)),fs=Math.min(s*.21,s*.64/(len*.44));
  b.style.width=b.style.height=s+'px';
- b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${bl}" fill="rgba(70,35,5,.3)" transform="translate(1.2 2.4)"/><path d="${bl}" fill="${c}" stroke="${shade(c,.68)}" stroke-width="1.4"/></svg><div class="bigt" style="color:${l?'#fff':'#1d2433'}"><small>Nr. ${m.no}</small><b style="font-size:${fs.toFixed(0)}px">${L.map(esc).join('<br>')}</b></div>`;
+ b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${ball?'<circle cx="51.2" cy="52.4" r="46" fill="rgba(70,35,5,.3)"/><circle cx="50" cy="50" r="46" fill="url(#ppg)" stroke="#a69e88" stroke-width=".8"/><path d="M15 26Q50 38 85 26" fill="none" stroke="#dcd6c6" stroke-width="1"/>':`<path d="${bl}" fill="rgba(70,35,5,.3)" transform="translate(1.2 2.4)"/><path d="${bl}" fill="${c}" stroke="${shade(c,.68)}" stroke-width="1.4"/>`}</svg><div class="bigt" style="color:${l&&!ball?'#fff':'#1d2433'}"><small>Nr. ${m.no}</small><b style="font-size:${fs.toFixed(0)}px">${L.map(esc).join('<br>')}</b></div>`;
  b.hidden=false;f.classList.add('dim');const el=f.querySelector(`.rp[data-id="${CSS.escape(m.id)}"]`);if(el)el.classList.add('sel');
  const fin='translate(0px,0px) translate(-50%,-50%) rotate(-5deg) scale(1)';b.style.transform=fin;
  if(anim&&el&&el._p&&!RM.matches){const p=el._p;b.animate([{transform:`translate(${(p.x-W/2).toFixed(1)}px,${(p.y-H/2).toFixed(1)}px) translate(-50%,-50%) rotate(${p.r.toFixed(0)}deg) scale(${(p.s/s).toFixed(3)})`},{transform:'translate(0px,0px) translate(-50%,-50%) rotate(-9deg) scale(1.08)',offset:.7},{transform:fin}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)'})}}
 function mischle(){if(P.spin)return;P.note='';P.cur=null;hideBig();const k=cand();
  if(!k.length){layoutField([],false);renderCtl();renderToday();return}
- const id=k[wpick(k)].m.id,anim=!RM.matches;layoutField(k,anim);
+ const id=k[wpick(k)].m.id,anim=!RM.matches,c=ctx(),p=PS[c];layoutField(k,anim);
  if(!anim){P.cur=id;showBig(false);renderCtl();renderToday();return}
  P.spin=true;renderCtl(true);
- setTimeout(()=>{P.spin=false;P.cur=id;showBig(true);renderCtl();renderToday()},1120)}
+ setTimeout(()=>{p.spin=false;p.cur=id;if(stg()&&ctx()==c){showBig(true);renderCtl();renderToday()}},1120)}
 
 /* ---------- Helge ---------- */
 function hconf(m){const r=rng(m?hsh(m.id)+7:5),Z=[[30,96,4,15,8,15,4],[4,96,78,95,14,30,9],[3,8,22,68,8,13,2],[92,97,22,68,8,13,2]];let h='';
  for(const[x0,x1,y0,y1,s0,s1,n]of Z)for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),y=y0+r()*(y1-y0),s=s0+r()*(s1-s0),c=COL[Math.floor(r()*COL.length)][0],round=r()<.35,sd=Math.floor(r()*60)+1;
-  h+=`<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;transform:translate(-50%,-50%) rotate(${Math.floor(r()*360)}deg)"><svg viewBox="0 0 100 100"><path d="${round?CIRC:blob(sd)}" fill="${c}" stroke="${shade(c,.6)}" stroke-width="6"/></svg></span>`}
+  h+=ui.off?`<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${(s*1.5).toFixed(0)}px;height:${(s*1.5).toFixed(0)}px;transform:translate(-50%,-50%) rotate(${Math.floor(r()*60-30)}deg)">${medal(sd,c)}</span>`:`<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;transform:translate(-50%,-50%) rotate(${Math.floor(r()*360)}deg)"><svg viewBox="0 0 100 100"><path d="${round?CIRC:blob(sd)}" fill="${c}" stroke="${shade(c,.6)}" stroke-width="6"/></svg></span>`}
  return`<div class="hconf" aria-hidden="true">${h}</div>`}
 function renderHelge(anim,from=0){const p=$('#paper'),m=P.cur&&byId(P.cur);
  if(anim&&!RM.matches&&p.dataset.full){const o=p.cloneNode(true);o.removeAttribute('id');o.style.transform='';o.style.transition='';o.classList.add('flip');$('#pad').appendChild(o);
   o.animate([{transform:`perspective(1400px) rotateX(${from.toFixed(1)}deg)`,opacity:1},{transform:'perspective(1400px) rotateX(150deg)',opacity:.2}],{duration:from?420:620,easing:'cubic-bezier(.55,0,.7,1)'}).onfinish=()=>o.remove()}
  p.style.transform='';p.dataset.full='1';
- if(!m){p.innerHTML=`<div class="hno"></div><div class="hname" style="font-size:36px">${onCount()?'Bereit?':'Topf leer'}</div>${hconf(null)}`;return}
+ if(!m){p.innerHTML=`<div class="hno"></div><div class="hname" style="font-size:36px">${potN()?TX("Bereit?"):TX("Topf leer")}</div>${hconf(null)}`;return}
  const L=lines(m.name,10),len=Math.max(...L.map(x=>x.length)),w=(p.clientWidth||268)-32,fs=Math.max(22,Math.min(46,w/(len*.64)));
  p.innerHTML=`<div class="hno">Nr. ${m.no}</div><div class="hname" style="font-size:${fs.toFixed(0)}px">${L.map(esc).join('<br>')}</div>${hconf(m)}`}
 function nextHelge(from=0){P.note='';const k=cand();P.cur=k.length?k[wpick(k)].m.id:null;renderHelge(true,from);renderCtl();renderToday()}
-const next=()=>ui.mode=='rp'?mischle():nextHelge();
+const next=()=>md()=='rp'?mischle():nextHelge();
 
 /* ---------- Suche mit Vorschlägen ---------- */
 const nrm=s=>[...String(s||'')].map(c=>c=='’'||c=='`'||c=='´'?"'":c.normalize('NFD')[0].toLowerCase()).join('');
@@ -595,45 +652,71 @@ function findM(q){const n=nrm(q.trim());if(!n)return[];const out=[];
   if(sc>=0)out.push({m,sc,i:ix})}
  return out.sort((a,b)=>a.sc-b.sc||COLL.compare(a.m.name,b.m.name)).slice(0,8)}
 const hl=(m,q,i)=>{const n=nrm(q.trim()).length;if(i<0||!n)return esc(m.name);const a=[...m.name];return esc(a.slice(0,i).join(''))+'<b>'+esc(a.slice(i,i+n).join(''))+'</b>'+esc(a.slice(i+n).join(''))};
-function info(m){const st=stats(),g=goalOf(m.id),a=[st.last[m.id]?'zuletzt '+ago(st.last[m.id]):'noch nie gespielt'];if(rpOf(m))a.push(RPN[rpOf(m)]);if(g)a.push('auswendig bis '+fS.format(noon(g.d)));if(!m.on)a.push('nicht angekreuzt');return a.join(' · ')}
+function info(m){const st=stats(),g=goalOf(m.id),a=[st.last[m.id]?(TX("zuletzt")+' ')+ago(st.last[m.id]):TX("noch nie gespielt")];if(rpOf(m))a.push(RPN[rpOf(m)]);if(g)a.push((TX("auswendig bis")+' ')+fS.format(noon(g.d)));if(!m.on)a.push(TX("nicht angekreuzt"));return a.join(' · ')}
 const sugRow=(x,q,act)=>`<li class="sg"><button class="sgb" data-pick="${esc(x.m.id)}">${mini(x.m)}<span class="sgn">${hl(x.m,q,x.i)}<small>${esc(info(x.m))}</small></span></button>${act?`<button class="ch sm" data-quick="${esc(x.m.id)}">${act}</button>`:''}</li>`;
 function recent(){const seen=new Set(),out=[];for(const e of entries().sort((a,b)=>b.t-a.t)){if(seen.has(e.m))continue;seen.add(e.m);const m=byId(e.m);if(m)out.push(m);if(out.length>=5)break}return out}
 
 /* ---------- Üben-Ansicht ---------- */
-function renderMode(){document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==ui.mode));$('#field').hidden=ui.mode!='rp';$('#easel').hidden=ui.mode!='helge'}
-function refreshStage(){if(P.spin)return;if(ui.mode=='rp'){layoutField(cand(),false);if(P.cur)showBig(false)}else{if(!P.cur&&onCount())nextHelge();else renderHelge(false)}renderCtl();renderToday()}
-function renderCtl(spinning){const c=$('#ctl'),m=P.cur&&byId(P.cur),st=stats(),rp=ui.mode=='rp',n=onCount();
- if(spinning)c.innerHTML='<h2>Die Räppli wirbeln …</h2><p class="mt">Gleich liegt einer obenauf.</p>';
- else if(!n)c.innerHTML='<h2>Der Topf ist leer</h2><p class="mt">Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.</p><button class="bt" data-go="maersche">Zur Kreuzliste</button>'+rpBtn();
- else if(!m)c.innerHTML=`<h2>${rp?'Bereit zum Mischeln?':'Bereit für den ersten Helge?'}</h2><p class="mt">${n} Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.</p><button class="bt go" id="go">${rp?'Neu mischeln':'Los geht’s'}</button>${rpBtn()}`;
+function renderMode(){document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==ui.mode));$('#field').hidden=md()!='rp';$('#easel').hidden=md()!='helge';$('#field').setAttribute('aria-label',ctx()=='losen'?TX("Neu löseln"):TX("Neu mischeln"))}
+function refreshStage(){if(P.spin)return;if(md()=='rp'){layoutField(cand(),false);if(P.cur)showBig(false);else hideBig()}else{if(!P.cur&&potN())nextHelge();else renderHelge(false)}renderCtl();renderToday()}
+function renderCtl(spinning){const c=$('#ctl'),m=P.cur&&byId(P.cur),st=stats(),rp=md()=='rp',n=potN(),cx=ctx();
+ if(cx=='losen')return renderCtlL(c,m,st,n,spinning);
+ if(cx=='einsp'&&!spinning&&!n){c.innerHTML=('<h2>Kein Lieblingsmarsch im Topf</h2><p class="mt">'+TX("Beim Einspielen kommen deine angekreuzten Lieblingsmärsche dran. Wettkampfmärsche sind nicht dabei.")+'</p><button class="bt" data-go="maersche">'+TX("Zur Kreuzliste")+'</button>');return}
+ if(cx=='einsp'&&!spinning&&!m){c.innerHTML=`<h2>${rp?TX("Bereit zum Einspielen?"):TX("Bereit für den ersten Helge?")}</h2><p class="mt">${n} ${n==1?TX("Lieblingsmarsch"):TX("Lieblingsmärsche")} ${TX("im Topf, ohne deine Wettkampfmärsche.")}</p><button class="bt go" id="go">${rp?TX("Neu mischeln"):TX("Los geht’s")}</button>`;return}
+ if(spinning)c.innerHTML=('<h2>'+TX("Die Räppli wirbeln …")+'</h2><p class="mt">'+TX("Gleich liegt einer obenauf.")+'</p>');
+ else if(!n)c.innerHTML=('<h2>'+TX("Der Topf ist leer")+'</h2><p class="mt">'+TX("Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.")+'</p><button class="bt" data-go="maersche">'+TX("Zur Kreuzliste")+'</button>')+rpBtn();
+ else if(!m)c.innerHTML=`<h2>${rp?TX("Bereit zum Mischeln?"):TX("Bereit für den ersten Helge?")}</h2><p class="mt">${n} ${TX("Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.")}</p><button class="bt go" id="go">${rp?TX("Neu mischeln"):TX("Los geht’s")}</button>${rpBtn()}`;
  else{const vo=VO.filter(([k])=>m.vo.includes(k)).map(([,l])=>`<span>${l}</span>`).join(''),g=goalOf(m.id),parts=[];
-  if(!rp)parts.push(esc(m.name));if(m.easy)parts.push('Einfacher Marsch');parts.push(st.last[m.id]?`zuletzt ${ago(st.last[m.id])} · ${st.cnt[m.id]}× gespielt`:'noch nie eingetragen');
-  c.innerHTML=`<p class="mt"><b>${parts.join(' · ')}</b>${g?`<br><span class="${cdown(g)[1]?'late':''}">Auswendig bis ${fG.format(noon(g.d))} – ${cdown(g)[0]}</span>`:''}</p>${vo?`<div class="vo">${vo}</div>`:''}${m.note?`<p class="mt">${esc(m.note)}</p>`:''}
-  <button class="bt go" id="done">${ic.check}Gespielt</button><button class="bt" id="skip">${rp?'Neu mischeln':'Nächster Helge'}</button>
+  if(!rp)parts.push(esc(m.name));if(m.easy)parts.push(TX("Einfacher Marsch"));parts.push(st.last[m.id]?`${TX("zuletzt")} ${ago(st.last[m.id])} · ${st.cnt[m.id]}${TX("× gespielt")}`:TX("noch nie eingetragen"));
+  c.innerHTML=`<p class="mt"><b>${parts.join(' · ')}</b>${g?`<br><span class="${cdown(g)[1]?'late':''}">${TX("Auswendig bis")} ${fG.format(noon(g.d))}${kOf(g)?' · '+KN[kOf(g)]:''} – ${cdown(g)[0]}</span>`:''}</p>${vo?`<div class="vo">${vo}</div>`:''}${m.note?`<p class="mt">${esc(m.note)}</p>`:''}
+  <button class="bt go" id="done">${ic.check}${TX("Gespielt")}</button><button class="bt" id="skip">${rp?TX("Neu mischeln"):TX("Nächster Helge")}</button>
   <div class="row"><button class="favb" id="cfav" aria-pressed="${m.fav}" aria-label="Lieblingsmarsch">${ic.fav(m.fav)}</button><div class="seg lv" role="group" aria-label="Übungsstand">${LVS.map((l,i)=>`<button data-v="${i}" aria-pressed="${m.lvl==i}">${l}</button>`).join('')}</div></div>`}}
-function renderToday(){const n=todayList().length;$('#today').innerHTML=`${n?`Heute ${n} ${n==1?'Marsch':'Märsche'} gespielt`:'Heute noch nichts gespielt'} · ${onCount()} im Topf · <button class="lnk" data-go="maersche">Kreuzliste</button>${P.note?'<br>'+esc(P.note):''}`}
+function renderCtlL(c,m,st,n,spinning){const N=wkN();
+ if(spinning)c.innerHTML=('<h2>'+TX("Die Kugeln rollen …")+'</h2><p class="mt">'+TX("Gleich ist eine gezogen.")+'</p>');
+ else if(!n)c.innerHTML=`<h2>Noch keine Wettkampfmärsche</h2><p class="mt">${TX("Trag unter «Märsche» deine")} ${N} ${TX("Wettkampfmärsche ein. Beim Löseln wird einer davon ausgelost.")}</p><button class="bt" data-go="wk">${TX("Zu den Märschen")}</button>`;
+ else if(!m)c.innerHTML=`<h2>${TX("Bereit zum Löseln?")}</h2><p class="mt">${n} ${n==1?'Wettkampfmarsch':'Wettkampfmärsche'} ${TX("in der Lostrommel. Jeder kann drankommen, wie beim Offiziellen.")}${n<N?` ${TX("Bei den")} ${WKG[wkK()]} ${TX("sind es")} ${N}${TX(", es fehlen noch")} ${N-n}.`:''}</p><button class="bt go" id="go">Löseln</button>${n<N?('<button class="bt" data-go="wk">'+TX("Märsche ergänzen")+'</button>'):''}`;
+ else{const w=compOf(m.id)||{},vo=VO.filter(([k])=>m.vo.includes(k)).map(([,l])=>`<span>${l}</span>`).join('');
+  c.innerHTML=`<p class="mt"><b>${esc(m.name)}</b>${w.tempo?`<br>Tempo: ${esc(w.tempo)}`:''}${st.last[m.id]?`<br>${TX("zuletzt")} ${ago(st.last[m.id])} · ${st.cnt[m.id]}${TX("× gespielt")}`:''}</p>${w.note?`<p class="mt wkn">${esc(w.note)}</p>`:''}${vo?`<div class="vo">${vo}</div>`:''}
+  <button class="bt go" id="done">${ic.check}${TX("Gespielt")}</button><button class="bt" id="skip">${TX("Neu löseln")}</button>`}}
+function renderToday(){const n=todayList().length,cx=ctx(),k=potN();if(cx!='ueben'){$('#today').innerHTML=`${n?`${TX("Heute")} ${n} ${n==1?'Marsch':TX("Märsche")} ${TX("gespielt")}`:TX("Heute noch nichts gespielt")} · ${cx=='losen'?`${k<wkN()?`${k} von ${wkN()} ${TX("Wettkampfmärschen")}`:`${k} Wettkampfmärsche`} · <button class="lnk" data-go="wk">${TX("Märsche")}</button>`:`${k} ${k==1?TX("Lieblingsmarsch"):TX("Lieblingsmärsche")} ${TX("im Topf ·")} <button class="lnk" data-go="maersche">${TX("Kreuzliste")}</button>`}${P.note?'<br>'+esc(P.note):''}`;return}
+ $('#today').innerHTML=`${n?`${TX("Heute")} ${n} ${n==1?'Marsch':TX("Märsche")} ${TX("gespielt")}`:TX("Heute noch nichts gespielt")} · ${onCount()} ${TX("im Topf ·")} <button class="lnk" data-go="maersche">${TX("Kreuzliste")}</button>${P.note?'<br>'+esc(P.note):''}`}
 
+/* ---------- Wettkampfmärsche (Offizieller Modus) ---------- */
+function renderWk(force){const v=$('#v-wk'),a=document.activeElement;if(!v)return;const k=wkK(),N=wkN();
+ document.querySelectorAll('#wksel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+ $('#wkinfo').textContent=`${TX("Bei den")} ${WKG[k]} ${TX("gibst du")} ${N} ${TX("Märsche an. Beim Löseln wird einer davon ausgelost, beim Einspielen sind sie nicht dabei.")}`;
+ if(!force&&a&&v.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;const L=wkL();
+ $('#wkl').innerHTML=L.length?L.map((x,i)=>{const id=esc(x.c.id);return`<li><div class="wkh"><span class="nr">${i+1}</span><b>${esc(x.m.name)}</b><button class="ch sm" data-wkdel="${id}" aria-label="${esc(x.m.name)} entfernen">${TX("Entfernen")}</button></div>
+  <label class="lab" for="wkt-${id}">Tempo</label><input class="inp" id="wkt-${id}" data-wkt="${id}" value="${esc(x.c.tempo||'')}" placeholder="z. B. ♩ = 112" autocomplete="off">
+  <label class="lab" for="wkn-${id}">${TX("Notizen")}</label><textarea class="inp" id="wkn-${id}" data-wkn="${id}" placeholder="${TX("z. B. Einsatz, heikle Stellen, wo atmen")}">${esc(x.c.note||'')}</textarea></li>`}).join(''):('<li class="empty">'+TX("Noch keine Wettkampfmärsche.")+'</li>');
+ $('#wkadd').innerHTML=L.length<N?`<label class="lab" for="wkq" style="display:block;margin-top:18px">${TX("Marsch dazunehmen (")}${L.length} von ${N})</label><input class="inp" id="wkq" type="search" placeholder="${TX("Name eintippen …")}" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="sugl" id="wksug"></ul>`:`<p class="mt" style="margin-top:14px">${TX("Alle")} ${N} ${TX("Wettkampfmärsche sind eingetragen. Zum Wechseln zuerst einen entfernen.")}</p>`}
+function renderWkSug(){const ul=$('#wksug'),qi=$('#wkq');if(!ul||!qi)return;const q=qi.value,t=q.trim(),ids=wkIds();
+ const r=findM(q).filter(x=>!ids.has(x.m.id)).slice(0,6);
+ ul.innerHTML=r.map(x=>`<li class="sg"><button class="sgb" data-wkadd="${esc(x.m.id)}">${mini(x.m)}<span class="sgn">${hl(x.m,q,x.i)}<small>${esc(info(x.m))}</small></span></button></li>`).join('')
+  +(t&&!S.marches.some(m=>nrm(m.name).trim()==nrm(t))?`<li class="sg"><button class="sgb" data-wknew="1"><span class="sgn">«${esc(t)}${TX("» als neuen Marsch anlegen")}<small>${TX("kommt auch in die Kreuzliste, nicht angekreuzt")}</small></span></button></li>`:'')}
+function wkAdd(mid,isNew){const m=byId(mid);if(!m||wkL().length>=wkN()||wkIds().has(mid))return;S.comp.push({id:nid('c'),m:mid,tempo:'',note:'',k:wkK()});saveS();renderWk(true);renderToday();
+ toast(isNew?`«${m.name}${TX("» angelegt und als Wettkampfmarsch eingetragen")}`:`«${m.name}${TX("» ist jetzt ein Wettkampfmarsch")}`)}
 /* ---------- Kreuzliste ---------- */
 function boxSvg(m,pop){return`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 6.5L34.5 5 35.5 34.5 5.5 35.5Z" fill="none" stroke="#f4f2e9" stroke-width="2.3" stroke-linejoin="round" opacity=".85"/>${m.on?`<g class="${pop?'pop':''}"><path d="${shp(m)}" fill="${colOf(m)[0]}" stroke="${shade(colOf(m)[0],.68)}" stroke-width="5" transform="translate(6 6) scale(.28)"/></g>`:''}</svg>`}
-const QS=[['Alle',()=>true],['Keine',()=>false],['Nur Junge Garde',m=>rpOf(m)=='jg'],['Junge Garde + Stamm',m=>rpOf(m)!=''],['Ohne einfache',m=>!m.easy],['Nur Favoriten',m=>m.fav],['Nur zu üben',m=>m.lvl>0]];
+const QS=[[TX("Alle"),()=>true],[TX("Keine"),()=>false],[TX("Nur Junge Garde"),m=>rpOf(m)=='jg'],[TX("Junge Garde + Stamm"),m=>rpOf(m)!=''],[TX("Ohne einfache"),m=>!m.easy],[TX("Nur Favoriten"),m=>m.fav],[TX("Nur zu üben"),m=>m.lvl>0]];
 $('#qs').innerHTML=QS.map(([l],i)=>`<button class="ch" data-q="${i}">${l}</button>`).join('');
-const EF=[[.35,'Selten'],[.15,'Sehr selten'],[1,'Normal']];
-const kcount=()=>{$('#kcount').textContent=`${onCount()} von ${S.marches.length} angekreuzt${ui.ksort=='clique'?` · ${S.marches.filter(m=>rpOf(m)=='jg').length} Junge Garde · ${S.marches.filter(m=>rpOf(m)=='st').length} Stamm`:''}`};
+const EF=[[.35,TX("Selten")],[.15,TX("Sehr selten")],[1,'Normal']];
+const kcount=()=>{$('#kcount').textContent=`${onCount()} von ${S.marches.length} ${TX("angekreuzt")}${ui.ksort=='clique'?` · ${S.marches.filter(m=>rpOf(m)=='jg').length} ${TX("Junge Garde ·")} ${S.marches.filter(m=>rpOf(m)=='st').length} Stamm`:''}`};
 const CLL={jg:'JG',st:'Stamm','':'Keins'};
-const clqBtn=m=>{const r=rpOf(m);return`<button class="ch sm clq" data-cl="${esc(m.id)}" data-l="${r}" aria-pressed="${!!r}" aria-label="${esc(m.name)}: ${r?RPN[r]:'kein Repertoire'}. Tippen zum Wechseln">${CLL[r]}</button>`};
-function kRow(m,st){const abc=ui.ksort=='abc';return`<li><button class="box" data-id="${esc(m.id)}" aria-pressed="${m.on}" aria-label="${esc(m.name)} ankreuzen">${boxSvg(m)}</button><button class="it" data-id="${esc(m.id)}"><span class="nm">${esc(m.name||'Ohne Namen')}${m.fav?ic.favS:''}${m.lvl==2?'<span class="pill p2">Stark üben</span>':m.lvl==1?'<span class="pill p1">Nochmals</span>':''}${abc&&rpOf(m)?`<span class="pill pc">${rpOf(m)=='jg'?'JG':'Stamm'}</span>`:''}</span>${abc?`<span class="when">${st.last[m.id]?ago(st.last[m.id]):'–'}</span>`:''}</button>${abc?'':clqBtn(m)}</li>`}
+const clqBtn=m=>{const r=rpOf(m);return`<button class="ch sm clq" data-cl="${esc(m.id)}" data-l="${r}" aria-pressed="${!!r}" aria-label="${esc(m.name)}: ${r?RPN[r]:TX("kein Repertoire")}. Tippen zum Wechseln">${CLL[r]}</button>`};
+function kRow(m,st){const abc=ui.ksort=='abc';return`<li><button class="box" data-id="${esc(m.id)}" aria-pressed="${m.on}" aria-label="${esc(m.name)} ankreuzen">${boxSvg(m)}</button><button class="it" data-id="${esc(m.id)}"><span class="nm">${esc(m.name||TX("Ohne Namen"))}${m.fav?ic.favS:''}${m.lvl==2?('<span class="pill p2">'+TX("Stark üben")+'</span>'):m.lvl==1?('<span class="pill p1">'+TX("Nochmals")+'</span>'):''}${abc&&rpOf(m)?`<span class="pill pc">${rpOf(m)=='jg'?'JG':'Stamm'}</span>`:''}</span>${abc?`<span class="when">${st.last[m.id]?ago(st.last[m.id]):'–'}</span>`:''}</button>${abc?'':clqBtn(m)}</li>`}
 function renderList(){const st=stats(),qn=nrm($('#q').value.trim());kcount();
  document.querySelectorAll('#ksort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==ui.ksort));
  const ms=S.marches.filter(m=>!qn||nrm(m.name).includes(qn)).sort((a,b)=>COLL.compare(a.name,b.name));let h;
- if(!S.marches.length&&!qn)h=wReady()?'<li class="empty">Noch keine Märsche. Tippe auf «+&nbsp;Marsch».</li>':'<li class="empty">Deine Märsche werden geladen …</li>';
- else if(!ms.length)h='<li class="empty">Keine Märsche gefunden.</li>';
+ if(!S.marches.length&&!qn)h=wReady()?'<li class="empty">Noch keine Märsche. Tippe auf «+&nbsp;Marsch».</li>':('<li class="empty">'+TX("Deine Märsche werden geladen …")+'</li>');
+ else if(!ms.length)h=('<li class="empty">'+TX("Keine Märsche gefunden.")+'</li>');
  else if(ui.ksort=='clique'){const g={jg:[],st:[],'':[]};for(const m of ms)g[rpOf(m)].push(m);
-  h=(g.jg.length?'<li class="lt">Junge Garde</li>'+g.jg.map(m=>kRow(m,st)).join(''):'')
+  h=`<li class="rsel">${rpBtn()}</li>`+(g.jg.length?('<li class="lt">'+TX("Junge Garde")+'</li>')+g.jg.map(m=>kRow(m,st)).join(''):'')
    +(g.st.length?'<li class="lt">Stamm</li>'+g.st.map(m=>kRow(m,st)).join(''):'')
-   +(!g.jg.length&&!g.st.length?'<li class="empty">Noch kein Marsch im Repertoire.</li>':'')
-   +(g[''].length?'<li class="lt">Weitere Märsche</li>'+g[''].map(m=>kRow(m,st)).join(''):'')}
+   +(!g.jg.length&&!g.st.length?('<li class="empty">'+TX("Noch kein Marsch im Repertoire.")+'</li>'):'')
+   +(g[''].length?('<li class="lt">'+TX("Weitere Märsche")+'</li>')+g[''].map(m=>kRow(m,st)).join(''):'')}
  else{let lt='';h=ms.map(m=>{const L1=letter(m.name),hd=L1!=lt?`<li class="lt" aria-hidden="true">${esc(L1)}</li>`:'';lt=L1;return hd+kRow(m,st)}).join('')}
- $('#mlist').innerHTML=h;{const c=rpCur();document.querySelectorAll('#krp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rp==c))}
+ $('#mlist').innerHTML=h;
  $('#ef').innerHTML=EF.map(([v,l])=>`<button data-v="${v}" aria-pressed="${S.easyF==v}">${l}</button>`).join('')}
 
 /* ---------- Blatt (Details, Suche, Datum) ---------- */
@@ -643,69 +726,73 @@ function showSheet(){$('#sheet').classList.add('on');document.body.style.overflo
 function cleanNew(){const m=smode=='m'&&byId(sid);if(m&&!m.name.trim()){S.marches=S.marches.filter(x=>x!==m);saveS()}}
 function openSheet(id,focus){cleanNew();smode='m';sid=id;delArm=false;renderSheet();showSheet();if(focus)setTimeout(()=>$('#sname')?.focus(),60)}
 function openSearch(){cleanNew();smode='s';sid=null;renderSheet();showSheet();setTimeout(()=>{const q=$('#sq');if(q){q.focus();q.select()}},60)}
-function openDate(d){cleanNew();smode='d';SD=d;sid=null;renderSheet();showSheet()}
+let DK='';
+function openDate(d){cleanNew();smode='d';SD=d;sid=null;DK=KN[ui.kf]?ui.kf:'';renderSheet();showSheet()}
 function closeSheet(){if(smode=='w'&&!ui.setup){ui.setup=1;saveUI();if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!TOUR&&!sheetOn())tourStart()},500)}cleanNew();sid=null;smode=null;$('#sheet').classList.remove('on');document.body.style.overflow='';renderAll()}
-function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?'Marsch suchen':smode=='d'?'Auswendig-Ziel eintragen':smode=='b'?'Sicherung':smode=='w'?'Willkommen':smode=='h'?'Hilfe':smode=='r'?'Repertoire wählen':'Marsch bearbeiten');if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp();else if(smode=='r')renderRpick()}
+function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?TX("Marsch suchen"):smode=='d'?TX("Auswendig-Ziel eintragen"):smode=='b'?TX("Sicherung"):smode=='w'?TX("Willkommen"):smode=='h'?'Hilfe':smode=='l'?'Einstellungen':TX("Marsch bearbeiten"));if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp();else if(smode=='l')renderLang()}
 const shHead=t=>`<div class="grab"></div><div class="sh">${t}<button class="x" id="sx" aria-label="Schliessen">×</button></div>`;
 function renderMarch(){const m=byId(sid);if(!m)return closeSheet();const st=stats(),tot=S.marches.filter(x=>x.on).reduce((a,x)=>a+wt(x,st),0),ch=m.on&&tot?wt(m,st)/tot*100:0,g=goalOf(m.id);
  $('#pn').innerHTML=`${shHead(`<span class="mt" style="margin:0">Nr. ${m.no}</span>`)}
- <input class="inp big" id="sname" value="${esc(m.name)}" placeholder="Name des Marsches" aria-label="Name des Marsches" autocomplete="off">
- <button class="boxrow" id="son" aria-pressed="${m.on}" style="margin-top:8px">${boxSvg(m)}<span>Angekreuzt<small>${m.on?'kommt beim Mischeln dran':'kommt nicht ins Mischeln'}</small></span></button>
- <div class="fld"><span class="lab">Repertoire der Clique</span><div class="seg" id="srp">${[['','Keins'],['jg','Junge Garde'],['st','Stamm']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${rpOf(m)==v}">${l}</button>`).join('')}</div></div>
- <div class="fld"><span class="lab">Übungsstand</span><div class="seg lv" id="slv">${LVS.map((l,i)=>`<button data-v="${i}" aria-pressed="${m.lvl==i}">${l}</button>`).join('')}</div></div>
- <div class="fld"><label class="lab" for="sgoal">Auswendig können bis</label><div class="drow"><input class="inp" type="date" id="sgoal" value="${g?g.d:''}">${g?'<button class="ch" id="sgdone">Kann ich ✓</button>':''}</div>${g?`<p class="mt${cdown(g)[1]?' late':''}" style="margin:8px 0 0">${cdown(g)[0]}</p>`:''}</div>
- <div class="fld"><button class="ch" id="sfav" aria-pressed="false" style="min-height:50px">${ic.fav(m.fav)}${m.fav?'Lieblingsmarsch':'Als Lieblingsmarsch markieren'}</button></div>
- <div class="fld"><span class="lab">Stimmen, die du kannst</span><div class="wrap" id="svo">${VO.map(([k,l])=>`<button class="ch" data-k="${k}" aria-pressed="${m.vo.includes(k)}">${l}</button>`).join('')}</div></div>
- <div class="fld"><label class="lab" for="snote">Notiz – z. B. weitere Stimmen, Tempo, heikle Stellen</label><textarea class="inp" id="snote">${esc(m.note)}</textarea></div>
- <label class="sw"><span>Einfacher Marsch<small>kommt beim Mischeln seltener</small></span><input type="checkbox" id="seasy" ${m.easy?'checked':''}></label>
- <p class="mt" style="margin:14px 0 0">${st.cnt[m.id]?`${st.cnt[m.id]}× gespielt · zuletzt ${ago(st.last[m.id])}`:'Noch nie gespielt'}${m.on?` · Chance im ganzen Topf: ${ch<1?'&lt;1':Math.round(ch)} %`:''}</p>
- <div class="row"><button class="bt go" id="sprac" style="flex:1 1 0;font-size:23px">Jetzt üben</button><button class="bt" id="slog" style="flex:1 1 0;margin:0;font-size:23px">Heute gespielt</button></div>
- <button class="danger" id="sdel">${delArm?'Wirklich löschen? Nochmals tippen':'Marsch löschen'}</button>`}
-function renderSearch(){$('#pn').innerHTML=`${shHead('<h2 style="margin:0">Marsch suchen</h2>')}<input class="inp" id="sq" type="search" enterkeyhint="go" placeholder="Name eintippen, z. B. «fritz» …" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Marsch suchen" value="${esc(SQ)}"><ul class="sugl" id="sres" aria-live="polite"></ul>`;renderSres()}
+ <input class="inp big" id="sname" value="${esc(m.name)}" placeholder="${TX("Name des Marsches")}" aria-label="Name des Marsches" autocomplete="off">
+ <button class="boxrow" id="son" aria-pressed="${m.on}" style="margin-top:8px">${boxSvg(m)}<span>${TX("Angekreuzt")}<small>${m.on?TX("kommt beim Mischeln dran"):TX("kommt nicht ins Mischeln")}</small></span></button>
+ <div class="fld"><span class="lab">${TX("Repertoire der Clique")}</span><div class="seg" id="srp">${[['','Keins'],['jg',TX("Junge Garde")],['st','Stamm']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${rpOf(m)==v}">${l}</button>`).join('')}</div></div>
+ <div class="fld"><span class="lab">${TX("Übungsstand")}</span><div class="seg lv" id="slv">${LVS.map((l,i)=>`<button data-v="${i}" aria-pressed="${m.lvl==i}">${l}</button>`).join('')}</div></div>
+ <div class="fld"><label class="lab" for="sgoal">${TX("Auswendig können bis")}</label><div class="drow"><input class="inp" type="date" id="sgoal" value="${g?g.d:''}">${g?('<button class="ch" id="sgdone">'+TX("Kann ich ✓")+'</button>'):''}</div>${g?`<p class="mt${cdown(g)[1]?' late':''}" style="margin:8px 0 0">${cdown(g)[0]}</p><div class="kpick" id="sgk" role="group" aria-label="Kalender">${[...KAL.map(([k,l])=>[k,l]),['',TX("Keiner")]].map(([k,l])=>`<button class="ch" data-gk="${k}" aria-pressed="${kOf(g)==k}">${kDot(k)}${l}</button>`).join('')}</div>`:''}</div>
+ <div class="fld"><button class="ch" id="sfav" aria-pressed="false" style="min-height:50px">${ic.fav(m.fav)}${m.fav?TX("Lieblingsmarsch"):TX("Als Lieblingsmarsch markieren")}</button></div>
+ <div class="fld"><span class="lab">${TX("Stimmen, die du kannst")}</span><div class="wrap" id="svo">${VO.map(([k,l])=>`<button class="ch" data-k="${k}" aria-pressed="${m.vo.includes(k)}">${l}</button>`).join('')}</div></div>
+ <div class="fld"><label class="lab" for="snote">${TX("Notiz – z. B. weitere Stimmen, Tempo, heikle Stellen")}</label><textarea class="inp" id="snote">${esc(m.note)}</textarea></div>
+ <label class="sw"><span>${TX("Einfacher Marsch")}<small>${TX("kommt beim Mischeln seltener")}</small></span><input type="checkbox" id="seasy" ${m.easy?'checked':''}></label>
+ <p class="mt" style="margin:14px 0 0">${st.cnt[m.id]?`${st.cnt[m.id]}${TX("× gespielt · zuletzt")} ${ago(st.last[m.id])}`:TX("Noch nie gespielt")}${m.on?` ${TX("· Chance im ganzen Topf:")} ${ch<1?'&lt;1':Math.round(ch)} %`:''}</p>
+ <div class="row"><button class="bt go" id="sprac" style="flex:1 1 0;font-size:23px">${TX("Jetzt üben")}</button><button class="bt" id="slog" style="flex:1 1 0;margin:0;font-size:23px">${TX("Heute gespielt")}</button></div>
+ <button class="danger" id="sdel">${delArm?TX("Wirklich löschen? Nochmals tippen"):TX("Marsch löschen")}</button>`}
+function renderSearch(){$('#pn').innerHTML=`${shHead(('<h2 style="margin:0">'+TX("Marsch suchen")+'</h2>'))}<input class="inp" id="sq" type="search" enterkeyhint="go" placeholder="${TX("Name eintippen, z. B. «fritz» …")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Marsch suchen" value="${esc(SQ)}"><ul class="sugl" id="sres" aria-live="polite"></ul>`;renderSres()}
 function renderSres(){const el=$('#sres');if(!el)return;const q=$('#sq').value,t=q.trim();SQ=q;
- if(!t){const r=recent();el.innerHTML=r.length?'<li class="lab" style="margin:12px 0 2px">Zuletzt gespielt</li>'+r.map(m=>sugRow({m,i:-1},'','+ Heute')).join(''):'<li class="mt" style="padding:12px 2px">Tippe ein paar Buchstaben – passende Märsche erscheinen sofort.</li>';return}
+ if(!t){const r=recent();el.innerHTML=r.length?('<li class="lab" style="margin:12px 0 2px">'+TX("Zuletzt gespielt")+'</li>')+r.map(m=>sugRow({m,i:-1},'',TX("+ Heute"))).join(''):('<li class="mt" style="padding:12px 2px">'+TX("Tippe ein paar Buchstaben – passende Märsche erscheinen sofort.")+'</li>');return}
  const r=findM(q);
- el.innerHTML=(r.length?r.map(x=>sugRow(x,q,'+ Heute')).join(''):'<li class="mt" style="padding:12px 2px">Kein Marsch mit diesem Namen.</li>')+(r.some(x=>nrm(x.m.name)==nrm(t))?'':`<li class="sgx"><button class="ch" data-new="todo">«${esc(t)}» auf die Lernliste</button><button class="ch" data-new="m">Als neuen Marsch anlegen</button></li>`)}
-function goalRow(g,wd){const m=byId(g.m);if(!m)return'';const[t,late]=cdown(g);return`<li class="gr${g.done?' ok':''}">${mini(m,g.done)}<button class="gn" data-open="${esc(m.id)}">${esc(m.name)}<small class="${late?'late':''}">${wd?'bis '+fG.format(noon(g.d))+' · ':''}${t}</small></button><button class="ch sm" data-gdone="${esc(g.id)}" aria-pressed="${!!g.done}">${g.done?'Geschafft ✓':'Kann ich'}</button><button class="x" data-gdel="${esc(g.id)}" aria-label="Ziel entfernen">×</button></li>`}
+ el.innerHTML=(r.length?r.map(x=>sugRow(x,q,TX("+ Heute"))).join(''):('<li class="mt" style="padding:12px 2px">'+TX("Kein Marsch mit diesem Namen.")+'</li>'))+(r.some(x=>nrm(x.m.name)==nrm(t))?'':`<li class="sgx"><button class="ch" data-new="todo">«${esc(t)}${TX("» auf die Lernliste")}</button><button class="ch" data-new="m">${TX("Als neuen Marsch anlegen")}</button></li>`)}
+function goalRow(g,wd){const m=byId(g.m);if(!m)return'';const[t,late]=cdown(g),k=kOf(g);return`<li class="gr${g.done?' ok':''}">${miniK(m,k,g.done)}<button class="gn" data-open="${esc(m.id)}">${esc(m.name)}<small class="${late?'late':''}">${k?kDot(k)+KN[k]+' · ':''}${wd?'bis '+fG.format(noon(g.d))+' · ':''}${t}</small></button><button class="ch sm" data-gdone="${esc(g.id)}" aria-pressed="${!!g.done}">${g.done?TX("Geschafft ✓"):TX("Kann ich")}</button><button class="x" data-gdel="${esc(g.id)}" aria-label="Ziel entfernen">×</button></li>`}
 function renderDate(){const d=SD,gs=S.goals.filter(g=>g.d==d&&byId(g.m)),past=d<TODAY();
- $('#pn').innerHTML=`${shHead('<span class="mt" style="margin:0">Auswendig können bis</span>')}<h2>${esc(fWD.format(noon(d)))}</h2>
- ${gs.length?`<ul class="gl">${gs.map(g=>goalRow(g,false)).join('')}</ul>`:`<p class="mt">${past?'Dieser Tag ist schon vorbei.':'Für diesen Tag ist noch nichts eingetragen.'}</p>`}
- <div class="fld"><label class="lab" for="dq">Marsch eintragen</label><input class="inp" id="dq" type="search" enterkeyhint="done" placeholder="Marsch suchen …" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="sugl" id="dres"></ul></div>`;renderDres()}
+ $('#pn').innerHTML=`${shHead(('<span class="mt" style="margin:0">'+TX("Auswendig können bis")+'</span>'))}<h2>${esc(fWD.format(noon(d)))}</h2>
+ ${gs.length?`<ul class="gl">${gs.map(g=>goalRow(g,false)).join('')}</ul>`:`<p class="mt">${past?TX("Dieser Tag ist schon vorbei."):TX("Für diesen Tag ist noch nichts eingetragen.")}</p>`}
+ <div class="fld"><span class="lab">${TX("Kalender")}</span><div class="kpick" id="dk" role="group" aria-label="Kalender fürs neue Ziel">${[...KAL.map(([k,l])=>[k,l]),['',TX("Keiner")]].map(([k,l])=>`<button class="ch" data-dk="${k}" aria-pressed="${DK==k}">${kDot(k)}${l}</button>`).join('')}</div></div>
+ <div class="fld"><label class="lab" for="dq">${TX("Marsch eintragen")}</label><input class="inp" id="dq" type="search" enterkeyhint="done" placeholder="${TX("Marsch suchen …")}" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="sugl" id="dres"></ul></div>`;renderDres()}
 function renderDres(){const el=$('#dres');if(!el)return;const q=$('#dq').value;
- if(!q.trim()){const r=S.marches.filter(m=>m.lvl>0&&!goalOf(m.id)).sort((a,b)=>b.lvl-a.lvl||COLL.compare(a.name,b.name)).slice(0,6);el.innerHTML=r.length?'<li class="lab" style="margin:12px 0 2px">Vorschläge: zum Üben markiert</li>'+r.map(m=>sugRow({m,i:-1},'','Eintragen')).join(''):'<li class="mt" style="padding:12px 2px">Tippe den Namen ein – passende Märsche erscheinen sofort.</li>';return}
- const r=findM(q);el.innerHTML=r.length?r.map(x=>sugRow(x,q,'Eintragen')).join(''):'<li class="mt" style="padding:12px 2px">Kein Marsch mit diesem Namen.</li>'}
+ if(!q.trim()){const r=S.marches.filter(m=>m.lvl>0&&!goalOf(m.id)).sort((a,b)=>b.lvl-a.lvl||COLL.compare(a.name,b.name)).slice(0,6);el.innerHTML=r.length?('<li class="lab" style="margin:12px 0 2px">'+TX("Vorschläge: zum Üben markiert")+'</li>')+r.map(m=>sugRow({m,i:-1},'',TX("Eintragen"))).join(''):'<li class="mt" style="padding:12px 2px">Tippe den Namen ein – passende Märsche erscheinen sofort.</li>';return}
+ const r=findM(q);el.innerHTML=r.length?r.map(x=>sugRow(x,q,TX("Eintragen"))).join(''):('<li class="mt" style="padding:12px 2px">'+TX("Kein Marsch mit diesem Namen.")+'</li>')}
 
 /* ---------- Kalender ---------- */
 let calM=TODAY().slice(0,7);
 function calShift(n){let[y,m]=calM.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}calM=y+'-'+pad(m);renderCal()}
 function renderCal(){const[y,mo]=calM.split('-').map(Number),first=new Date(y,mo-1,1),start=(first.getDay()+6)%7,days=new Date(y,mo,0).getDate(),today=TODAY(),by={};
- for(const g of S.goals)if(byId(g.m))(by[g.d]=by[g.d]||[]).push(g);
+ const kf=['all','fas','gas','will','none'].includes(ui.kf)?ui.kf:'all',inK=g=>kf=='all'||(kf=='none'?!kOf(g):kOf(g)==kf);
+ $('#kchips').innerHTML=[['all',TX("Alle")],...KAL.map(([k,l])=>[k,l]),['none',TX("Ohne Kalender")]].map(([k,l])=>`<button class="ch" data-kf="${k}" aria-pressed="${kf==k}">${k=='all'?'':kDot(k=='none'?'':k)}${l}</button>`).join('');
+ for(const g of S.goals)if(byId(g.m)&&inK(g))(by[g.d]=by[g.d]||[]).push(g);
  $('#cmon').textContent=fMon.format(first);
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join('');
  const n=Math.ceil((start+days)/7)*7;
  for(let i=0;i<n;i++){const dt=new Date(y,mo-1,1-start+i),k=dk(dt),gs=by[k]||[],past=k<today,late=past&&gs.some(g=>!g.done);
-  h+=`<button class="cd${dt.getMonth()!=mo-1?' out':''}${k==today?' tdy':''}${past?' past':''}${late?' late':''}" data-d="${k}" aria-label="${esc(fWD.format(dt))}${gs.length?': '+gs.length+' '+(gs.length==1?'Marsch':'Märsche'):''}"><span class="dn">${dt.getDate()}</span><span class="cr">${gs.slice(0,4).map(g=>mini(byId(g.m),g.done)).join('')}${gs.length>4?`<i>+${gs.length-4}</i>`:''}</span></button>`}
+  h+=`<button class="cd${dt.getMonth()!=mo-1?' out':''}${k==today?' tdy':''}${past?' past':''}${late?' late':''}" data-d="${k}" aria-label="${esc(fWD.format(dt))}${gs.length?': '+gs.length+' '+(gs.length==1?'Marsch':TX("Märsche")):''}"><span class="dn">${dt.getDate()}</span><span class="cr">${gs.slice(0,4).map(g=>miniK(byId(g.m),kOf(g),g.done)).join('')}${gs.length>4?`<i>+${gs.length-4}</i>`:''}</span></button>`}
  $('#cal').innerHTML=h;
- const open=S.goals.filter(g=>!g.done&&byId(g.m)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),ok=S.goals.filter(g=>g.done&&byId(g.m)).sort((a,b)=>a.d<b.d?1:-1);
- $('#gcount').textContent=open.length?`${open.length} ${open.length==1?'Marsch':'Märsche'} noch auswendig zu lernen`:'';
- $('#glist').innerHTML=open.length?open.map(g=>goalRow(g,true)).join(''):'<li class="mt" style="padding:6px 0">Noch keine Ziele. Tippe oben auf ein Datum und wähle einen Marsch.</li>';
- $('#gdone').innerHTML=ok.length?`<details><summary class="lab" style="cursor:pointer;margin:16px 0 4px">Geschafft (${ok.length})</summary><ul class="gl">${ok.map(g=>goalRow(g,true)).join('')}</ul></details>`:''}
+ const open=S.goals.filter(g=>!g.done&&byId(g.m)&&inK(g)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),ok=S.goals.filter(g=>g.done&&byId(g.m)&&inK(g)).sort((a,b)=>a.d<b.d?1:-1);
+ $('#gcount').textContent=open.length?`${open.length} ${open.length==1?'Marsch':TX("Märsche")} ${TX("noch auswendig zu lernen")}`:'';
+ $('#glist').innerHTML=open.length?open.map(g=>goalRow(g,true)).join(''):(kf=='all'?('<li class="mt" style="padding:6px 0">'+TX("Noch keine Ziele. Tippe oben auf ein Datum und wähle einen Marsch.")+'</li>'):('<li class="mt" style="padding:6px 0">'+TX("In diesem Kalender ist nichts offen.")+'</li>'));
+ $('#gdone').innerHTML=ok.length?`<details><summary class="lab" style="cursor:pointer;margin:16px 0 4px">${TX("Geschafft (")}${ok.length})</summary><ul class="gl">${ok.map(g=>goalRow(g,true)).join('')}</ul></details>`:''}
 function goalClick(e){const b=e.target.closest('[data-gdone],[data-gdel],[data-open]');if(!b)return false;
  if(b.dataset.open){openSheet(b.dataset.open);return true}
  const id=b.dataset.gdone||b.dataset.gdel,i=S.goals.findIndex(g=>g.id===id);if(i<0)return true;const g=S.goals[i],nm=byId(g.m)?.name||'';
- if(b.dataset.gdone){g.done=!g.done;saveS();if(g.done)toast(`«${nm}» kannst du auswendig – super!`)}
- else{S.goals.splice(i,1);saveS();toast(`Ziel für «${nm}» entfernt`,()=>{S.goals.splice(i,0,g);saveS();renderCal();if(smode=='d')renderDate()})}
+ if(b.dataset.gdone){g.done=!g.done;saveS();if(g.done)toast(`«${nm}${TX("» kannst du auswendig – super!")}`)}
+ else{S.goals.splice(i,1);saveS();toast(`${TX("Ziel für «")}${nm}${TX("» entfernt")}`,()=>{S.goals.splice(i,0,g);saveS();renderCal();if(smode=='d')renderDate()})}
  renderCal();if(smode=='d')renderDate();return true}
 
 /* ---------- Lernliste & Verlauf ---------- */
 function renderTodo(){const L=S.todo;
- $('#tcount').textContent=L.length?`${L.length} ${L.length==1?'Marsch':'Märsche'}, die du noch lernen willst.`:'Märsche, die du noch lernen willst.';
- $('#tlist').innerHTML=L.length?L.map(t=>`<li class="td"><div class="t">${esc(t.name)}<small>${t.st?'Am Lernen':'Noch nicht angefangen'}</small></div><button class="ch" data-a="st" data-id="${esc(t.id)}" aria-pressed="${!!t.st}">Am Lernen</button><button class="ch" data-a="learn" data-id="${esc(t.id)}">Kann ich → Kreuzliste</button><button class="x" data-a="del" data-id="${esc(t.id)}" aria-label="Von der Lernliste entfernen">×</button></li>`).join(''):'<li class="empty">Noch nichts auf der Liste. Schreib oben einen Marsch hinein, den du lernen willst.</li>'}
+ $('#tcount').textContent=L.length?`${L.length} ${L.length==1?'Marsch':TX("Märsche")}${TX(", die du noch lernen willst.")}`:TX("Märsche, die du noch lernen willst.");
+ $('#tlist').innerHTML=L.length?L.map(t=>`<li class="td"><div class="t">${esc(t.name)}<small>${t.st?TX("Am Lernen"):TX("Noch nicht angefangen")}</small></div><button class="ch" data-a="st" data-id="${esc(t.id)}" aria-pressed="${!!t.st}">${TX("Am Lernen")}</button><button class="ch" data-a="learn" data-id="${esc(t.id)}">${TX("Kann ich → Kreuzliste")}</button><button class="x" data-a="del" data-id="${esc(t.id)}" aria-label="Von der Lernliste entfernen">×</button></li>`).join(''):('<li class="empty">'+TX("Noch nichts auf der Liste. Schreib oben einen Marsch hinein, den du lernen willst.")+'</li>')}
 const openDays=new Set();let firstHist=true;
 function renderHist(){const all=entries().sort((a,b)=>b.t-a.t),g=new Map(),now=TODAY(),st=stats();
  for(const e of all){const k=dk(e.t);if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
  if(firstHist&&g.size){openDays.add(g.keys().next().value);firstHist=false}
- $('#hlist').innerHTML=g.size?[...g].map(([k,es])=>{const d=dd(now,k),t=noon(k);return`<details class="day" data-k="${k}" ${openDays.has(k)?'open':''}><summary>${ic.folder}<span class="dt">${d==0?'Heute':d==1?'Gestern':fW.format(t)}<small>${fD.format(t)}</small></span><span class="cnt">${es.length} ${es.length==1?'Marsch':'Märsche'}</span>${ic.chev}</summary><ul class="ent">${es.slice().sort((a,b)=>a.t-b.t).map(e=>`<li><time>${fT.format(e.t)}</time><span>${esc(byId(e.m)?.name||e.n)}</span><button class="x" data-t="${e.t}" data-m="${esc(e.m)}" aria-label="Eintrag löschen">×</button></li>`).join('')}</ul></details>`}).join(''):'<p class="empty" style="padding:20px 0">Noch nichts gespielt. Sobald du beim Üben auf «Gespielt» tippst, landet der Marsch hier – in einem Ordner pro Tag.</p>'}
+ $('#hlist').innerHTML=g.size?[...g].map(([k,es])=>{const d=dd(now,k),t=noon(k);return`<details class="day" data-k="${k}" ${openDays.has(k)?'open':''}><summary>${ic.folder}<span class="dt">${d==0?TX("Heute"):d==1?TX("Gestern"):fW.format(t)}<small>${fD.format(t)}</small></span><span class="cnt">${es.length} ${es.length==1?'Marsch':TX("Märsche")}</span>${ic.chev}</summary><ul class="ent">${es.slice().sort((a,b)=>a.t-b.t).map(e=>`<li><time>${fT.format(e.t)}</time><span>${esc(byId(e.m)?.name||e.n)}</span><button class="x" data-t="${e.t}" data-m="${esc(e.m)}" aria-label="Eintrag löschen">×</button></li>`).join('')}</ul></details>`}).join(''):('<p class="empty" style="padding:20px 0">'+TX("Noch nichts gespielt. Sobald du beim Üben auf «Gespielt» tippst, landet der Marsch hier – in einem Ordner pro Tag.")+'</p>')}
 
 const fMs=F({month:"short"});
 /* ---------- Streak & Fasnacht ---------- */
@@ -719,13 +806,13 @@ function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=
 function fas(now=Date.now()){const y0=new Date(now).getFullYear();for(let y=y0;y<y0+3;y++){const e=easter(y),s=new Date(y,e.getMonth(),e.getDate()-41,4),end=new Date(y,e.getMonth(),e.getDate()-38,4);if(now<+end)return{s:+s,end:+end}}}
 function fasInfo(){const now=Date.now(),{s}=fas(now),d=dd(dk(s),TODAY());
  if(now>=s){const day=Math.min(3,Math.floor((now-s)/864e5)+1);return{big:'Fasnacht!',sub:`Tag ${day} · gniess es!`,s,live:1}}
- if(d>1)return{big:`${d} Tage`,sub:'bis <span class="xw">zum </span>Morgestraich',s};
- if(d==1)return{big:'Morgen',sub:'um 4 isch Morgestraich!',s};
+ if(d>1)return{big:`${d} ${TX("Tage")}`,sub:'bis <span class="xw">zum </span>Morgestraich',s};
+ if(d==1)return{big:TX("Morgen"),sub:TX("um 4 isch Morgestraich!"),s};
  const h=Math.max(1,Math.ceil((s-now)/36e5));return{big:`${h} ${h==1?'Stunde':'Std.'}`,sub:'bis <span class="xw">zum </span>Morgestraich!',s}}
 function stkSvg(n,on){const t=String(n),fs=t.length>2?34:t.length>1?42:48;return`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${blob(37)}" fill="${on?'#e6332a':'#43302b'}" stroke="${on?'#9e1d16':'#c4473d'}" stroke-width="6"/><text x="50" y="${50+fs*.34}" text-anchor="middle" font-family="Caveat Brush,cursive" font-size="${fs}" fill="#fff">${t}</text></svg>`}
 function renderStrip(){const el=$('#strip');if(!el)return;const st=streak(),f=fasInfo(),og=S.goals.filter(g=>!g.done&&byId(g.m)&&noon(g.d)<=f.s).length;
- const sub=st.cur?(st.td?(st.cur<st.best?`Rekord: ${st.best}`:st.cur>2?'neuer Rekord!':'heute geübt ✓'):'heute noch üben!'):st.best?`Rekord: ${st.best}`:'leg heute los!';
- el.innerHTML=`<button class="sc" data-go="verlauf" data-v="stat" aria-label="Streak: ${st.cur} ${st.cur==1?'Tag':'Tage'} in Folge, ${esc(sub)}. Zur Statistik">${stkSvg(st.cur,st.td)}<span><span class="l1"><b>${st.cur} ${st.cur==1?'Tag':'Tage'}</b><span class="xw"> in Folge</span></span><small>${sub}</small></span></button><button class="sc fz" data-go="kal" aria-label="${esc(f.big+' '+f.sub.replace(/<[^>]+>/g,''))}${og?`, ${og} ${og==1?'Ziel':'Ziele'} bis dahin`:''}. Zum Kalender"><span><span class="l1"><b>${esc(f.big)}</b></span><small>${f.sub}</small></span></button>${(lastNag=nagOn())?`<div class="nag"><span><b>Zeit für eine Sicherung.</b> ${ui.xp?'Letzte Datei: '+esc(ago(ui.xp))+'.':'Du hast noch nie eine Datei gespeichert.'}</span><button class="ch sm" data-nag="s">Speichern</button><button class="x" data-nag="x" aria-label="Später erinnern">×</button></div>`:''}`}
+ const sub=st.cur?(st.td?(st.cur<st.best?`Rekord: ${st.best}`:st.cur>2?TX("neuer Rekord!"):TX("heute geübt ✓")):TX("heute noch üben!")):st.best?`Rekord: ${st.best}`:TX("leg heute los!");
+ el.innerHTML=`<button class="sc" data-go="verlauf" data-v="stat" aria-label="Streak: ${st.cur} ${st.cur==1?'Tag':TX("Tage")} in Folge, ${esc(sub)}. Zur Statistik">${stkSvg(st.cur,st.td)}<span><span class="l1"><b>${st.cur} ${st.cur==1?'Tag':TX("Tage")}</b><span class="xw"> ${TX("in Folge")}</span></span><small>${sub}</small></span></button><button class="sc fz" data-go="kal" aria-label="${esc(f.big+' '+f.sub.replace(/<[^>]+>/g,''))}${og?`, ${og} ${og==1?'Ziel':TX("Ziele")} bis dahin`:''}. Zum Kalender"><span><span class="l1"><b>${esc(f.big)}</b></span><small>${f.sub}</small></span></button>${(lastNag=nagOn())?`<div class="nag"><span><b>${TX("Zeit für eine Sicherung.")}</b> ${ui.xp?(TX("Letzte Datei:")+' ')+esc(ago(ui.xp))+'.':TX("Du hast noch nie eine Datei gespeichert.")}</span><button class="ch sm" data-nag="s">${TX("Speichern")}</button><button class="x" data-nag="x" aria-label="Später erinnern">×</button></div>`:''}`}
 
 /* ---------- Statistik ---------- */
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -734,7 +821,7 @@ const lvC=n=>HMC[n<=1?0:n<=2?1:n<=4?2:3];
 const dayR=(k,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${blob(hsh(k)%900+1)}" fill="${lvC(c)}" stroke="${shade(lvC(c),.62)}" stroke-width="6"/></svg>`;
 const LVC=['#3fa04f','#f7c600','#e6332a'];
 let statSel=null,statWk=null;
-function datTxt(){const s=syncState(),a={anon:'Bis jetzt nur auf diesem Gerät gespeichert. Melde dich unter «Sicherung» an, dann ist alles auch online gesichert.',ok:'Alles gespeichert, auf dem Gerät und in deinem Konto. Jeden Tag entsteht automatisch eine Sicherung.',up:'Wird gerade ins Konto hochgeladen. Auf dem Gerät ist schon alles gespeichert.',wait:'Verbinde mit deinem Konto. Auf dem Gerät ist schon alles gespeichert.',off:'Gerade offline. Auf dem Gerät ist alles gespeichert und wird hochgeladen, sobald du wieder Internet hast.',local:'Alles ist auf diesem Gerät gespeichert. Speichere zur Sicherheit ab und zu eine Sicherungsdatei.',err:'Das Hochladen klappt gerade nicht. Auf dem Gerät ist alles gespeichert.'}[s];
+function datTxt(){const s=syncState(),a={anon:'Bis jetzt nur auf diesem Gerät gespeichert. Melde dich unter «Sicherung» an, dann ist alles auch online gesichert.',ok:TX("Alles gespeichert, auf dem Gerät und in deinem Konto. Jeden Tag entsteht automatisch eine Sicherung."),up:'Wird gerade ins Konto hochgeladen. Auf dem Gerät ist schon alles gespeichert.',wait:'Verbinde mit deinem Konto. Auf dem Gerät ist schon alles gespeichert.',off:'Gerade offline. Auf dem Gerät ist alles gespeichert und wird hochgeladen, sobald du wieder Internet hast.',local:'Alles ist auf diesem Gerät gespeichert. Speichere zur Sicherheit ab und zu eine Sicherungsdatei.',err:'Das Hochladen klappt gerade nicht. Auf dem Gerät ist alles gespeichert.'}[s];
  return esc(a)+(ui.xp?` Letzte Sicherungsdatei: ${esc(ago(ui.xp))}.`:'')}
 function renderStat(){const el=$('#vp-stat');if(!el||ui.tab!='verlauf'||ui.vtab!='stat')return;
  const dc=dayCounts(),st=streak(dc),all=entries(),t=TODAY(),ws=wkStart(t),sts=stats();
@@ -746,46 +833,46 @@ function renderStat(){const el=$('#vp-stat');if(!el||ui.tab!='verlauf'||ui.vtab!
  let hm=`<div class="hm" style="--w:${W}"><span></span>${labs.map(l=>`<span class="ml">${l}</span>`).join('')}`;
  for(let i=0;i<7;i++){hm+=`<span class="wl">${['Mo','','Mi','','Fr','','So'][i]}</span>`;
   for(let w=0;w<W;w++){const k=addD(hs,7*w+i),c=dc[k]||0;if(k>t){hm+='<span></span>';continue}
-   hm+=`<button data-hk="${k}" class="${k==t?'tdy':''}${statSel==k?' sel':''}" aria-label="${fG.format(noon(k))}: ${c?c+' '+(c==1?'Marsch':'Märsche'):'nicht geübt'}">${c?dayR(k,c):'<i></i>'}</button>`}}
+   hm+=`<button data-hk="${k}" class="${k==t?'tdy':''}${statSel==k?' sel':''}" aria-label="${fG.format(noon(k))}: ${c?c+' '+(c==1?'Marsch':TX("Märsche")):TX("nicht geübt")}">${c?dayR(k,c):'<i></i>'}</button>`}}
  hm+='</div>';
- let hr='Tippe auf einen Tag.';if(statSel){const es=all.filter(e=>dk(e.t)==statSel).sort((a,b)=>a.t-b.t),nm=[...new Set(es.map(e=>byId(e.m)?.name||e.n))];hr=`<b>${fWD.format(noon(statSel))}</b><br>${es.length?`${es.length} ${es.length==1?'Marsch':'Märsche'}: ${esc(nm.slice(0,5).join(', '))}${nm.length>5?' …':''}`:'nicht geübt'}`}
+ let hr=TX("Tippe auf einen Tag.");if(statSel){const es=all.filter(e=>dk(e.t)==statSel).sort((a,b)=>a.t-b.t),nm=[...new Set(es.map(e=>byId(e.m)?.name||e.n))];hr=`<b>${fWD.format(noon(statSel))}</b><br>${es.length?`${es.length} ${es.length==1?'Marsch':TX("Märsche")}: ${esc(nm.slice(0,5).join(', '))}${nm.length>5?' …':''}`:TX("nicht geübt")}`}
  const NW=8,wk=[];for(let w=NW-1;w>=0;w--){const a=addD(ws,-7*w),b=addD(a,7);let n=0;for(const e of all){const k=dk(e.t);if(k>=a&&k<b)n++}wk.push({a,n})}
  const mx=Math.max(4,...wk.map(x=>x.n)),sw=statWk==null?NW-1:statWk,sx=wk[sw];
- const bars=`<div class="bars">${wk.map((x,i)=>`<button data-wk="${i}" class="${i==NW-1?'cw':''}${statWk===i?' sel':''}" aria-label="Woche ab ${fG.format(noon(x.a))}: ${x.n} ${x.n==1?'Marsch':'Märsche'}"><em style="bottom:calc(${(x.n/mx*100).toFixed(1)}% + 4px)">${i==NW-1||statWk===i?x.n:''}</em><i style="height:${(x.n/mx*100).toFixed(1)}%"></i></button>`).join('')}</div><div class="bxl">${wk.map(x=>`<span>${dS(x.a)}</span>`).join('')}</div>`;
+ const bars=`<div class="bars">${wk.map((x,i)=>`<button data-wk="${i}" class="${i==NW-1?'cw':''}${statWk===i?' sel':''}" aria-label="Woche ab ${fG.format(noon(x.a))}: ${x.n} ${x.n==1?'Marsch':TX("Märsche")}"><em style="bottom:calc(${(x.n/mx*100).toFixed(1)}% + 4px)">${i==NW-1||statWk===i?x.n:''}</em><i style="height:${(x.n/mx*100).toFixed(1)}%"></i></button>`).join('')}</div><div class="bxl">${wk.map(x=>`<span>${dS(x.a)}</span>`).join('')}</div>`;
  const top=Object.entries(sts.cnt).map(([id,n])=>({m:byId(id),n})).filter(x=>x.m).sort((p,q)=>q.n-p.n||COLL.compare(p.m.name,q.m.name)).slice(0,6),tmx=top.length?top[0].n:1;
  const neg=S.marches.filter(m=>m.on&&m.name.trim()).map(m=>({m,l:sts.last[m.id]||0})).sort((p,q)=>p.l-q.l||COLL.compare(p.m.name,q.m.name)).slice(0,5);
  const lc=[0,0,0];for(const m of S.marches)lc[m.lvl||0]++;
  const gs=S.goals.filter(g=>byId(g.m)),gDone=gs.filter(g=>g.done).length,gLate=gs.filter(g=>!g.done&&g.d<t).length,gOpen=gs.filter(g=>!g.done).length,fz=fas().s,gF=gs.filter(g=>!g.done&&noon(g.d)<=fz).length;
  el.innerHTML=`<div class="tafel"><h2>Statistik</h2>
-  <div class="stats"><div class="st"><b>${st.cur}</b><span>${st.cur==1?'Tag':'Tage'} in Folge${st.cur&&!st.td?', heute noch offen':''}</span></div><div class="st"><b>${st.best}</b><span>Rekord: Tage am Stück</span></div><div class="st"><b>${wkN}</b><span>Märsche diese Woche, an ${wkD} ${wkD==1?'Tag':'Tagen'}</span></div><div class="st"><b>${all.length}</b><span>Märsche total${first?', seit '+fS.format(first):''}</span></div></div>
-  <span class="lab">Diese Woche</span><div class="wk">${wdots}</div></div>
- <div class="tafel"><h3>Übungstage</h3><p class="mt">Die letzten 12 Wochen. Jedes Räppli ist ein Tag, an dem du geübt hast, je heller, desto mehr Märsche.</p>${hm}
-  <div class="lgd2"><span>1</span>${[1,2,3,5].map(c=>dayR('l'+c,c)).join('')}<span>5+ Märsche</span></div><p class="rd" aria-live="polite">${hr}</p></div>
- <div class="tafel"><h3>Märsche pro Woche</h3>${bars}<p class="rd" aria-live="polite"><b>${sw==NW-1?'Diese Woche':'Woche ab '+fG.format(noon(sx.a))}</b>: ${sx.n} ${sx.n==1?'Marsch':'Märsche'}</p></div>
- <div class="tafel"><h3>Am meisten gespielt</h3>${top.length?`<ul class="tpl">${top.map(x=>`<li><button class="tp" data-open="${esc(x.m.id)}">${mini(x.m)}<span class="tn">${esc(x.m.name)}<i style="width:${Math.max(4,x.n/tmx*100).toFixed(0)}%"></i></span><b>${x.n}×</b></button></li>`).join('')}</ul>`:'<p class="mt">Noch nichts gespielt.</p>'}
-  <h3 style="margin-top:22px">Lange nicht mehr gespielt</h3><p class="mt" style="margin-bottom:0">Aus dem Topf, am längsten her zuerst.</p>${neg.length?`<ul class="tpl">${neg.map(x=>`<li><button class="tp" data-open="${esc(x.m.id)}">${mini(x.m)}<span class="tn">${esc(x.m.name)}<small>${x.l?'zuletzt '+ago(x.l):'noch nie gespielt'}</small></span></button></li>`).join('')}</ul>`:'<p class="mt">Kein Marsch angekreuzt.</p>'}</div>
- <div class="tafel"><h3>Übungsstand</h3><div class="stk" role="img" aria-label="${LVS.map((l,i)=>l+': '+lc[i]).join(', ')}">${lc.map((n,i)=>n?`<span style="flex:${n};background:${LVC[i]}"></span>`:'').join('')}</div>
+  <div class="stats"><div class="st"><b>${st.cur}</b><span>${st.cur==1?'Tag':TX("Tage")} ${TX("in Folge")}${st.cur&&!st.td?TX(", heute noch offen"):''}</span></div><div class="st"><b>${st.best}</b><span>${TX("Rekord: Tage am Stück")}</span></div><div class="st"><b>${wkN}</b><span>${TX("Märsche diese Woche, an")} ${wkD} ${wkD==1?'Tag':'Tagen'}</span></div><div class="st"><b>${all.length}</b><span>${TX("Märsche total")}${first?(TX(", seit")+' ')+fS.format(first):''}</span></div></div>
+  <span class="lab">${TX("Diese Woche")}</span><div class="wk">${wdots}</div></div>
+ <div class="tafel"><h3>${TX("Übungstage")}</h3><p class="mt">${TX("Die letzten 12 Wochen. Jedes Räppli ist ein Tag, an dem du geübt hast, je heller, desto mehr Märsche.")}</p>${hm}
+  <div class="lgd2"><span>1</span>${[1,2,3,5].map(c=>dayR('l'+c,c)).join('')}<span>${TX("5+ Märsche")}</span></div><p class="rd" aria-live="polite">${hr}</p></div>
+ <div class="tafel"><h3>${TX("Märsche pro Woche")}</h3>${bars}<p class="rd" aria-live="polite"><b>${sw==NW-1?TX("Diese Woche"):(TX("Woche ab")+' ')+fG.format(noon(sx.a))}</b>: ${sx.n} ${sx.n==1?'Marsch':TX("Märsche")}</p></div>
+ <div class="tafel"><h3>${TX("Am meisten gespielt")}</h3>${top.length?`<ul class="tpl">${top.map(x=>`<li><button class="tp" data-open="${esc(x.m.id)}">${mini(x.m)}<span class="tn">${esc(x.m.name)}<i style="width:${Math.max(4,x.n/tmx*100).toFixed(0)}%"></i></span><b>${x.n}×</b></button></li>`).join('')}</ul>`:('<p class="mt">'+TX("Noch nichts gespielt.")+'</p>')}
+  <h3 style="margin-top:22px">${TX("Lange nicht mehr gespielt")}</h3><p class="mt" style="margin-bottom:0">${TX("Aus dem Topf, am längsten her zuerst.")}</p>${neg.length?`<ul class="tpl">${neg.map(x=>`<li><button class="tp" data-open="${esc(x.m.id)}">${mini(x.m)}<span class="tn">${esc(x.m.name)}<small>${x.l?(TX("zuletzt")+' ')+ago(x.l):TX("noch nie gespielt")}</small></span></button></li>`).join('')}</ul>`:('<p class="mt">'+TX("Kein Marsch angekreuzt.")+'</p>')}</div>
+ <div class="tafel"><h3>${TX("Übungsstand")}</h3><div class="stk" role="img" aria-label="${LVS.map((l,i)=>l+': '+lc[i]).join(', ')}">${lc.map((n,i)=>n?`<span style="flex:${n};background:${LVC[i]}"></span>`:'').join('')}</div>
   <div class="lgd">${LVS.map((l,i)=>`<span><i style="background:${LVC[i]}"></i>${l} <b>${lc[i]}</b></span>`).join('')}</div>
-  <p class="mt" style="margin:16px 0 0"><b>Auswendig-Ziele:</b> ${gDone} geschafft · ${gOpen} offen${gLate?` · <span class="late">${gLate} überfällig</span>`:''}${gF?`<br>Bis zum Morgestraich noch ${gF} ${gF==1?'Ziel':'Ziele'} offen.`:''}</p></div>
- <div class="tafel"><h3>Deine Daten</h3><p class="mt" id="sdat">${datTxt()}</p><button class="bt" data-bk="1">Sicherung &amp; Papierkorb</button></div>`}
+  <p class="mt" style="margin:16px 0 0"><b>${TX("Auswendig-Ziele:")}</b> ${gDone} ${TX("geschafft ·")} ${gOpen} offen${gLate?` · <span class="late">${gLate} überfällig</span>`:''}${gF?`<br>${TX("Bis zum Morgestraich noch")} ${gF} ${gF==1?'Ziel':TX("Ziele")} ${TX("offen.")}`:''}</p></div>
+ <div class="tafel"><h3>${TX("Deine Daten")}</h3><p class="mt" id="sdat">${datTxt()}</p><button class="bt" data-bk="1">Sicherung &amp; Papierkorb</button></div>`}
 function showV(){const st=ui.vtab=='stat';$('#vp-hist').hidden=st;$('#vp-stat').hidden=!st;document.querySelectorAll('#vsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==ui.vtab));if(st)renderStat()}
 
 /* ---------- Sicherungs-Blatt ---------- */
 let bArm=null,pendImp=null,showT=false;
 const bakSum=b=>{const m=(b&&b.S&&Array.isArray(b.S.marches))?b.S.marches.length:0,n=nEnt(b&&b.H);return`${m} Märsche · ${n} ${n==1?'Eintrag':'Einträge'}`};
 function openBackup(){acDel=false;cleanNew();smode='b';sid=null;bArm=null;pendImp=null;showT=false;renderSheet();showSheet();loadSrv()}
-function renderBackup(){$('#pn').innerHTML=`${shHead('<h2 style="margin:0">Sicherung</h2>')}
+function renderBackup(){$('#pn').innerHTML=`${shHead(('<h2 style="margin:0">'+TX("Sicherung")+'</h2>'))}
  <div class="bst" id="bstat"></div>${acctHtml()}
  <ul class="bl">${CFG||db?'<li><b>Sofort auf dem Gerät.</b> Jede Änderung wird im selben Moment gespeichert, auch ohne Internet.</li><li><b>Gleich danach im Konto.</b> Klappt das Hochladen nicht, versucht es die App immer wieder.</li><li><b>Nichts wird überschrieben.</b> Übst du auf zwei Geräten, wird beides zusammengeführt.</li><li><b>Jeden Tag eine Sicherung</b> im Konto und auf dem Gerät, dazu eine pro Monat.</li>':'<li><b>Sofort auf dem Gerät.</b> Jede Änderung wird im selben Moment gespeichert, auch ohne Internet.</li><li><b>Jeden Tag eine Sicherung</b> auf dem Gerät.</li><li><b>Papierkorb:</b> Gelöschtes kannst du zurückholen.</li><li><b>Wichtig:</b> Geht das Handy verloren oder löschst du die App vom Home-Bildschirm, ist ohne Sicherungsdatei alles weg. Speichere darum regelmässig eine Datei, zum Beispiel in iCloud Drive.</li>'}</ul>
  <div class="fld"><span class="lab">Sicherungsdatei, zum Beispiel für iCloud Drive</span><button class="bt go" id="bexp">Datei speichern</button>
-  <p class="mt" id="bxp" style="margin:8px 0 0">${ui.xp?'Letzte Datei: '+ago(ui.xp):'Du hast noch keine Datei gespeichert.'}</p>
+  <p class="mt" id="bxp" style="margin:8px 0 0">${ui.xp?(TX("Letzte Datei:")+' ')+ago(ui.xp):'Du hast noch keine Datei gespeichert.'}</p>
   <div class="wrap" style="margin-top:10px"><button class="ch" id="bimp">Datei laden</button><button class="ch" id="btxt" aria-pressed="${showT}">Als Text</button></div>
   <input type="file" id="bfile" accept=".json,application/json,text/plain" hidden><div id="bta"></div></div>
  <div class="fld"><span class="lab">Automatische Sicherungen</span><p class="mt" style="margin:0 0 4px">Beim Zurückholen kommt alles aus der Sicherung zurück. Was du seither gemacht hast, bleibt.</p><ul class="gl" id="blist"></ul></div>
  <div class="fld"><span class="lab">Papierkorb</span><ul class="gl" id="btrash"></ul></div>${window.MT_STANDALONE?privHtml():''}`;
  renderBStat();renderBTa();renderBList();renderTrash()}
 function renderBStat(){const el=$('#bstat');if(!el)return;const s=syncState(),T={anon:['off','Bis jetzt nur auf diesem Gerät gespeichert. Melde dich an, dann ist alles zusätzlich online gesichert.'],ok:['ok','Alles ist gespeichert: auf diesem Gerät und in deinem Konto.'],up:['up','Wird gerade ins Konto hochgeladen. Auf dem Gerät ist schon alles gespeichert.'],wait:['up','Verbinde mit deinem Konto. Auf dem Gerät ist schon alles gespeichert.'],off:['off','Gerade offline. Auf dem Gerät ist alles gespeichert und wird hochgeladen, sobald du wieder Internet hast.'],local:['off',window.MT_STANDALONE?'Alles ist auf diesem Gerät gespeichert. Ein Konto ist nicht eingerichtet, darum ist die Sicherungsdatei dein Schutz.':'Nur auf diesem Gerät gespeichert, weil die App gerade mit keinem Konto verbunden ist. Speichere ab und zu eine Sicherungsdatei.'],err:['off','Das Hochladen klappt gerade nicht. Auf dem Gerät ist alles gespeichert. Speichere zur Sicherheit eine Datei.']}[s];
- el.dataset.s=T[0];el.innerHTML=`<i></i><span>${T[1]}${s=='ok'&&lastUp?`<small>Zuletzt hochgeladen um ${fT.format(lastUp)} Uhr</small>`:''}</span>`}
+ el.dataset.s=T[0];el.innerHTML=`<i></i><span>${T[1]}${s=='ok'&&lastUp?`<small>${TX("Zuletzt hochgeladen um")} ${fT.format(lastUp)} Uhr</small>`:''}</span>`}
 function renderBTa(){const el=$('#bta');if(!el)return;let h='';
  if(pendImp)h+=`<div class="imp"><b>Sicherung gefunden</b><span>${pendImp.at?fWD.format(pendImp.at)+' · ':''}${bakSum(pendImp)}</span><div class="wrap" style="margin-top:10px"><button class="ch" data-rest="imp" aria-pressed="${bArm=='imp'}">${bArm=='imp'?'Sicher? Nochmals tippen':'Zurückholen'}</button><button class="ch" id="bimpx">Abbrechen</button></div></div>`;
  if(showT)h+=`<label class="lab" for="bjs" style="margin-top:14px">Kopiere diesen Text und lege ihn zum Beispiel in Notizen ab</label><textarea class="inp" id="bjs" readonly rows="3">${esc(JSON.stringify(expObj()))}</textarea><button class="ch" id="bcopy" style="margin-top:8px">Text kopieren</button>
@@ -797,7 +884,7 @@ function renderBList(){const el=$('#blist');if(!el)return;const rows=[];
  rows.sort((p,q)=>q.at-p.at);
  el.innerHTML=(rows.length?rows.map(r=>`<li class="gr"><span class="gn">${fG.format(r.at)}, ${fT.format(r.at)}<small>${esc(r.src)} · ${bakSum(r.b)}${r.b.part?' · nur neuere Monate':''}</small></span><button class="ch sm" data-rest="${esc(r.key)}" aria-pressed="${bArm==r.key}">${bArm==r.key?'Sicher?':'Zurückholen'}</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Noch keine Sicherung. Die erste entsteht heute.</li>')+(db&&!srvL?'<li class="empty" style="padding:8px 0">Sicherungen im Konto werden geladen …</li>':'')}
 function renderTrash(){const el=$('#btrash');if(!el)return;const L=trashL();
- el.innerHTML=L.length?L.map(([t,i])=>`<li class="gr">${t.k=='m'?mini(t.it,true):''}<span class="gn">${esc(t.it.name)}<small>${t.k=='m'?'Marsch':'Lernliste'} · gelöscht ${ago(t.at)}</small></span><button class="ch sm" data-untrash="${i}">Zurückholen</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Leer. Gelöschte Märsche und Lernlisten-Einträge landen hier.</li>'}
+ el.innerHTML=L.length?L.map(([t,i])=>`<li class="gr">${t.k=='m'?mini(t.it,true):''}<span class="gn">${esc(t.it.name)}<small>${t.k=='m'?'Marsch':TX("Lernliste")} · gelöscht ${ago(t.at)}</small></span><button class="ch sm" data-untrash="${i}">Zurückholen</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Leer. Gelöschte Märsche und Lernlisten-Einträge landen hier.</li>'}
 function backupClick(b){
  if(b.id=='ain')return authDo('in');if(b.id=='anew')return authDo('new');if(b.id=='aout')return authOut();if(b.id=='apchg')return acctPw();if(b.id=='adel')return acctDel();
  if(b.id=='bexp')return doExport();
@@ -810,24 +897,26 @@ function backupClick(b){
   const src=rs=='imp'?pendImp:rs[0]=='l'?locL()[+rs.slice(1)]:((srvL||[]).find(x=>'k'+x.id==rs)||{}).b;
   if(!src)return toast('Diese Sicherung ist nicht mehr da.');const r=restore(src.S,src.H);pendImp=null;showT=false;
   if(!r)toast('Diese Sicherung lässt sich nicht lesen.');
-  else{const p=[r.nm&&`${r.nm} ${r.nm==1?'Marsch':'Märsche'}`,r.nt&&`${r.nt} auf der Lernliste`,r.ne&&`${r.ne} ${r.ne==1?'Eintrag':'Einträge'} im Verlauf`,r.nu&&`${r.nu} ${r.nu==1?'Marsch':'Märsche'} ergänzt`].filter(Boolean);toast(p.length?'Zurückgeholt: '+p.join(', '):'Alles war schon da. Es hat nichts gefehlt.')}
+  else{const p=[r.nm&&`${r.nm} ${r.nm==1?'Marsch':TX("Märsche")}`,r.nt&&`${r.nt} auf der Lernliste`,r.ne&&`${r.ne} ${r.ne==1?'Eintrag':'Einträge'} im Verlauf`,r.nu&&`${r.nu} ${r.nu==1?'Marsch':TX("Märsche")} ergänzt`].filter(Boolean);toast(p.length?'Zurückgeholt: '+p.join(', '):'Alles war schon da. Es hat nichts gefehlt.')}
   return renderBackup()}
  const ut=b.dataset.untrash;if(ut!=null){const n=unTrash(+ut);if(n)toast(`«${n}» ist zurück`);return renderBackup()}}
 
 /* ---------- Tabs ---------- */
 let lastTab=null,lastCol=-1;
-function navR(){const p=document.querySelector(`nav button[data-t="${ui.tab}"] .rb path`);if(!p)return;const pool=[0,2,3,4,5,6,7].filter(i=>i!=lastCol),ci=pool[Math.floor(Math.random()*pool.length)],c=COL[ci][0];lastCol=ci;
+function navR(){const p=document.querySelector(`nav button[data-t="${ui.tab}"] .rb path`);if(!p)return;
+ if(ui.off){const[c,s]=MED[Math.floor(Math.random()*3)];p.setAttribute('d','M50 12A30 30 0 1 1 49.99 12Z');p.setAttribute('fill',c);p.setAttribute('stroke',s);p.setAttribute('stroke-width','6');p.parentNode.style.setProperty('--r','0deg');return}const pool=[0,2,3,4,5,6,7].filter(i=>i!=lastCol),ci=pool[Math.floor(Math.random()*pool.length)],c=COL[ci][0];lastCol=ci;
  p.setAttribute('d',Math.random()<.3?CIRC:blob(Math.floor(Math.random()*900)+1));p.setAttribute('fill',c);p.setAttribute('stroke',shade(c,.62));p.setAttribute('stroke-width','5');p.parentNode.style.setProperty('--r',(Math.random()*80-40).toFixed(0)+'deg')}
-function showTab(refresh){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+ui.tab));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==ui.tab?'page':'false'));$('#mode').hidden=ui.tab!='ueben';showV();
- if(ui.tab!==lastTab){lastTab=ui.tab;navR()}if(refresh&&ui.tab=='ueben')refreshStage()}
-function renderAll(){if(P.cur&&!byId(P.cur))P.cur=null;renderMode();showTab(false);
- if(ui.tab=='ueben'&&!P.spin){if(ui.mode=='rp'){if(!P.cur)layoutField(cand(),false)}else renderHelge(false)}
- if(!P.spin)renderCtl();renderStrip();renderToday();renderList();renderCal();renderTodo();renderHist()}
+function showTab(refresh){const vt=stg()?'ueben':ui.tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+vt));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==ui.tab?'page':'false'));$('#mode').hidden=!(ui.tab=='ueben'||ui.tab=='einsp');showV();
+ $('#v-ueben').setAttribute('aria-label',ctx()=='losen'?'Löseln':ctx()=='einsp'?'Einspielen':'Üben');
+ if(ui.tab!==lastTab){lastTab=ui.tab;navR()}if(stg())renderMode();if(refresh&&stg())refreshStage();if(ui.tab=='wk')renderWk()}
+function renderAll(){for(const p of Object.values(PS))if(p.cur&&!byId(p.cur))p.cur=null;if(PS.losen.cur&&!wkIds().has(PS.losen.cur))PS.losen.cur=null;renderMode();showTab(false);
+ if(stg()&&!P.spin){if(md()=='rp'){if(!P.cur){layoutField(cand(),false);hideBig()}}else renderHelge(false)}
+ if(!P.spin)renderCtl();renderStrip();renderToday();renderList();renderCal();renderTodo();renderHist();renderWk()}
 
 let tT;function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Rückgängig</button>':''}`;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),5000);if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.remove('on')}}
 function addEntry(id){const m=byId(id);if(!m)return null;const t=Date.now(),ym=dk(t).slice(0,7),b=H[ym]||(H[ym]={u:0,e:[]});b.e=[...b.e,{t,m:id,n:m.name}];b.u=t;saveH(ym);return{t,id,name:m.name}}
 function dropEntry(t,id){const ym=dk(t).slice(0,7),b=H[ym];if(!b)return;b.e=b.e.filter(e=>!(e.t===t&&e.m===id));b.u=Date.now();saveH(ym)}
-function done(){const r=addEntry(P.cur);if(!r)return;toast(`«${r.name}» eingetragen`,()=>{dropEntry(r.t,r.id);renderAll()});renderList();renderHist();next()}
+function done(){const r=addEntry(P.cur);if(!r)return;toast(`«${r.name}${TX("» eingetragen")}`,()=>{dropEntry(r.t,r.id);renderAll()});renderList();renderHist();next()}
 
 /* ---------- Speichern: sofort auf dem Gerät, danach ins Konto, nie überschreiben ---------- */
 let db=null,uid=null,live=false,tried=false,slow=false,flushing=false,flT=null,retryN=0,syncErr='',lastUp=0,initTO=null,lsWarn=false;
@@ -838,8 +927,8 @@ function stampL(cur,old,F,now,kind,oldG){const om=new Map(old.map(x=>[x.id,x])),
   if(!o){for(const f of F)it.ts[f]=now}else for(const f of F)if(tv(it[f])!==tv(o[f]))it.ts[f]=now}
  for(const o of old)if(!seen.has(o.id)){S.del[o.id]=now;if(kind&&String(o.name||'').trim())S.trash.unshift({k:kind,at:now,it:clone(o),g:oldG?oldG.filter(g=>g.m===o.id).map(clone):[]})}}
 function stamp(){const now=Math.max(Date.now(),(S.u||0)+1);
- stampL(S.marches,shS.marches,MF,now,'m',shS.goals);stampL(S.todo,shS.todo,TF,now,'t');stampL(S.goals,shS.goals,GF,now,null);
- if(S.easyF!==shS.easyF)S.ts.easyF=now;if(S.trash.length>40)S.trash.length=40;S.u=now;shS=clone(S)}
+ stampL(S.marches,shS.marches,MF,now,'m',shS.goals);stampL(S.todo,shS.todo,TF,now,'t');stampL(S.goals,shS.goals,GF,now,null);stampL(S.comp,shS.comp||[],CF,now,null);
+ if(S.easyF!==shS.easyF)S.ts.easyF=now;if(S.ok!==shS.ok)S.ts.ok=now;if(S.trash.length>40)S.trash.length=40;S.u=now;shS=clone(S)}
 function stampH(ym){const b=H[ym];if(!b)return;const now=Date.now();if(!isO(b.x))b.x={};const old=shH[ym]||{e:[]},ok=new Set(old.e.map(ek)),ck=new Set();
  for(const e of b.e){const k=ek(e);ck.add(k);if(!ok.has(k)&&(+b.x[k]||0)>=(e.a||e.t))e.a=Math.max(now,(+b.x[k]||0)+1)}
  for(const e of old.e){const k=ek(e);if(!ck.has(k))b.x[k]=now}
@@ -865,7 +954,7 @@ async function flush(){clearTimeout(flT);if(!db||!uid||!live||flushing||!dirty.s
  else{retryN=0;syncErr='';if(dirty.size)return schedFlush(60)}
  updSync()}
 function syncState(){if(!tried)return'wait';if(CFG&&!FB)return fbFail?'off':'wait';if(CFG&&!fbUser)return'anon';if(!db||syncErr=='ro')return'local';if(syncErr=='hard')return'err';if(!live)return slow?'off':'wait';if(syncErr=='soft')return'off';return dirty.size||flushing?'up':'ok'}
-const SYT={wait:'Verbinde …',up:'Speichert …',ok:'Gespeichert',off:'Offline, auf dem Gerät',local:'Auf dem Gerät',anon:'Nicht angemeldet',err:'Nur auf dem Gerät'};
+const SYT={wait:'Verbinde …',up:'Speichert …',ok:TX("Gespeichert"),off:'Offline, auf dem Gerät',local:'Auf dem Gerät',anon:'Nicht angemeldet',err:'Nur auf dem Gerät'};
 function updSync(){const s=syncState(),el=$('#sync');if(el){el.dataset.s=s;el.querySelector('span').textContent=SYT[s]}if(smode=='b')renderBStat();const d=$('#sdat');if(d)d.innerHTML=datTxt();if(nagOn()!==lastNag)renderStrip();const wr=wReady();if(wr!==wasR){wasR=wr;if(!(wr&&ensureRep())&&!S.marches.length)renderList()}maybeWelcome()}
 let wasR=false;
 function onSnap(snap){let ch=false;const seen=new Set();
@@ -946,7 +1035,7 @@ async function acctDel(){const pw=($('#adpw')||{}).value||'',msg=$('#amsg2'),say
  catch(e){console.warn('Konto löschen',e);acBusy=false;acDel=false;db=d;uid=u;listen();renderBackup();const m=$('#amsg2');if(m)m.textContent='Das Löschen hat nicht geklappt. Deine Daten sind noch da. Versuch es mit Internet nochmals.';return}
  acBusy=false;acDel=false;wipeDev();toast('Dein Konto und alle Daten darin sind gelöscht.');openWelcome()}
 function wipeDev(){try{localStorage.removeItem(LK);localStorage.removeItem(LB)}catch(_){}
- S=fresh();H={};shS=clone(S);shH={};dirty.clear();P.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
+ S=fresh();H={};shS=clone(S);shH={};dirty.clear();for(const p of Object.values(PS))p.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
 async function authOut(){if(!live||dirty.size||flushing)return toast('Noch ist nicht alles hochgeladen. Warte, bis oben «Gespeichert» steht.');
  if(!acArm){acArm=true;return renderBackup()}acArm=false;
  try{await FB.Au.signOut(FB.auth)}catch(e){return toast('Abmelden hat nicht geklappt.')}
@@ -971,7 +1060,7 @@ function acctHtml(){if(!CFG)return'';
   <p class="mt" style="margin:10px 0 0">Merk dir dein Passwort gut. Ohne E-Mail kann es niemand zurücksetzen.</p>
   <p class="mt late" id="amsg" aria-live="polite" style="margin:8px 0 0"></p></div>`}
 function privHtml(){const op=String(window.MT_BETREIBER||'').trim();
- return`<div class="fld"><span class="lab">Datenschutz</span><p class="mt" style="margin:0">${CFG?'Ohne Konto bleibt alles auf diesem Gerät. Mit Konto werden dein Benutzername, dein Passwort (verschlüsselt) und deine Übungsdaten bei Google Firebase gespeichert. Deine Übungsdaten kannst nur du lesen. Wer diese Seite betreibt, sieht die Benutzernamen. «Konto löschen» entfernt alles.':'Alles bleibt auf diesem Gerät. Die App schickt deine Übungsdaten an keinen Server.'} Die Schriften lädt die Seite von Google Fonts.${op?`<br>Betrieben von: ${esc(op)}`:''}${window.MT_BUILD?`<br>Version ${esc(window.MT_BUILD)}`:''}</p></div>`}
+ return`<div class="fld"><span class="lab">Datenschutz</span><p class="mt" style="margin:0">${CFG?'Ohne Konto bleibt alles auf diesem Gerät. Mit Konto werden dein Benutzername, dein Passwort (verschlüsselt) und deine Übungsdaten bei Google Firebase gespeichert. Deine Übungsdaten kannst nur du lesen. Wer diese Seite betreibt, sieht die Benutzernamen. «Konto löschen» entfernt alles.':'Alles bleibt auf diesem Gerät. Die App schickt deine Übungsdaten an keinen Server.'} Die Schriften lädt die Seite von Google Fonts.${op?`<br>${TX("Betrieben von:")} ${esc(op)}`:''}${window.MT_BUILD?`<br>Version ${esc(window.MT_BUILD)}`:''}</p></div>`}
 
 
 /* ---------- Einführung (beim ersten Start, etwa 30 Sekunden) ---------- */
@@ -986,7 +1075,7 @@ function tourSteps(){const n=t=>`nav [data-t="${t}"]`,rp=ui.mode=='rp';return[
  {t:[n('kal'),n('lernen'),n('verlauf')],x:'Im Kalender setzt du Auswendig-Ziele, auf der Lernliste stehen neue Märsche, und im Verlauf siehst du, was du gespielt hast.'},
  {t:['#sync'],x:'Hier siehst du, ob alles gespeichert ist. Tippe darauf für Sicherungen'+(CFG?' und dein Konto.':'.')},
  {t:['#help'],x:'Hast du eine Frage? Hinter dem Fragezeichen findest du die Hilfe. Viel Spass beim Üben!'}]}
-function tourStart(after){if(TOUR)return;if(sheetOn())closeSheet();$('#toast').classList.remove('on');if(ui.tab!='ueben'){ui.tab='ueben';showTab(true)}scrollTo(0,0);
+function tourStart(after){if(TOUR)return;if(ui.off){ui.off=false;ui.tab='ueben';saveUI();applyOff()}if(sheetOn())closeSheet();$('#toast').classList.remove('on');if(ui.tab!='ueben'){ui.tab='ueben';showTab(true)}scrollTo(0,0);
  const o=document.createElement('div');o.className='tour';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Kurze Einführung');
  o.innerHTML='<div class="hole none"></div><div class="tc"><span class="tn"></span><p aria-live="polite"></p><div class="tr"><button class="tskip">Überspringen</button><button class="ch tgo">Weiter</button></div></div>';
  document.body.appendChild(o);document.body.style.overflow='hidden';TOUR={o,i:0,after:after||'',S:tourSteps()};
@@ -1000,25 +1089,35 @@ function tourShow(){const T=TOUR;if(!T)return;const st=T.S[T.i],els=st.t.map(q=>
   L=Math.max(4,Math.min(...rs.map(r=>r.left))-pd),Tp=Math.max(4,Math.min(...rs.map(r=>r.top))-pd),R=Math.min(innerWidth-4,Math.max(...rs.map(r=>r.right))+pd),B=Math.min(vh-2,Math.max(...rs.map(r=>r.bottom))+pd),
   h=T.o.querySelector('.hole'),c=T.o.querySelector('.tc'),last=T.i==T.S.length-1;
   h.classList.remove('none');Object.assign(h.style,{left:L+'px',top:Tp+'px',width:(R-L)+'px',height:(B-Tp)+'px'});
-  c.querySelector('.tn').textContent=`${T.i+1} / ${T.S.length}`;c.querySelector('p').textContent=st.x;c.querySelector('.tgo').textContent=last?'Los geht’s':'Weiter';c.querySelector('.tskip').hidden=last;
+  c.querySelector('.tn').textContent=`${T.i+1} / ${T.S.length}`;c.querySelector('p').textContent=st.x;c.querySelector('.tgo').textContent=last?TX("Los geht’s"):'Weiter';c.querySelector('.tskip').hidden=last;
   const ch=c.offsetHeight,top=vh-B>=ch+24?B+14:Tp>=ch+24?Tp-14-ch:Math.max(12,vh-ch-16);c.style.top=Math.round(top)+'px';
   try{c.querySelector('.tgo').focus({preventScroll:true})}catch(_){}})}
 function tourEnd(){const T=TOUR;if(!T)return;TOUR=null;T.o.remove();document.body.style.overflow='';ui.tour=1;
- if(T.after&&T.after!=ui.tab){ui.tab=T.after;showTab(true)}saveUI();scrollTo(0,0);if(T.after=='maersche'&&!S.marches.length)toast('Tippe auf «+ Marsch» für deinen ersten Marsch.')}
+ if(T.after&&T.after!=ui.tab){ui.tab=T.after;showTab(true)}saveUI();scrollTo(0,0);if(T.after=='maersche'&&!S.marches.length)toast(TX("Tippe auf «+ Marsch» für deinen ersten Marsch."))}
 addEventListener('resize',()=>{if(TOUR)tourShow()});
 document.addEventListener('keydown',e=>{if(TOUR&&e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();tourEnd()}},true);
 
 /* ---------- Hilfe ---------- */
+function openLang(){cleanNew();smode='l';sid=null;renderSheet();showSheet()}
+function renderLang(){const o=(k,n,d)=>`<button class="lgo${LANG==k?' on':''}" data-lang="${k}" aria-pressed="${LANG==k}"><span><b>${n}</b><small>${d}</small></span>${LANG==k?'<i aria-hidden="true">✓</i>':''}</button>`;
+ $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Einstellungen</h2>')}<span class="lab" style="display:block">${TX("Offizielles")}</span>
+ <button class="bt${ui.off?'':' go'}" id="soff" style="margin-top:6px">${ui.off?TX("Offiziellen-Modus beenden"):TX("In den Offiziellen-Modus wechseln")}</button><p class="mt" style="margin:8px 2px 0">${ui.off?TX("Zurück zum normalen Marschtrainer. Deine Wettkampfmärsche bleiben gespeichert."):TX("Löseln, Wettkampfmärsche und Einspielen: alles fürs Offizielle.")}</p>
+ <span class="lab" style="display:block;margin-top:22px">Sprache</span><div class="lgs">${o('de','Hochdeutsch','Standard')}${o('bs','Baseldytsch','No in bearbeitig, noni ganz fertig …')}</div>`}
+function setLang(k){if(k==LANG)return closeSheet();try{localStorage.setItem(LNK,k);if(localStorage.getItem(LNK)!==k)throw 0}catch(e){return toast('Die Sprache lässt sich auf diesem Gerät nicht speichern.')}
+ saveLocal();let go=0;const re=()=>{if(!go++)location.reload()};Promise.resolve().then(()=>dirty.size?flush():0).catch(()=>{}).finally(()=>setTimeout(re,80));setTimeout(re,1800)}
+function applyOff(){document.body.classList.toggle('off',!!ui.off);$('.title').textContent=ui.off?TX("Offizielles"):'Marschtrainer';drawDeco();lastTab=null;if(typeof fitNav=='function')fitNav()}
+function setOff(on){ui.off=!!on;ui.tab=on?'losen':'ueben';saveUI();applyOff();closeSheet();if(stg())refreshStage();scrollTo(0,0);
+ toast(on?TX("Offizieller Modus ist an. Beim Zahnrad schaltest du ihn wieder aus."):TX("Zurück im normalen Marschtrainer."))}
 function openHelp(){cleanNew();smode='h';sid=null;renderSheet();showSheet()}
 function helpQs(){const op=String(window.MT_BETREIBER||'').trim(),SA=!!window.MT_STANDALONE;return[
  ['Wie funktioniert das Mischeln?','Die App zieht zufällig einen der angekreuzten Märsche. Lieblingsmärsche, Märsche zum Üben und solche mit einem Auswendig-Ziel kommen öfter dran, einfache seltener. Was du heute schon gespielt hast, kommt erst morgen wieder.'],
  ['Räppli oder Helge, was ist der Unterschied?','Beim Räppli liegen alle Märsche im Feld, ein Tippen mischelt einen heraus. Beim Helge kommt ein Marsch nach dem anderen, wie Karten, und für den nächsten wischst du nach oben. Gezogen wird bei beiden gleich.'],
- ['Wie wähle ich Junge Garde oder Stamm?','Unter «Üben» auf «Repertoire» tippen, oder in der Kreuzliste ganz oben wählen. Alle '+REP.length+' Märsche sind immer in deiner Kreuzliste. Angekreuzt sind nur die vom gewählten Repertoire, deine eigenen Märsche bleiben, wie sie sind.'],
+ ['Wie wähle ich Junge Garde oder Stamm?','Unter «Üben» auf «Repertoire» tippen, oder in der Kreuzliste unter «Clique-Repertoire». Alle '+REP.length+' Märsche sind immer in deiner Kreuzliste. Angekreuzt sind nur die vom gewählten Repertoire, deine eigenen Märsche bleiben, wie sie sind.'],
  ['Wie nehme ich einen Marsch dazu oder raus?','In der Kreuzliste aufs Kästchen tippen: Mit Räppli kommt der Marsch ins Mischeln, ohne nicht. Einen neuen Marsch legst du mit «+ Marsch» an.'],
  ['Ich habe ohne App geübt. Wie trage ich das ein?','Oben auf die Lupe tippen, den Namen eintippen und «+ Heute» wählen. Oder in der Kreuzliste den Marsch öffnen und «Heute gespielt» tippen.'],
  ['Falsch eingetragen. Wie mache ich das rückgängig?','Gleich danach in der Meldung unten auf «Rückgängig» tippen. Später im Verlauf den Tag öffnen und beim Eintrag auf × tippen.'],
  ['Wie zählt der Streak?','Jeder Tag, an dem du mindestens einen Marsch als gespielt einträgst, zählt. Lässt du einen ganzen Tag aus, beginnt der Streak von vorne. Dein Rekord bleibt.'],
- ['Wie setze ich ein Auswendig-Ziel?','Im Kalender auf ein Datum tippen und den Marsch wählen. Bis dahin kommt er beim Mischeln öfter dran.'],
+ ['Wie setze ich ein Auswendig-Ziel?','Im Kalender auf ein Datum tippen, einen Kalender wählen und den Marsch eintragen. Bis dahin kommt er beim Mischeln öfter dran: am meisten bei «Fasnacht», etwas weniger bei «Gässle» und am wenigsten bei «Will ich lernen».'],
  ['Was heissen «Nochmals» und «Stark üben»?','Das ist der Übungsstand eines Marsches. Du stellst ihn ein, wenn du einen Marsch antippst. Solche Märsche kommen beim Mischeln öfter.'],
  ['Wofür ist die Lernliste?','Für Märsche, die du neu lernen willst. Kannst du einen, tippst du auf «Kann ich → Kreuzliste». Dann kommt er ins Mischeln.'],
  ['Bis wann zählt der Countdown?','Bis zum Morgestraich um 4 Uhr am Montag nach dem Aschermittwoch.'],
@@ -1030,7 +1129,7 @@ function helpQs(){const op=String(window.MT_BETREIBER||'').trim(),SA=!!window.MT
 function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
  $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Hilfe</h2>')}
  <button class="bt go" id="htour">Einführung ansehen</button><p class="mt" style="margin:8px 2px 0">Zeigt dir in einer halben Minute, wo was ist.</p>
- <button class="bt" data-rpick="1" style="margin-top:16px">Repertoire wählen</button><p class="mt" style="margin:8px 2px 0">Junge Garde oder Stamm: welche Märsche ins Mischeln kommen.</p>
+ <button class="bt" id="hrp" style="margin-top:16px">Repertoire wählen</button><p class="mt" style="margin:8px 2px 0">Junge Garde oder Stamm: welche Märsche ins Mischeln kommen.</p>
  <span class="lab" style="display:block;margin-top:22px">Häufige Fragen</span>
  <div class="faq">${helpQs().map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
  ${op?`<p class="mt" style="margin:16px 2px 0">Weitere Fragen: ${esc(op)}</p>`:''}`}
@@ -1038,19 +1137,20 @@ function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
 /* ---------- Willkommen & Sicherungs-Erinnerung ---------- */
 function openWelcome(){smode='w';sid=null;renderSheet();showSheet()}
 function renderWelcome(){const ex=esc(REP.slice(0,3).map(x=>x[0]).join(', '));
- $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">Willkommen!</h2><p class="mt">Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle ${REP.length} Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?</p>
- <button class="bt go" id="wjg" style="margin-top:6px">${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind die ${nJG} Märsche der Jungen Garde, zum Beispiel ${ex}.</p>
- <button class="bt go" id="wst" style="margin-top:16px">${RPN.st}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind alle ${REP.length} Märsche, auch die vom Stamm.</p>
- <p class="mt" style="margin:16px 2px 0">Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.</p>
+ $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">${TX("Willkommen!")}</h2><p class="mt">${TX("Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle")} ${REP.length} ${TX("Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?")}</p>
+ <button class="bt go" id="wjg" style="margin-top:6px">${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">${TX("Angekreuzt sind die")} ${nJG} ${TX("Märsche der Jungen Garde, zum Beispiel")} ${ex}.</p>
+ <button class="bt go" id="wst" style="margin-top:16px">${RPN.st}</button><p class="mt" style="margin:6px 2px 0">${TX("Angekreuzt sind alle")} ${REP.length} ${TX("Märsche, auch die vom Stamm.")}</p>
+ <p class="mt" style="margin:16px 2px 0">${TX("Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.")}</p>
  ${CFG?'<div class="fld" style="margin:12px 0 0"><button class="ch" id="wlogin">Ich habe schon ein Konto: anmelden</button></div>':''}
  <p class="mt" style="margin:18px 2px 0">${db?'Deine Daten werden online und auf diesem Gerät gespeichert.':'Alles wird auf diesem Gerät gespeichert und funktioniert auch ohne Internet.'}</p>`}
 /* Repertoire: Junge Garde = nur JG angekreuzt, Stamm = alle. Eigene Märsche ausserhalb des Repertoires bleiben, wie sie sind */
 const rpTick=k=>{let n=0;for(const m of S.marches){const r=rpOf(m);if(!r)continue;const on=k=='st'||r=='jg';if(m.on!==on){m.on=on;n++}}return n};
 function rpCur(){const R=S.marches.filter(m=>rpOf(m));if(!R.length)return'';if(R.every(m=>m.on===(rpOf(m)=='jg')))return'jg';if(R.every(m=>m.on))return'st';return''}
-const RPL={jg:'Junge Garde',st:'Stamm','':'eigene Auswahl'};
-const rpBtn=()=>`<button class="ch rpb" data-rpick="1" aria-label="Repertoire wählen, jetzt: ${RPL[rpCur()]}">Repertoire: <b>${RPL[rpCur()]}</b>${ic.chev}</button>`;
+const RPL={jg:TX("Junge Garde"),st:'Stamm','':TX("eigene Auswahl")};
+/* Auswahlliste: sieht aus wie ein Knopf, öffnet die Liste des Handys und zeigt die aktuelle Wahl */
+const rpBtn=()=>{const c=rpCur();return`<div class="ch rpb"><span aria-hidden="true">Repertoire: <b>${RPL[c]}</b></span>${ic.chev}<select data-rpsel aria-label="Repertoire fürs Mischeln">${c?'':`<option value="" selected disabled>${RPL['']}</option>`}<option value="jg"${c=='jg'?' selected':''}>${RPN.jg}</option><option value="st"${c=='st'?' selected':''}>${TX("Stamm (alle)")}</option></select></div>`};
 function usePre(k){if(!RPN[k])return;ui.setup=1;ui.ksort='clique';saveUI();if(smode=='w')closeSheet();if(!wReady())return toast('Einen Moment, deine Daten laden noch.');ensureRep(true);
- if(rpTick(k))saveS();renderAll();if(ui.tab=='ueben')refreshStage();toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} Märsche angekreuzt.`);if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!sheetOn())tourStart()},700)}
+ if(rpTick(k))saveS();renderAll();if(stg())refreshStage();toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} ${TX("Märsche angekreuzt.")}`);if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!sheetOn())tourStart()},700)}
 /* Das Repertoire ist immer in der Liste. Vorlage-Märsche tragen Zeitstempel 0: Jeder echte Eintrag (anderes Gerät, Konto, Sicherung) geht ihnen vor */
 const RPA={saggado:'saggodo',whisky:'whiskysoda',sambremeuse:'sambreetmeuse',snunnefirzli:'nunnefirzli',ohremygeli:'ohremyggeli'};
 const rk=s=>{const k=nrm(s).replace(/[^a-z0-9]/g,'');return RPA[k]||k};
@@ -1071,16 +1171,9 @@ function ensureRep(quiet){if(!wReady()||acBusy)return false;const empty=!S.march
  if(!drop.size&&!tag&&!add)return false;
  if(empty&&add){S.next=Math.max(S.next,REP.length+1);ui.ksort='clique';saveUI()}
  if(tag){preBak();stamp()}mark('state',700);
- if(!quiet){renderAll();if(ui.tab=='ueben')refreshStage()}return true}
-function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));rpTick(k);saveS();renderList();renderToday();if(ui.tab=='ueben')refreshStage();
- toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} Märsche angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday();if(ui.tab=='ueben')refreshStage()})}
-function openRpick(){smode='r';sid=null;renderSheet();showSheet()}
-function renderRpick(){const c=rpCur(),own=S.marches.some(m=>!rpOf(m));
- $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Repertoire</h2>')}
- <p class="mt">Alle ${REP.length} Märsche von Junge Garde und Stamm sind in deiner Kreuzliste. Wähle, welche davon ins Mischeln kommen.</p>
- <button class="bt${c=='jg'?' go':''}" data-rp="jg" aria-pressed="${c=='jg'}" style="margin-top:6px">${c=='jg'?ic.check:''}${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind die ${nJG} Märsche der Jungen Garde.</p>
- <button class="bt${c=='st'?' go':''}" data-rp="st" aria-pressed="${c=='st'}" style="margin-top:16px">${c=='st'?ic.check:''}${RPN.st}</button><p class="mt" style="margin:6px 2px 0">Angekreuzt sind alle ${REP.length} Märsche, auch die vom Stamm.</p>
- <p class="mt" style="margin:16px 2px 0">${c?'':'Im Moment hast du eine eigene Auswahl angekreuzt. '}${own?'Deine eigenen Märsche bleiben dabei, wie sie sind. ':''}Einzelne Märsche an- und abkreuzen kannst du in der Kreuzliste.</p>`}
+ if(!quiet){renderAll();if(stg())refreshStage()}return true}
+function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));rpTick(k);saveS();renderList();renderToday();if(stg())refreshStage();
+ toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} ${TX("Märsche angekreuzt")}`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday();if(stg())refreshStage()})}
 function welcomeClick(b){
  if(b.id=='wjg')usePre('jg');else if(b.id=='wst')usePre('st');
  else if(b.id=='wlogin'){ui.setup=1;saveUI();openBackup();setTimeout(()=>{const e=$('#aem');if(e)e.focus()},80)}}
@@ -1110,7 +1203,7 @@ function locBackup(tag,S0=S,H0=H){if(!(S0.u>0||nEnt(H0)>0))return;const a=locL()
  let keep=[...a.filter(b=>!b.tag).slice(0,6),...a.filter(b=>b.tag).slice(0,2)].sort((p,q)=>q.at-p.at);
  while(keep.length){try{localStorage.setItem(LB,JSON.stringify(keep));if(!tag)lbDay=d;return}catch(e){keep=keep.slice(0,-1)}}if(!tag)lbDay=d}
 function restore(bS,bH){const s=migS(clone(bS));if(!s)return null;locBackup('vor dem Zurückholen');srvSnap();let nm=0,nt=0,ne=0,nu=0;
- for(const[k,F]of[['marches',MF],['todo',TF],['goals',GF]]){const cur=new Map(S[k].map(x=>[x.id,x]));
+ for(const[k,F]of[['marches',MF],['todo',TF],['goals',GF],['comp',CF]]){const cur=new Map(S[k].map(x=>[x.id,x]));
   for(const it of s[k]){const c=cur.get(it.id);if(!c){S[k].push(clone(it));if(k=='marches')nm++;else if(k=='todo')nt++}
    else{const r=mItem(c,it,F),b4=canon(F.map(f=>c[f]));Object.assign(c,r);if(k=='marches'&&canon(F.map(f=>c[f]))!==b4)nu++}}}
  if(s.next>S.next)S.next=s.next;S.marches.sort((p,q)=>(p.no||0)-(q.no||0));saveS();
@@ -1124,7 +1217,7 @@ function unTrash(i){const t=S.trash[i];if(!t)return null;
  else if(!S.todo.some(x=>x.id===t.it.id))S.todo.push(clone(t.it));
  saveS();renderAll();return t.it.name}
 const expObj=()=>({app:'marschtrainer',v:2,at:Date.now(),S:clone(S),H:clone(H)});
-function expOk(){ui.xp=Date.now();saveUI();if(smode=='b'){const p=$('#bxp');if(p)p.textContent='Letzte Datei: '+ago(ui.xp)}const d=$('#sdat');if(d)d.innerHTML=datTxt();renderStrip()}
+function expOk(){ui.xp=Date.now();saveUI();if(smode=='b'){const p=$('#bxp');if(p)p.textContent=(TX("Letzte Datei:")+' ')+ago(ui.xp)}const d=$('#sdat');if(d)d.innerHTML=datTxt();renderStrip()}
 let dlNs=null;
 async function doExport(){const txt=JSON.stringify(expObj()),name=`Marschtrainer-Sicherung-${TODAY()}.json`;
  if(dlNs){try{const r=await dlNs.save({filename:name,data:txt});if(r&&r.status=='saved'){expOk();toast('Sicherungsdatei gespeichert')}return}
@@ -1138,7 +1231,9 @@ function parseBak(txt){let o;try{o=JSON.parse(String(txt||'').trim())}catch(e){r
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;ui.tab=g.dataset.go;if(g.dataset.v)ui.vtab=g.dataset.v;saveUI();showTab(true);scrollTo(0,0)});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.tab=b.dataset.t;saveUI();showTab(true);scrollTo(0,0)};
 $('#srch').onclick=openSearch;
-$('#help').onclick=openHelp;
+$('#help').onclick=openHelp;$('#lang').onclick=openLang;
+/* Navigation: lange Wörter (z. B. auf Baseldytsch) etwas kleiner, damit sie nicht ineinanderlaufen */
+const fitNav=()=>document.querySelectorAll('nav button').forEach(b=>{b.style.fontSize='';for(let f=16;b.scrollWidth>b.clientWidth+1&&f>=11;f--)b.style.fontSize=f+'px'});fitNav();addEventListener('resize',fitNav);try{document.fonts.ready.then(fitNav)}catch(_){}
 $('#sync').onclick=openBackup;
 $('#strip').addEventListener('click',e=>{const n=e.target.closest('[data-nag]');if(!n)return;if(n.dataset.nag=='x'){ui.nag=TODAY();saveUI();renderStrip()}else doExport()});
 $('#vsw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.vtab=b.dataset.v;saveUI();showV()};
@@ -1148,7 +1243,7 @@ $('#vp-stat').onclick=e=>{const o=e.target.closest('[data-open]');if(o)return op
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(!b||P.spin||b.dataset.m==ui.mode)return;ui.mode=b.dataset.m;saveUI();P.cur=null;hideBig();renderMode();refreshStage()};
 $('#field').onclick=()=>{if(P.cur)P.skip.add(P.cur);mischle()};
 $('#field').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('#field').click()}};
-new ResizeObserver(()=>{const f=$('#field'),w=f.clientWidth;if(w&&Math.abs(w-lastW)>24&&!P.spin&&ui.mode=='rp'&&ui.tab=='ueben'){layoutField(cand(),false);if(P.cur)showBig(false)}}).observe($('#field'));
+new ResizeObserver(()=>{const f=$('#field'),w=f.clientWidth;if(w&&Math.abs(w-lastW)>24&&!P.spin&&md()=='rp'&&stg()){layoutField(cand(),false);if(P.cur)showBig(false)}}).observe($('#field'));
 {const pd=$('#pad');let y0=null,dy=0;
  pd.addEventListener('pointerdown',e=>{if(P.spin||!P.cur||e.button>0)return;y0=e.clientY;dy=0;try{pd.setPointerCapture(e.pointerId)}catch(_){}});
  pd.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;$('#paper').style.transform=dy<0?`perspective(1400px) rotateX(${Math.min(60,-dy*.45).toFixed(1)}deg)`:''});
@@ -1157,23 +1252,31 @@ new ResizeObserver(()=>{const f=$('#field'),w=f.clientWidth;if(w&&Math.abs(w-las
   else{p.style.transition='transform .2s ease-out';p.style.transform='';setTimeout(()=>{p.style.transition=''},220)}};
  pd.addEventListener('pointerup',end);pd.addEventListener('pointercancel',end)}
 $('#ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=byId(P.cur);
- if(b.dataset.rpick)openRpick();
- else if(b.id=='go')next();
+ if(b.id=='go')next();
  else if(b.id=='done')done();
  else if(b.id=='skip'){if(P.cur)P.skip.add(P.cur);next()}
  else if(m&&b.id=='cfav'){m.fav=!m.fav;saveS();renderCtl();renderList()}
  else if(m&&b.dataset.v!=null){m.lvl=+b.dataset.v;saveS();renderCtl();renderList()}};
 $('#q').oninput=renderList;
+$('#v-wk').addEventListener('input',e=>{const t=e.target;if(t.id=='wkq')return renderWkSug();const id=t.dataset.wkt||t.dataset.wkn;if(!id)return;const c=S.comp.find(x=>x.id===id);if(!c)return;if(t.dataset.wkt!=null)c.tempo=t.value;else c.note=t.value;saveS()});
+$('#v-wk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.wkadd)return wkAdd(b.dataset.wkadd);
+ if(b.dataset.wknew){const n=($('#wkq')||{}).value||'';if(!n.trim()||wkL().length>=wkN())return;const m={id:nid('m'),no:S.next,name:n.trim(),fav:false,cl:'',lvl:0,easy:false,on:false,vo:[],note:''};S.next++;S.marches.push(m);renderList();return wkAdd(m.id,true)}
+ const d=b.dataset.wkdel;if(d){const i=S.comp.findIndex(x=>x.id===d);if(i<0)return;const c=S.comp[i],nm=(byId(c.m)||{}).name||'';S.comp.splice(i,1);saveS();renderWk(true);renderToday();
+  toast(`«${nm}${TX("» ist kein Wettkampfmarsch mehr")}`,()=>{if(wkL().length<wkN()){S.comp.splice(i,0,c);saveS();renderWk(true);renderToday()}})}});
+$('#wksel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k==wkK())return;S.ok=b.dataset.k=='a'?'a':'j';saveS();PS.losen.cur=null;renderWk(true);renderToday()};
+$('#v-wk').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='wkq'){e.preventDefault();const f=$('#wksug [data-wkadd],#wksug [data-wknew]');if(f)f.click()}});
 $('#ksort').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.ksort=b.dataset.k;saveUI();renderList()};
 $('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const prev=new Map(S.marches.map(m=>[m.id,m.on])),f=QS[+b.dataset.q][1];S.marches.forEach(m=>m.on=!!f(m));saveS();renderList();renderToday();
- toast(`${b.textContent}: ${onCount()} angekreuzt`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday()})};
-$('#krp').onclick=e=>{const b=e.target.closest('[data-rp]');if(b)rpSel(b.dataset.rp)};
+ toast(`${b.textContent}: ${onCount()} ${TX("angekreuzt")}`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday()})};
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-rpsel]')&&RPN[t.value])rpSel(t.value)});
 $('#mlist').onclick=e=>{const bx=e.target.closest('.box');if(bx){const m=byId(bx.dataset.id);if(!m)return;m.on=!m.on;saveS();bx.setAttribute('aria-pressed',m.on);bx.innerHTML=boxSvg(m,true);kcount();renderToday();return}
  const cq=e.target.closest('[data-cl]');if(cq){const m=byId(cq.dataset.cl);if(!m)return;const r=rpOf(m);m.cl=r=='jg'?'st':r=='st'?'':'jg';saveS();cq.outerHTML=clqBtn(m);kcount();return}
  const it=e.target.closest('.it');if(it)openSheet(it.dataset.id)};
 $('#ef').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.easyF=+b.dataset.v;saveS();renderList()};
 $('#addm').onclick=()=>{const id=nid('m');S.marches.push({id,no:S.next,name:'',fav:false,cl:false,lvl:0,easy:false,on:true,vo:[],note:''});S.next++;saveS();openSheet(id,true)};
 $('#cal').onclick=e=>{const c=e.target.closest('.cd');if(c)openDate(c.dataset.d)};
+$('#kchips').onclick=e=>{const b=e.target.closest('[data-kf]');if(!b)return;ui.kf=b.dataset.kf;saveUI();renderCal()};
 $('#cprev').onclick=()=>calShift(-1);$('#cnext').onclick=()=>calShift(1);$('#ctoday').onclick=()=>{calM=TODAY().slice(0,7);renderCal()};
 $('#v-kal').addEventListener('click',e=>{if(!e.target.closest('#cal'))goalClick(e)});
 $('#bd').onclick=closeSheet;
@@ -1187,10 +1290,9 @@ pn.addEventListener('change',e=>{if(e.target.id=='bfile'){const f=e.target.files
  else if(id=='sgoal'){const v=e.target.value;if(v)setGoal(m.id,v);else{S.goals=S.goals.filter(g=>!(g.m===m.id&&!g.done));saveS()}renderMarch();renderCal()}});
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='sx')return closeSheet();
- if(b.dataset.rpick)return openRpick();
- if(smode=='r'){if(b.dataset.rp){const k=b.dataset.rp;closeSheet();rpSel(k)}return}
  if(smode=='w')return welcomeClick(b);
- if(smode=='h'){if(b.id=='htour'){closeSheet();setTimeout(()=>tourStart(),250)}return}
+ if(smode=='l'){if(b.id=='soff')return setOff(!ui.off);if(b.dataset.lang)setLang(b.dataset.lang);return}
+ if(smode=='h'){if(b.id=='htour'){closeSheet();setTimeout(()=>tourStart(),250)}else if(b.id=='hrp'){closeSheet();ui.tab='maersche';ui.ksort='clique';saveUI();showTab(true);renderList();scrollTo(0,0)}return}
  if(smode=='b')return backupClick(b);
  if(goalClick(e))return;
  if(smode=='s'){const pk=b.dataset.pick,qk=b.dataset.quick,nw=b.dataset.new;
@@ -1200,21 +1302,23 @@ pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(nw=='todo'){S.todo.push({id:nid('t'),name:t,st:0});saveS();renderTodo();toast(`«${t}» steht jetzt auf der Lernliste`);$('#sq').value='';renderSres()}
    else{const id=nid('m');S.marches.push({id,no:S.next,name:t,fav:false,cl:false,lvl:0,easy:false,on:true,vo:[],note:''});S.next++;saveS();SQ='';openSheet(id)}}
   return}
- if(smode=='d'){const id=b.dataset.pick||b.dataset.quick,m=id&&byId(id);if(m){const had=goalOf(id);setGoal(id,SD);toast(`«${m.name}» ${had?'verschoben auf':'auswendig bis'} ${fG.format(noon(SD))}`);renderDate();renderCal()}return}
+ if(smode=='d'&&b.dataset.dk!=null){DK=b.dataset.dk;document.querySelectorAll('#dk button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dk==DK));return}
+ if(smode=='d'){const id=b.dataset.pick||b.dataset.quick,m=id&&byId(id);if(m){const had=goalOf(id);setGoal(id,SD,DK);toast(`«${m.name}» ${had?'verschoben auf':TX("auswendig bis")} ${fG.format(noon(SD))}`);renderDate();renderCal()}return}
  const m=byId(sid);if(!m)return;
  if(b.id=='son'){m.on=!m.on;saveS();renderMarch();const nb=$('#son');if(nb&&m.on)nb.innerHTML=nb.innerHTML.replace('<g class="">','<g class="pop">')}
  else if(b.closest('#slv')){m.lvl=+b.dataset.v;saveS();renderMarch()}
  else if(b.closest('#srp')){m.cl=b.dataset.v;saveS();renderMarch();renderList()}
  else if(b.id=='sfav'){m.fav=!m.fav;saveS();renderMarch()}
  else if(b.closest('#svo')){const k=b.dataset.k;m.vo=m.vo.includes(k)?m.vo.filter(x=>x!=k):[...m.vo,k].sort();saveS();renderMarch()}
- else if(b.id=='sgdone'){const g=goalOf(m.id);if(g){g.done=true;saveS();toast(`«${m.name}» kannst du auswendig – super!`);renderMarch();renderCal()}}
- else if(b.id=='sprac'){if(!m.name.trim())return;const id=m.id;ui.tab='ueben';saveUI();closeSheet();P.cur=id;scrollTo(0,0);if(ui.mode=='rp'){layoutField(cand(),false);showBig(true)}else renderHelge(true);renderCtl()}
+ else if(b.dataset.gk!=null){const g=goalOf(m.id);if(g){g.k=b.dataset.gk;saveS();renderMarch();renderCal()}}
+ else if(b.id=='sgdone'){const g=goalOf(m.id);if(g){g.done=true;saveS();toast(`«${m.name}${TX("» kannst du auswendig – super!")}`);renderMarch();renderCal()}}
+ else if(b.id=='sprac'){if(!m.name.trim())return;const id=m.id;ui.tab=ui.off?(wkIds().has(id)?'losen':'einsp'):'ueben';saveUI();closeSheet();P.cur=id;scrollTo(0,0);if(md()=='rp'){layoutField(cand(),false);showBig(true)}else renderHelge(true);renderCtl();renderToday()}
  else if(b.id=='slog'){if(!m.name.trim())return;const r=addEntry(m.id);toast(`«${r.name}» für heute eingetragen`,()=>{dropEntry(r.t,r.id);renderAll();if(smode=='m')renderMarch()});renderMarch();renderList();renderHist();renderToday()}
  else if(b.id=='sdel'){if(!delArm){delArm=true;renderMarch();return}const nm=m.name,mid=m.id;S.marches=S.marches.filter(x=>x!==m);S.goals=S.goals.filter(g=>g.m!==mid);if(P.cur==mid){P.cur=null;hideBig()}saveS();sid=null;closeSheet();toast(`«${nm}» gelöscht, liegt im Papierkorb`,()=>{const i=S.trash.findIndex(t=>t.k=='m'&&t.it.id===mid);if(i>=0)unTrash(i)})}});
 $('#tform').onsubmit=e=>{e.preventDefault();const v=$('#tin').value.trim();if(!v)return;S.todo.push({id:nid('t'),name:v,st:0});$('#tin').value='';saveS();renderTodo()};
 $('#tlist').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=S.todo.findIndex(t=>t.id===b.dataset.id);if(i<0)return;const t=S.todo[i];
  if(b.dataset.a=='st')t.st=t.st?0:1;
- else if(b.dataset.a=='del'){S.todo.splice(i,1);toast(`«${t.name}» entfernt`,()=>{S.todo.splice(i,0,t);saveS();renderTodo()})}
+ else if(b.dataset.a=='del'){S.todo.splice(i,1);toast(`«${t.name}${TX("» entfernt")}`,()=>{S.todo.splice(i,0,t);saveS();renderTodo()})}
  else{S.todo.splice(i,1);S.marches.push({id:nid('m'),no:S.next,name:t.name,fav:false,cl:false,lvl:2,easy:false,on:true,vo:['1'],note:''});S.next++;toast(`«${t.name}» ist jetzt angekreuzt – auf «Stark üben»`)}
  saveS();renderAll()};
 $('#hlist').addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.k)return;d.open?openDays.add(d.dataset.k):openDays.delete(d.dataset.k)},true);
@@ -1229,7 +1333,7 @@ addEventListener('storage',e=>{if(e.key!==LK||!e.newValue)return;try{const o=JSO
 setInterval(()=>{if(!document.hidden)renderStrip()},60000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}
 locBackup();
-renderAll();if(ui.tab=='ueben')refreshStage();initDb();
+applyOff();renderAll();if(stg())refreshStage();initDb();
 if(!ui.setup){if(hasData()){ui.setup=1;saveUI()}else maybeWelcome()}
 }
 </script>
