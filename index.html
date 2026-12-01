@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script src="config.js"></script>
-<script>window.MT_BUILD='1.0 · c965b6'</script>
+<script>window.MT_BUILD='1.0 · 6a57ef'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Permanent+Marker&display=swap">
 <style>
@@ -190,6 +190,9 @@ nav .ofb{display:none}body.off nav{grid-template-columns:repeat(3,minmax(0,1fr))
 .wkl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.wkl>li{border:2px solid var(--line);border-radius:12px;padding:12px}.wkl>li.empty{border-style:dashed;color:var(--chalk2)}
 .wkh{display:flex;align-items:center;gap:10px}.wkh b{flex:1;font-size:19px;min-width:0;overflow-wrap:anywhere}.wkh .nr{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#fff,#f3f0e7 55%,#bcb5a2);color:#1d2433;font:700 17px Barlow,sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.35)}
 .wkl .lab{display:block;margin-top:10px}.wkl textarea.inp{min-height:76px;resize:vertical}
+.hr{flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto;max-width:100%;row-gap:8px}/* Gruppenwahl an der Stelle des Streaks */.gsc{position:relative;padding-right:6px;gap:6px}.gsc svg{width:26px;height:26px;flex:none;color:#f7c600}.sc.gsc b{font-size:19px;line-height:.95}.sc.gsc .l1{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.gsc>span{flex:1;min-width:0}.gsc .chev{width:14px;height:14px;flex:none;transform:rotate(90deg);color:var(--chalk2)}.gsc select{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;font-size:16px}.ver{font-size:.5em;color:var(--chalk2);margin-left:8px;white-space:nowrap}
+.gsel{width:auto;min-width:44px;padding:0 10px;gap:6px;display:flex;position:relative;font:700 15px Barlow,sans-serif}.gsel[hidden]{display:none}.gsel svg{width:22px;height:22px;flex:none}.gsel span{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gsel select{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);opacity:0;font-size:16px}
+.grl{display:grid;gap:8px;margin-top:6px}.grw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px}.grw.on{border-color:var(--chalk)}.grw .inp{min-height:44px}.grw select.inp{grid-column:1/2;padding:8px 10px}.grw .ch{align-self:stretch}
 .lgs{display:grid;gap:10px;margin-top:6px}.lgo{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:none;color:var(--chalk);min-height:64px}.lgo b{display:block;font-size:17px}.lgo small{display:block;margin-top:3px;color:var(--chalk2);font-size:14px}.lgo i{font-style:normal;font-weight:700;font-size:20px}.lgo.on{border-color:var(--chalk);background:rgba(255,255,255,.06)}
 .hlp span{font:700 25px/1 'Barlow Condensed',sans-serif;margin-top:-1px}
 .tour{position:fixed;inset:0;z-index:95;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -453,7 +456,7 @@ const rpOf=m=>m.cl===true||m.cl==='jg'?'jg':m.cl==='st'?'st':'';
 /* früher war «cl» nur ja/nein: ja = Junge Garde (bei der Stamm-Vorlage vom 30.11. je nach Marsch) */
 const rpMig=m=>m.cl===true?(/^st\d+$/.test(m.id)&&!JGN.has(m.name)?'st':'jg'):m.cl==='jg'||m.cl==='st'?m.cl:'';
 const fresh=()=>({u:0,next:1,easyF:.35,ts:{},del:{},trash:[],todo:[],goals:[],comp:[],ok:'j',marches:[]});
-const LK='marschtrainer-v1',UK='marschtrainer-ui',LB='marschtrainer-bak';
+const LK='marschtrainer-v1',UK='marschtrainer-ui',LB='marschtrainer-bak',GK='marschtrainer-gruppen',DIRK='marschtrainer-dirty';
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const lset=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}};
 
@@ -497,7 +500,8 @@ let S=fresh(),H={},lbDay='',acDel=false,acBusy=false;
 const raw=(()=>{try{return localStorage.getItem(LK)}catch(e){return null}})();
 let cache=null;try{cache=raw?JSON.parse(raw):null}catch(e){try{localStorage.setItem(LK+'-defekt-'+Date.now(),raw)}catch(_){}}
 {const s=cache&&cache.S&&migS(clone(cache.S));if(s)S=s;if(cache&&isO(cache.H))for(const ym in cache.H)if(/^\d{4}-\d{2}$/.test(ym))H[ym]=migH(clone(cache.H[ym]))}
-const dirty=new Set(Array.isArray(cache&&cache.dirty)?cache.dirty.filter(k=>typeof k=='string'&&/^(state|h-\d{4}-\d{2})$/.test(k)):[]);
+const DRX=/^(?:g[a-z0-9]+~)?(?:state|h-\d{4}-\d{2})$|^gruppen$/,dl0=lget(DIRK);
+const dirty=new Set([...(Array.isArray(cache&&cache.dirty)?cache.dirty:[]),...(Array.isArray(dl0)?dl0:[])].filter(k=>typeof k=='string'&&DRX.test(k)));
 cache=null;
 let shS=clone(S),shH=clone(H);
 const fix=()=>{const r=migS(S);if(r)S=r};
@@ -507,6 +511,18 @@ if(ui.mode!='rp'&&ui.mode!='helge')ui.mode='rp';
 if(!['ueben','maersche','kal','lernen','verlauf','losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
 if(ui.off&&!['losen','wk','einsp','maersche'].includes(ui.tab))ui.tab='losen';if(!ui.off&&['losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
 const saveUI=()=>lset(UK,ui);
+/* ---------- Instruggtr-Modus: bis zu 5 Übungsgruppen. Jede Gruppe hat eigene Daten (Kreuzliste, Verlauf, Statistik …), wie ein eigenes Konto ---------- */
+let PROF='';   /* '' = privat, sonst die Nummer der Gruppe */
+const pk=(p=PROF)=>p?LK+'~'+p:LK,dkey=(sk,p=PROF)=>p?p+'~'+sk:sk,dsplit=k=>{const i=k.indexOf('~');return i<0?['',k]:[k.slice(0,i),k.slice(i+1)]},LBk=()=>PROF?LB+'~'+PROF:LB;
+const APPV='V26.8',GFL=['name','no'],gFresh=()=>({u:0,del:{},list:[]}),GMAX=5,IPW='Instruggtr!';
+const migG=g=>isO(g)&&Array.isArray(g.list)?{u:+g.u||0,del:isO(g.del)?{...g.del}:{},list:g.list.filter(x=>isO(x)&&/^g[a-z0-9]+$/.test(String(x.id))).map(x=>({...x,name:String(x.name||'Gruppe'),ts:isO(x.ts)?x.ts:{name:0,no:0}}))}:gFresh();
+let G=migG(lget(GK)),shG=clone(G);
+const gName=p=>p?(G.list.find(g=>g.id===p)||{}).name||'Gruppe':'Privat',profIds=()=>['',...G.list.map(g=>g.id)];
+function loadProf(p){const st=lget(pk(p));PROF=p;S=(st&&st.S&&migS(clone(st.S)))||fresh();H={};
+ if(st&&isO(st.H))for(const ym in st.H)if(/^\d{4}-\d{2}$/.test(ym))H[ym]=migH(clone(st.H[ym]));shS=clone(S);shH=clone(H)}
+const grpPick=()=>G.list.find(g=>g.id===PROF&&PROF)||G.list.find(g=>g.id===ui.prof)||G.list.find(g=>g.id===ui.lg)||G.list[0];
+/* Im Instruggtr-Modus ist immer eine Übungsgruppe gewählt, nie die privaten Daten */
+if(ui.inst){const t=grpPick();if(t){loadProf(t.id);ui.prof=t.id}else{ui.inst=false;ui.prof=''}}else ui.prof='';
 /* Drei Übungsflächen mit eigenem Zustand: Üben, Löseln und Einspielen (die letzten zwei im Offiziellen-Modus) */
 const mkP=()=>({cur:null,skip:new Set(),spin:false,note:''}),PS={ueben:mkP(),losen:mkP(),einsp:mkP()};
 const stg=()=>ui.tab=='ueben'||ui.tab=='losen'||ui.tab=='einsp',ctx=()=>ui.tab=='losen'||ui.tab=='einsp'?ui.tab:'ueben',md=()=>ui.tab=='losen'?'rp':ui.mode;
@@ -812,7 +828,8 @@ function fasInfo(){const now=Date.now(),{s}=fas(now),d=dd(dk(s),TODAY());
 function stkSvg(n,on){const t=String(n),fs=t.length>2?34:t.length>1?42:48;return`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${blob(37)}" fill="${on?'#e6332a':'#43302b'}" stroke="${on?'#9e1d16':'#c4473d'}" stroke-width="6"/><text x="50" y="${50+fs*.34}" text-anchor="middle" font-family="Caveat Brush,cursive" font-size="${fs}" fill="#fff">${t}</text></svg>`}
 function renderStrip(){const el=$('#strip');if(!el)return;const st=streak(),f=fasInfo(),og=S.goals.filter(g=>!g.done&&byId(g.m)&&noon(g.d)<=f.s).length;
  const sub=st.cur?(st.td?(st.cur<st.best?`Rekord: ${st.best}`:st.cur>2?TX("neuer Rekord!"):TX("heute geübt ✓")):TX("heute noch üben!")):st.best?`Rekord: ${st.best}`:TX("leg heute los!");
- el.innerHTML=`<button class="sc" data-go="verlauf" data-v="stat" aria-label="Streak: ${st.cur} ${st.cur==1?'Tag':TX("Tage")} in Folge, ${esc(sub)}. Zur Statistik">${stkSvg(st.cur,st.td)}<span><span class="l1"><b>${st.cur} ${st.cur==1?'Tag':TX("Tage")}</b><span class="xw"> ${TX("in Folge")}</span></span><small>${sub}</small></span></button><button class="sc fz" data-go="kal" aria-label="${esc(f.big+' '+f.sub.replace(/<[^>]+>/g,''))}${og?`, ${og} ${og==1?'Ziel':TX("Ziele")} bis dahin`:''}. Zum Kalender"><span><span class="l1"><b>${esc(f.big)}</b></span><small>${f.sub}</small></span></button>${(lastNag=nagOn())?`<div class="nag"><span><b>${TX("Zeit für eine Sicherung.")}</b> ${ui.xp?(TX("Letzte Datei:")+' ')+esc(ago(ui.xp))+'.':TX("Du hast noch nie eine Datei gespeichert.")}</span><button class="ch sm" data-nag="s">${TX("Speichern")}</button><button class="x" data-nag="x" aria-label="Später erinnern">×</button></div>`:''}`}
+ const first=ui.inst?`<div class="sc gsc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4.1 4 1.6 4.5 4.3"/></svg><span><span class="l1"><b id="gselt">${esc(gName(PROF))}</b></span><small>Gruppe wählen</small></span>${ic.chev}<select id="gsels" aria-label="Übungsgruppe wählen">${G.list.map(g=>`<option value="${esc(g.id)}"${g.id===PROF?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>`:null;
+ el.innerHTML=(first||`<button class="sc" data-go="verlauf" data-v="stat" aria-label="Streak: ${st.cur} ${st.cur==1?'Tag':TX("Tage")} in Folge, ${esc(sub)}. Zur Statistik">${stkSvg(st.cur,st.td)}<span><span class="l1"><b>${st.cur} ${st.cur==1?'Tag':TX("Tage")}</b><span class="xw"> ${TX("in Folge")}</span></span><small>${sub}</small></span></button>`)+`<button class="sc fz" data-go="kal" aria-label="${esc(f.big+' '+f.sub.replace(/<[^>]+>/g,''))}${og?`, ${og} ${og==1?'Ziel':TX("Ziele")} bis dahin`:''}. Zum Kalender"><span><span class="l1"><b>${esc(f.big)}</b></span><small>${f.sub}</small></span></button>${(lastNag=nagOn())?`<div class="nag"><span><b>${TX("Zeit für eine Sicherung.")}</b> ${ui.xp?(TX("Letzte Datei:")+' ')+esc(ago(ui.xp))+'.':TX("Du hast noch nie eine Datei gespeichert.")}</span><button class="ch sm" data-nag="s">${TX("Speichern")}</button><button class="x" data-nag="x" aria-label="Später erinnern">×</button></div>`:''}`}
 
 /* ---------- Statistik ---------- */
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -880,9 +897,9 @@ function renderBTa(){const el=$('#bta');if(!el)return;let h='';
  el.innerHTML=h}
 function renderBList(){const el=$('#blist');if(!el)return;const rows=[];
  locL().forEach((b,i)=>rows.push({key:'l'+i,at:b.at,src:b.tag?'Gerät, '+b.tag:'Gerät',b}));
- if(srvL)for(const x of srvL)rows.push({key:'k'+x.id,at:+x.b.at||noon(x.id.slice(0,10)),src:x.id.includes('~')?'Konto, vor dem Zurückholen':'Konto',b:x.b});
+ if(srvL&&!PROF)for(const x of srvL)rows.push({key:'k'+x.id,at:+x.b.at||noon(x.id.slice(0,10)),src:x.id.includes('~')?'Konto, vor dem Zurückholen':'Konto',b:x.b});
  rows.sort((p,q)=>q.at-p.at);
- el.innerHTML=(rows.length?rows.map(r=>`<li class="gr"><span class="gn">${fG.format(r.at)}, ${fT.format(r.at)}<small>${esc(r.src)} · ${bakSum(r.b)}${r.b.part?' · nur neuere Monate':''}</small></span><button class="ch sm" data-rest="${esc(r.key)}" aria-pressed="${bArm==r.key}">${bArm==r.key?'Sicher?':'Zurückholen'}</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Noch keine Sicherung. Die erste entsteht heute.</li>')+(db&&!srvL?'<li class="empty" style="padding:8px 0">Sicherungen im Konto werden geladen …</li>':'')}
+ el.innerHTML=(rows.length?rows.map(r=>`<li class="gr"><span class="gn">${fG.format(r.at)}, ${fT.format(r.at)}<small>${esc(r.src)} · ${bakSum(r.b)}${r.b.part?' · nur neuere Monate':''}</small></span><button class="ch sm" data-rest="${esc(r.key)}" aria-pressed="${bArm==r.key}">${bArm==r.key?'Sicher?':'Zurückholen'}</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Noch keine Sicherung. Die erste entsteht heute.</li>')+(db&&!srvL&&!PROF?'<li class="empty" style="padding:8px 0">Sicherungen im Konto werden geladen …</li>':'')}
 function renderTrash(){const el=$('#btrash');if(!el)return;const L=trashL();
  el.innerHTML=L.length?L.map(([t,i])=>`<li class="gr">${t.k=='m'?mini(t.it,true):''}<span class="gn">${esc(t.it.name)}<small>${t.k=='m'?'Marsch':TX("Lernliste")} · gelöscht ${ago(t.at)}</small></span><button class="ch sm" data-untrash="${i}">Zurückholen</button></li>`).join(''):'<li class="empty" style="padding:12px 0">Leer. Gelöschte Märsche und Lernlisten-Einträge landen hier.</li>'}
 function backupClick(b){
@@ -921,7 +938,7 @@ function done(){const r=addEntry(P.cur);if(!r)return;toast(`«${r.name}${TX("» 
 /* ---------- Speichern: sofort auf dem Gerät, danach ins Konto, nie überschreiben ---------- */
 let db=null,uid=null,live=false,tried=false,slow=false,flushing=false,flT=null,retryN=0,syncErr='',lastUp=0,initTO=null,lsWarn=false;
 const ver={};
-function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({S,H,dirty:[...dirty]}));return true}catch(e){if(!lsWarn){lsWarn=true;setTimeout(()=>toast('Der Gerätespeicher ist voll. Speichere unter «Sicherung» eine Datei.'),60)}return false}}
+function saveLocal(){try{localStorage.setItem(pk(),JSON.stringify({S,H,dirty:PROF?[]:[...dirty].filter(k=>!k.includes('~')&&k!=='gruppen')}));localStorage.setItem(DIRK,JSON.stringify([...dirty]));return true}catch(e){if(!lsWarn){lsWarn=true;setTimeout(()=>toast('Der Gerätespeicher ist voll. Speichere unter «Sicherung» eine Datei.'),60)}return false}}
 function stampL(cur,old,F,now,kind,oldG){const om=new Map(old.map(x=>[x.id,x])),seen=new Set();
  for(const it of cur){seen.add(it.id);const o=om.get(it.id);if(!isO(it.ts))it.ts={};
   if(!o){for(const f of F)it.ts[f]=now}else for(const f of F)if(tv(it[f])!==tv(o[f]))it.ts[f]=now}
@@ -935,14 +952,27 @@ function stampH(ym){const b=H[ym];if(!b)return;const now=Date.now();if(!isO(b.x)
  b.u=now;shH[ym]=clone(b)}
 function mark(k,d){dirty.add(k);ver[k]=(ver[k]||0)+1;saveLocal();schedFlush(d)}
 const preBak=()=>{if(lbDay!==TODAY())locBackup('',shS,shH)};
-function saveS(){preBak();stamp();mark('state',700)}
-function saveH(ym){preBak();stampH(ym);mark('h-'+ym,250);renderStrip()}
+function saveS(){preBak();stamp();mark(dkey('state'),700)}
+function saveH(ym){preBak();stampH(ym);mark(dkey('h-'+ym),250);renderStrip()}
+function mergeG(a,b){b=migG(b);const del={...a.del};for(const k in b.del)del[k]=Math.max(+del[k]||0,+b.del[k]||0);return{u:Math.max(a.u||0,b.u||0),del,list:mList(a.list,b.list,GFL,del,(p,q)=>(p.no||0)-(q.no||0)||idOrd(p,q))}}
+function saveG(){const now=Math.max(Date.now(),(G.u||0)+1),om=new Map(shG.list.map(x=>[x.id,x])),seen=new Set();
+ for(const it of G.list){seen.add(it.id);const o=om.get(it.id);if(!isO(it.ts))it.ts={};for(const f of GFL)if(!o||tv(it[f])!==tv(o[f]))it.ts[f]=now}
+ for(const o of shG.list)if(!seen.has(o.id))G.del[o.id]=now;G.u=now;shG=clone(G);lset(GK,G);mark('gruppen',300)}
+/* Daten einer anderen Gruppe (nicht der gerade gewählten) holen bzw. mit dem Konto abgleichen */
+const profData=p=>{const st=lget(pk(p))||{},H0={};for(const ym in isO(st.H)?st.H:{})if(/^\d{4}-\d{2}$/.test(ym))H0[ym]=migH(clone(st.H[ym]));return{S:(st.S&&migS(clone(st.S)))||null,H:H0}};
+function mergeOther(p,docs){const d=profData(p);let s=d.S,h=d.H,chg=false;
+ if(docs.state){const r=migS(clone(docs.state));if(r){const m=s?mergeS(s,r):r;if(!s||canon(m)!==canon(s)){s=m;chg=true}if(canon(m)!==canon(r))dirty.add(dkey('state',p))}}
+ for(const sk in docs)if(sk.startsWith('h-')){const ym=sk.slice(2),r=migH(clone(docs[sk])),m=mergeH(h[ym]||{u:0,e:[],x:{}},r);if(!h[ym]||canon(m)!==canon(h[ym])){h[ym]=m;chg=true}if(canon(m)!==canon(r))dirty.add(dkey(sk,p))}
+ if(chg)lset(pk(p),{S:s||fresh(),H:h,dirty:[]})}
+let SRVDOCS=new Set();
 function schedFlush(d=300){clearTimeout(flT);flT=setTimeout(flush,d);updSync()}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function setR(ref,body){try{await ref.set(body)}catch(e){if(e&&e.code=='unavailable'){await wait(600+Math.random()*900);await ref.set(body)}else throw e}}
 async function flush(){clearTimeout(flT);if(!db||!uid||!live||flushing||!dirty.size||acBusy)return updSync();
  flushing=true;updSync();let fail=null;
- for(const k of[...dirty]){const v=ver[k]||0,ym=k.slice(2),body=k=='state'?clone(S):H[ym]?clone(H[ym]):null;
+ for(const k of[...dirty]){const v=ver[k]||0,[pf,sk]=dsplit(k),ym=sk.slice(2);let body=null;
+  if(k==='gruppen')body=clone(G);else if(pf===PROF)body=sk=='state'?clone(S):H[ym]?clone(H[ym]):null;
+  else if(pf===''||G.list.some(g=>g.id===pf)){const st=lget(pk(pf));body=st?(sk=='state'?st.S:isO(st.H)?st.H[ym]:null)||null:null}
   if(!body){dirty.delete(k);continue}
   try{await setR(db.doc(`data/users/${uid}/${k}`),body);if((ver[k]||0)===v)dirty.delete(k);lastUp=Date.now()}catch(e){fail=e;break}}
  flushing=false;saveLocal();
@@ -957,18 +987,28 @@ function syncState(){if(!tried)return'wait';if(CFG&&!FB)return fbFail?'off':'wai
 const SYT={wait:'Verbinde …',up:'Speichert …',ok:TX("Gespeichert"),off:'Offline, auf dem Gerät',local:'Auf dem Gerät',anon:'Nicht angemeldet',err:'Nur auf dem Gerät'};
 function updSync(){const s=syncState(),el=$('#sync');if(el){el.dataset.s=s;el.querySelector('span').textContent=SYT[s]}if(smode=='b')renderBStat();const d=$('#sdat');if(d)d.innerHTML=datTxt();if(nagOn()!==lastNag)renderStrip();const wr=wReady();if(wr!==wasR){wasR=wr;if(!(wr&&ensureRep())&&!S.marches.length)renderList()}maybeWelcome()}
 let wasR=false;
-function onSnap(snap){let ch=false;const seen=new Set();
- for(const doc of snap.docs){const x=doc.data();if(!x)continue;
-  if(doc.id==='state'){const r=migS(clone(x));if(!r)continue;seen.add('state');const m=mergeS(S,r);
+function onSnap(snap){let ch=false,gch=false;const seen=new Set(),other={};SRVDOCS=new Set(snap.docs.map(d=>d.id));
+ const gd=snap.docs.find(d=>d.id==='gruppen'),gx=gd&&gd.data();
+ if(gx){seen.add('gruppen');const m=mergeG(G,gx);if(canon(m)!==canon(G)){G=m;shG=clone(G);lset(GK,G);gch=true}if(canon(m)!==canon(migG(gx)))dirty.add('gruppen')}
+ if(gch&&PROF&&!G.list.some(g=>g.id===PROF)){let t=ui.inst?grpPick():null;if(ui.inst&&!t){t=mkGrp();G.list.push(t);saveG()}const pf=t?t.id:'';loadProf(pf);ui.prof=pf;saveUI();ch=true}
+ for(const doc of snap.docs){const x=doc.data();if(!x||doc.id==='gruppen')continue;const[pf,sk]=dsplit(doc.id);
+  if(sk!=='state'&&!/^h-\d{4}-\d{2}$/.test(sk))continue;
+  if(pf!==PROF){if(pf===''||G.list.some(g=>g.id===pf)){seen.add(doc.id);(other[pf]=other[pf]||{})[sk]=x}continue}
+  if(sk==='state'){const r=migS(clone(x));if(!r)continue;seen.add(doc.id);const m=mergeS(S,r);
    if(canon(m)!==canon(S)){S=m;shS=clone(S);ch=true}
-   if(canon(m)!==canon(r))dirty.add('state')}
-  else if(/^h-\d{4}-\d{2}$/.test(doc.id)){const ym=doc.id.slice(2),r=migH(clone(x));seen.add(doc.id);const m=mergeH(H[ym]||{u:0,e:[],x:{}},r);
+   if(canon(m)!==canon(r))dirty.add(doc.id)}
+  else{const ym=sk.slice(2),r=migH(clone(x));seen.add(doc.id);const m=mergeH(H[ym]||{u:0,e:[],x:{}},r);
    if(!H[ym]||canon(m)!==canon(H[ym])){H[ym]=m;shH[ym]=clone(m);ch=true}
    if(canon(m)!==canon(r))dirty.add(doc.id)}}
+ for(const pf in other)mergeOther(pf,other[pf]);
  if(!snap.metadata.fromCache&&!live){live=true;slow=false;clearTimeout(initTO);
-  if(!seen.has('state')&&S.u>0)dirty.add('state');
-  for(const ym in H)if(!seen.has('h-'+ym)&&(H[ym].e.length||Object.keys(H[ym].x||{}).length))dirty.add('h-'+ym);
+  if(!seen.has(dkey('state'))&&S.u>0)dirty.add(dkey('state'));
+  for(const ym in H)if(!seen.has(dkey('h-'+ym))&&(H[ym].e.length||Object.keys(H[ym].x||{}).length))dirty.add(dkey('h-'+ym));
+  if(!seen.has('gruppen')&&(G.list.length||Object.keys(G.del).length))dirty.add('gruppen');
+  for(const pf of profIds())if(pf!==PROF){const d=profData(pf);if(d.S&&d.S.u>0&&!seen.has(dkey('state',pf)))dirty.add(dkey('state',pf));
+   for(const ym in d.H)if(!seen.has(dkey('h-'+ym,pf))&&(d.H[ym].e.length||Object.keys(d.H[ym].x||{}).length))dirty.add(dkey('h-'+ym,pf))}
   setTimeout(srvBackup,4000)}
+ if(gch){renderGsel();if(smode=='l'&&!$('#pn').contains(document.activeElement))renderLang()}
  if(ch){ensureRep(true);saveLocal();if(lbDay!==TODAY())locBackup();renderAll();if(smode=='w'&&hasData()){ui.setup=1;saveUI();closeSheet()}if(sheetOn()){if(smode=='b'){renderBList();renderTrash()}else if((smode=='m'||smode=='d')&&!$('#pn').contains(document.activeElement))renderSheet()}}
  if(dirty.size)schedFlush(400);else updSync()}
 function listen(){if(unsub){try{unsub()}catch(_){}unsub=null}const myDb=db;try{unsub=db.collection(`data/users/${uid}`).onSnapshot(onSnap,e=>{console.warn('Sync',e);if(db!==myDb)return;live=false;
@@ -1034,8 +1074,8 @@ async function acctDel(){const pw=($('#adpw')||{}).value||'',msg=$('#amsg2'),say
   await FB.Au.deleteUser(user)}
  catch(e){console.warn('Konto löschen',e);acBusy=false;acDel=false;db=d;uid=u;listen();renderBackup();const m=$('#amsg2');if(m)m.textContent='Das Löschen hat nicht geklappt. Deine Daten sind noch da. Versuch es mit Internet nochmals.';return}
  acBusy=false;acDel=false;wipeDev();toast('Dein Konto und alle Daten darin sind gelöscht.');openWelcome()}
-function wipeDev(){try{localStorage.removeItem(LK);localStorage.removeItem(LB)}catch(_){}
- S=fresh();H={};shS=clone(S);shH={};dirty.clear();for(const p of Object.values(PS))p.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
+function wipeDev(){try{localStorage.removeItem(LK);localStorage.removeItem(LB);for(const g of G.list){localStorage.removeItem(LK+'~'+g.id);localStorage.removeItem(LB+'~'+g.id)}localStorage.removeItem(GK);localStorage.removeItem(DIRK)}catch(_){}
+ G=gFresh();shG=clone(G);PROF='';ui.prof='';ui.inst=false;ui.lg='';S=fresh();H={};shS=clone(S);shH={};dirty.clear();for(const p of Object.values(PS))p.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
 async function authOut(){if(!live||dirty.size||flushing)return toast('Noch ist nicht alles hochgeladen. Warte, bis oben «Gespeichert» steht.');
  if(!acArm){acArm=true;return renderBackup()}acArm=false;
  try{await FB.Au.signOut(FB.auth)}catch(e){return toast('Abmelden hat nicht geklappt.')}
@@ -1100,9 +1140,36 @@ document.addEventListener('keydown',e=>{if(TOUR&&e.key=='Escape'){e.preventDefau
 /* ---------- Hilfe ---------- */
 function openLang(){cleanNew();smode='l';sid=null;renderSheet();showSheet()}
 function renderLang(){const o=(k,n,d)=>`<button class="lgo${LANG==k?' on':''}" data-lang="${k}" aria-pressed="${LANG==k}"><span><b>${n}</b><small>${d}</small></span>${LANG==k?'<i aria-hidden="true">✓</i>':''}</button>`;
- $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Einstellungen</h2>')}<span class="lab" style="display:block">${TX("Offizielles")}</span>
+ $('#pn').innerHTML=`${shHead(`<h2 style="margin:0">Einstellungen<small class="ver">${APPV}</small></h2>`)}<span class="lab" style="display:block">${TX("Offizielles")}</span>
  <button class="bt${ui.off?'':' go'}" id="soff" style="margin-top:6px">${ui.off?TX("Offiziellen-Modus beenden"):TX("In den Offiziellen-Modus wechseln")}</button><p class="mt" style="margin:8px 2px 0">${ui.off?TX("Zurück zum normalen Marschtrainer. Deine Wettkampfmärsche bleiben gespeichert."):TX("Löseln, Wettkampfmärsche und Einspielen: alles fürs Offizielle.")}</p>
- <span class="lab" style="display:block;margin-top:22px">Sprache</span><div class="lgs">${o('de','Hochdeutsch','Standard')}${o('bs','Baseldytsch','No in bearbeitig, noni ganz fertig …')}</div>`}
+ <span class="lab" style="display:block;margin-top:22px">Sprache</span><div class="lgs">${o('de','Hochdeutsch','Standard')}${o('bs','Baseldytsch','No in bearbeitig, noni ganz fertig …')}</div>${instHtml()}`}
+let pwOpen=false,grArm=null;
+function profRep(p){const s=p===PROF?S:profData(p).S;if(!s||!s.marches.length)return'jg';const R=s.marches.filter(m=>rpOf(m));if(!R.length)return'';if(R.every(m=>m.on===(rpOf(m)=='jg')))return'jg';if(R.every(m=>m.on))return'st';return''}
+function instHtml(){if(!ui.inst)return`<span class="lab" style="display:block;margin-top:22px">Modus</span><p class="mt" style="margin:4px 2px 10px">Du bist im privaten Modus.</p>
+ <button class="bt" id="iopen" aria-expanded="${pwOpen}">In den Instruggtr-Modus wechseln</button>${pwOpen?`<p class="mt" style="margin:10px 2px 6px">Der Instruggtr-Modus ist für Instruktoren. Gib das Passwort ein.</p><div class="drow"><input class="inp" id="ipw" type="password" placeholder="Passwort" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="bt go" id="igo" style="width:auto;padding:0 16px">Wechseln</button></div><p class="mt late" id="imsg" style="margin:6px 2px 0"></p>`:''}`;
+ const ro=r=>`<option value="jg"${r=='jg'?' selected':''}>${RPN.jg}</option><option value="st"${r=='st'?' selected':''}>${TX("Stamm (alle)")}</option>${r?'':`<option value="" selected disabled>${RPL['']}</option>`}`;
+ return`<span class="lab" style="display:block;margin-top:22px">Instruggtr-Modus</span><p class="mt" style="margin:4px 2px 8px">Jede Übungsgruppe hat ihre eigene Kreuzliste, ihren Verlauf und ihre Statistik. Unter «Üben» wählst du die Gruppe dort, wo sonst der Streak steht.</p>
+ <div class="grl">${G.list.map((g,i)=>`<div class="grw${g.id===PROF?' on':''}"><input class="inp" data-gname="${esc(g.id)}" value="${esc(g.name)}" maxlength="24" autocomplete="off" aria-label="Name der Übungsgruppe ${i+1}">${G.list.length>1?`<button class="ch sm" data-grdel="${esc(g.id)}" aria-pressed="${grArm===g.id}">${grArm===g.id?'Sicher? Nochmals':'Löschen'}</button>`:''}<select class="inp" data-grep="${esc(g.id)}" aria-label="Repertoire von ${esc(g.name)}">${ro(profRep(g.id))}</select></div>`).join('')||'<p class="mt" style="margin:0 2px">Noch keine Übungsgruppe.</p>'}</div>
+ ${G.list.length<GMAX?`<button class="bt" id="gradd" style="margin-top:10px">+ Übungsgruppe</button>`:'<p class="mt" style="margin:10px 2px 0">Fünf Übungsgruppen sind eingetragen.</p>'}
+ ${grArm?'<p class="mt late" style="margin:8px 2px 0">Löschen entfernt die Kreuzliste, den Verlauf und die Statistik dieser Gruppe.</p>':''}
+ <button class="bt" id="iexit" style="margin-top:14px">Zurück zum privaten Modus</button>`}
+function renderGsel(){renderStrip()}
+function switchProf(p,quiet){if(p&&!G.list.some(g=>g.id===p))p='';if(p===PROF)return renderGsel();saveLocal();loadProf(p);ui.prof=p;saveUI();
+ for(const x of Object.values(PS)){x.cur=null;x.skip.clear();x.note='';x.spin=false}lbDay='';delArm=false;ensureRep(true);saveLocal();hideBig();renderAll();if(stg())refreshStage();renderGsel();updSync();
+ if(!quiet)toast(p?`Übungsgruppe «${gName(p)}»`:'Privat: deine eigenen Daten')}
+/* Etwas in einer Gruppe ändern, die gerade nicht gewählt ist (z. B. das Repertoire in den Einstellungen) */
+function inProf(p,fn){if(p===PROF)return fn();const k={P:PROF,S,H,shS,shH,lb:lbDay};saveLocal();loadProf(p);lbDay='';
+ try{ensureRep(true);fn();saveLocal()}finally{PROF=k.P;S=k.S;H=k.H;shS=k.shS;shH=k.shH;lbDay=k.lb;saveLocal()}}
+function setInst(on){if(!on&&PROF)ui.lg=PROF;ui.inst=!!on;pwOpen=false;grArm=null;saveUI();
+ if(on){if(!G.list.length){G.list.push(mkGrp());saveG()}switchProf(grpPick().id,true)}else switchProf('',true);renderGsel();renderLang();
+ toast(on?'Instruggtr-Modus ist an. Lege hier deine Übungsgruppen an.':'Zurück im privaten Modus.')}
+function mkGrp(){const no=G.list.reduce((a,g)=>Math.max(a,g.no||0),0)+1;return{id:'g'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),name:'Gruppe '+(G.list.length+1),no}}
+function addGroup(){if(G.list.length>=GMAX)return;const g=mkGrp();
+ G.list.push(g);saveG();switchProf(g.id,true);grArm=null;renderLang();toast(`«${g.name}» angelegt. Name und Repertoire kannst du hier ändern.`)}
+function delGroup(id){const g=G.list.find(x=>x.id===id);if(!g||(ui.inst&&G.list.length<2))return;if(PROF===id){const o=ui.inst&&G.list.find(x=>x.id!==id);switchProf(o?o.id:'',true)}G.list=G.list.filter(x=>x!==g);saveG();
+ try{localStorage.removeItem(LK+'~'+id);localStorage.removeItem(LB+'~'+id)}catch(_){}for(const k of[...dirty])if(k.startsWith(id+'~'))dirty.delete(k);saveLocal();
+ if(db&&uid)for(const d of[...SRVDOCS])if(d.startsWith(id+'~'))db.doc(`data/users/${uid}/${d}`).delete().catch(e=>console.warn('Gruppe löschen',e));
+ grArm=null;renderGsel();renderLang();toast(`«${g.name}» gelöscht`)}
 function setLang(k){if(k==LANG)return closeSheet();try{localStorage.setItem(LNK,k);if(localStorage.getItem(LNK)!==k)throw 0}catch(e){return toast('Die Sprache lässt sich auf diesem Gerät nicht speichern.')}
  saveLocal();let go=0;const re=()=>{if(!go++)location.reload()};Promise.resolve().then(()=>dirty.size?flush():0).catch(()=>{}).finally(()=>setTimeout(re,80));setTimeout(re,1800)}
 function applyOff(){document.body.classList.toggle('off',!!ui.off);$('.title').textContent=ui.off?TX("Offizielles"):'Marschtrainer';drawDeco();lastTab=null;if(typeof fitNav=='function')fitNav()}
@@ -1170,7 +1237,7 @@ function ensureRep(quiet){if(!wReady()||acBusy)return false;const empty=!S.march
   S.marches.push(m);shS.marches.push(clone(m));add++});
  if(!drop.size&&!tag&&!add)return false;
  if(empty&&add){S.next=Math.max(S.next,REP.length+1);ui.ksort='clique';saveUI()}
- if(tag){preBak();stamp()}mark('state',700);
+ if(tag){preBak();stamp()}mark(dkey('state'),700);
  if(!quiet){renderAll();if(stg())refreshStage()}return true}
 function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));rpTick(k);saveS();renderList();renderToday();if(stg())refreshStage();
  toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} ${TX("Märsche angekreuzt")}`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday();if(stg())refreshStage()})}
@@ -1190,18 +1257,18 @@ const bakCol=()=>db.doc(`data/users/${uid}/bak`).collection('tage');
 function bakBody(){const b={app:'marschtrainer',v:2,at:Date.now(),S:clone(S),H:clone(H)},ks=Object.keys(b.H).sort();let s=JSON.stringify(b);
  while(s.length>200000&&ks.length){delete b.H[ks.shift()];b.part=1;s=JSON.stringify(b)}return b}
 let srvL=null,srvBusy=false;
-async function srvBackup(){if(!db||!uid||!live||!hasData())return;try{const col=bakCol(),d=TODAY(),ex=await col.doc(d).get();if(ex.exists)return;
+async function srvBackup(){if(PROF||!db||!uid||!live||!hasData())return;try{const col=bakCol(),d=TODAY(),ex=await col.doc(d).get();if(ex.exists)return;
   await col.doc(d).set(bakBody());const ls=await col.get(),ids=ls.docs.map(x=>x.id).filter(x=>/^\d{4}-\d{2}-\d{2}/.test(x)).sort().reverse(),keep=new Set(ids.slice(0,8)),first={};
   for(const id of ids)first[id.slice(0,7)]=id;Object.keys(first).sort().reverse().slice(0,12).forEach(mo=>keep.add(first[mo]));
   for(const id of ids)if(!keep.has(id))await col.doc(id).delete();
   srvL=ls.docs.filter(x=>keep.has(x.id)&&x.data()&&x.data().S).map(x=>({id:x.id,b:x.data()})).sort((p,q)=>p.id<q.id?1:-1);if(smode=='b')renderBList()}catch(e){console.warn('Sicherung',e)}}
-async function srvSnap(){if(!db||!uid||!live)return;const n=new Date(),id=TODAY()+'~'+pad(n.getHours())+pad(n.getMinutes())+pad(n.getSeconds());try{await bakCol().doc(id).set(bakBody());srvL=null;loadSrv()}catch(e){console.warn(e)}}
+async function srvSnap(){if(PROF||!db||!uid||!live)return;const n=new Date(),id=TODAY()+'~'+pad(n.getHours())+pad(n.getMinutes())+pad(n.getSeconds());try{await bakCol().doc(id).set(bakBody());srvL=null;loadSrv()}catch(e){console.warn(e)}}
 async function loadSrv(){if(!db||!uid||srvBusy)return;srvBusy=true;try{const ls=await bakCol().get();srvL=ls.docs.map(x=>({id:x.id,b:x.data()})).filter(x=>x.b&&x.b.S).sort((p,q)=>p.id<q.id?1:-1)}catch(e){console.warn(e);srvL=srvL||[]}srvBusy=false;if(smode=='b')renderBList()}
-const locL=()=>{const a=lget(LB);return Array.isArray(a)?a.filter(b=>b&&b.S&&b.at):[]};
+const locL=()=>{const a=lget(LBk());return Array.isArray(a)?a.filter(b=>b&&b.S&&b.at):[]};
 function locBackup(tag,S0=S,H0=H){if(!(S0.u>0||nEnt(H0)>0))return;const a=locL(),d=TODAY();if(!tag&&a.some(b=>b.d===d&&!b.tag)){lbDay=d;return}
  a.unshift({d,at:Date.now(),tag:tag||'',S:clone(S0),H:clone(H0)});
  let keep=[...a.filter(b=>!b.tag).slice(0,6),...a.filter(b=>b.tag).slice(0,2)].sort((p,q)=>q.at-p.at);
- while(keep.length){try{localStorage.setItem(LB,JSON.stringify(keep));if(!tag)lbDay=d;return}catch(e){keep=keep.slice(0,-1)}}if(!tag)lbDay=d}
+ while(keep.length){try{localStorage.setItem(LBk(),JSON.stringify(keep));if(!tag)lbDay=d;return}catch(e){keep=keep.slice(0,-1)}}if(!tag)lbDay=d}
 function restore(bS,bH){const s=migS(clone(bS));if(!s)return null;locBackup('vor dem Zurückholen');srvSnap();let nm=0,nt=0,ne=0,nu=0;
  for(const[k,F]of[['marches',MF],['todo',TF],['goals',GF],['comp',CF]]){const cur=new Map(S[k].map(x=>[x.id,x]));
   for(const it of s[k]){const c=cur.get(it.id);if(!c){S[k].push(clone(it));if(k=='marches')nm++;else if(k=='todo')nt++}
@@ -1219,7 +1286,7 @@ function unTrash(i){const t=S.trash[i];if(!t)return null;
 const expObj=()=>({app:'marschtrainer',v:2,at:Date.now(),S:clone(S),H:clone(H)});
 function expOk(){ui.xp=Date.now();saveUI();if(smode=='b'){const p=$('#bxp');if(p)p.textContent=(TX("Letzte Datei:")+' ')+ago(ui.xp)}const d=$('#sdat');if(d)d.innerHTML=datTxt();renderStrip()}
 let dlNs=null;
-async function doExport(){const txt=JSON.stringify(expObj()),name=`Marschtrainer-Sicherung-${TODAY()}.json`;
+async function doExport(){const txt=JSON.stringify(expObj()),name=`Marschtrainer-${PROF?gName(PROF).replace(/[^\wäöüÄÖÜ-]+/g,'-')+'-':''}Sicherung-${TODAY()}.json`;
  if(dlNs){try{const r=await dlNs.save({filename:name,data:txt});if(r&&r.status=='saved'){expOk();toast('Sicherungsdatei gespeichert')}return}
   catch(e){const c=e&&e.code;if(c=='declined')return;if(c=='rate_limited')return toast('Einen Moment, dann nochmals tippen.');console.warn(e);if(c!='unavailable'&&c!='host_unavailable'&&c!='not_granted'&&c!='capability_disabled'&&c!='capability_removed'){return expFail('Das Speichern hat nicht geklappt. Nimm den Text.')}}}
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Marschtrainer-Sicherung'});expOk();return}}catch(e){if(e&&e.name=='AbortError')return;console.warn(e)}
@@ -1231,7 +1298,7 @@ function parseBak(txt){let o;try{o=JSON.parse(String(txt||'').trim())}catch(e){r
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;ui.tab=g.dataset.go;if(g.dataset.v)ui.vtab=g.dataset.v;saveUI();showTab(true);scrollTo(0,0)});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.tab=b.dataset.t;saveUI();showTab(true);scrollTo(0,0)};
 $('#srch').onclick=openSearch;
-$('#help').onclick=openHelp;$('#lang').onclick=openLang;
+$('#help').onclick=openHelp;$('#lang').onclick=openLang;$('#strip').addEventListener('change',e=>{if(e.target.id=='gsels')switchProf(e.target.value)});
 /* Navigation: lange Wörter (z. B. auf Baseldytsch) etwas kleiner, damit sie nicht ineinanderlaufen */
 const fitNav=()=>document.querySelectorAll('nav button').forEach(b=>{b.style.fontSize='';for(let f=16;b.scrollWidth>b.clientWidth+1&&f>=11;f--)b.style.fontSize=f+'px'});fitNav();addEventListener('resize',fitNav);try{document.fonts.ready.then(fitNav)}catch(_){}
 $('#sync').onclick=openBackup;
@@ -1282,16 +1349,22 @@ $('#v-kal').addEventListener('click',e=>{if(!e.target.closest('#cal'))goalClick(
 $('#bd').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&sheetOn())closeSheet()});
 const pn=$('#pn');
-pn.addEventListener('input',e=>{const id=e.target.id;if(id=='sq')return renderSres();if(id=='dq')return renderDres();const m=byId(sid);if(!m)return;if(id=='sname'){m.name=e.target.value;saveS()}else if(id=='snote'){m.note=e.target.value;saveS()}});
-pn.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='apw'){e.preventDefault();return authDo('in')}if(e.key=='Enter'&&(e.target.id=='sq'||e.target.id=='dq')){e.preventDefault();const f=pn.querySelector('[data-pick]');if(f)f.click()}});
-pn.addEventListener('change',e=>{if(e.target.id=='bfile'){const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{const p=parseBak(t);if(!p)return toast('Diese Datei ist keine Marschtrainer-Sicherung.');pendImp=p;bArm=null;renderBTa()},()=>toast('Die Datei liess sich nicht lesen.')).finally(()=>{try{e.target.value=''}catch(_){}});return}
+pn.addEventListener('input',e=>{const gn=e.target.dataset&&e.target.dataset.gname;if(smode=='l'&&gn){const g=G.list.find(x=>x.id===gn);if(g){g.name=e.target.value.slice(0,24)||'Gruppe';saveG();renderGsel()}return}const id=e.target.id;if(id=='sq')return renderSres();if(id=='dq')return renderDres();const m=byId(sid);if(!m)return;if(id=='sname'){m.name=e.target.value;saveS()}else if(id=='snote'){m.note=e.target.value;saveS()}});
+pn.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ipw'){e.preventDefault();const g=$('#igo');if(g)g.click();return}if(e.key=='Enter'&&e.target.id=='apw'){e.preventDefault();return authDo('in')}if(e.key=='Enter'&&(e.target.id=='sq'||e.target.id=='dq')){e.preventDefault();const f=pn.querySelector('[data-pick]');if(f)f.click()}});
+pn.addEventListener('change',e=>{const gr=e.target.dataset&&e.target.dataset.grep;if(smode=='l'&&gr){const k=e.target.value;if(!RPN[k])return;inProf(gr,()=>{if(rpTick(k))saveS()});if(gr===PROF){renderList();renderToday();if(stg())refreshStage()}renderLang();return toast(`«${gName(gr)}»: ${RPN[k]}`)}
+ if(e.target.id=='bfile'){const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{const p=parseBak(t);if(!p)return toast('Diese Datei ist keine Marschtrainer-Sicherung.');pendImp=p;bArm=null;renderBTa()},()=>toast('Die Datei liess sich nicht lesen.')).finally(()=>{try{e.target.value=''}catch(_){}});return}
  const m=byId(sid),id=e.target.id;if(!m||smode!='m')return;
  if(id=='seasy'){m.easy=e.target.checked;saveS();renderMarch()}
  else if(id=='sgoal'){const v=e.target.value;if(v)setGoal(m.id,v);else{S.goals=S.goals.filter(g=>!(g.m===m.id&&!g.done));saveS()}renderMarch();renderCal()}});
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='sx')return closeSheet();
  if(smode=='w')return welcomeClick(b);
- if(smode=='l'){if(b.id=='soff')return setOff(!ui.off);if(b.dataset.lang)setLang(b.dataset.lang);return}
+ if(smode=='l'){if(b.id=='soff')return setOff(!ui.off);if(b.dataset.lang)return setLang(b.dataset.lang);
+  if(b.id=='iopen'){pwOpen=!pwOpen;renderLang();const f=$('#ipw');if(f)f.focus();return}
+  if(b.id=='igo'){const v=(($('#ipw')||{}).value||'').trim();if(v===IPW)return setInst(true);const m=$('#imsg');if(m)m.textContent='Das Passwort stimmt nicht.';return}
+  if(b.id=='iexit')return setInst(false);if(b.id=='gradd')return addGroup();
+  const d=b.dataset.grdel;if(d){if(grArm!==d){grArm=d;return renderLang()}return delGroup(d)}
+  return}
  if(smode=='h'){if(b.id=='htour'){closeSheet();setTimeout(()=>tourStart(),250)}else if(b.id=='hrp'){closeSheet();ui.tab='maersche';ui.ksort='clique';saveUI();showTab(true);renderList();scrollTo(0,0)}return}
  if(smode=='b')return backupClick(b);
  if(goalClick(e))return;
@@ -1328,15 +1401,20 @@ $('#hlist').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){saveLocal();flush()}else{locBackup();renderStrip();if(ui.tab=='verlauf')renderStat();retryN=0;if(db&&live&&dirty.size)schedFlush(200)}});
 addEventListener('pagehide',()=>{saveLocal();flush()});
 addEventListener('online',()=>{retryN=0;schedFlush(100)});
-addEventListener('storage',e=>{if(e.key!==LK||!e.newValue)return;try{const o=JSON.parse(e.newValue),r=o&&migS(o.S);if(r){S=mergeS(S,r);shS=clone(S)}
+addEventListener('storage',e=>{if(e.key===GK&&e.newValue){try{G=mergeG(G,JSON.parse(e.newValue));shG=clone(G);if(PROF&&!G.list.some(g=>g.id===PROF)){const t=ui.inst&&grpPick();switchProf(t?t.id:'',true)}renderGsel()}catch(_){}return}if(e.key!==pk()||!e.newValue)return;try{const o=JSON.parse(e.newValue),r=o&&migS(o.S);if(r){S=mergeS(S,r);shS=clone(S)}
  if(o&&isO(o.H))for(const ym in o.H){if(!/^\d{4}-\d{2}$/.test(ym))continue;const h=migH(o.H[ym]);H[ym]=mergeH(H[ym]||{u:0,e:[],x:{}},h);shH[ym]=clone(H[ym])}if(!sheetOn())renderAll()}catch(_){}});
 setInterval(()=>{if(!document.hidden)renderStrip()},60000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}
 locBackup();
-applyOff();renderAll();if(stg())refreshStage();initDb();
+applyOff();renderGsel();renderAll();if(stg())refreshStage();initDb();
 if(!ui.setup){if(hasData()){ui.setup=1;saveUI()}else maybeWelcome()}
 }
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline-Speicher',e)))</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+/* Neue Version: beim Zurückkehren in die App nachsehen und dann einmal neu laden (nicht während man tippt) */
+const had=!!navigator.serviceWorker.controller;let done=false;
+const go=()=>{if(done)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return setTimeout(go,3000);done=true;location.reload()};
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go()});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')up()});setInterval(up,30*60*1000)}).catch(e=>console.warn('Offline-Speicher',e)))}</script>
 </body>
 </html>
