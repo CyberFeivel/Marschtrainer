@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script src="config.js"></script>
-<script>window.MT_BUILD='1.0 · 6a57ef'</script>
+<script>window.MT_BUILD='1.0 · 3b5c61';window.MT_WEB=1;window.MT_ALT='https://cyberfeivel.github.io/Marschtrainer/'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Permanent+Marker&display=swap">
 <style>
@@ -186,7 +186,7 @@ nav button[aria-current=page] .rb{opacity:1;transform:rotate(var(--r,0deg))}
 .hr{display:flex;align-items:center;gap:6px;flex:none}
 .srch{flex:none;width:44px;height:44px;border:3px solid transparent;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(#323834,#252a27) padding-box,linear-gradient(135deg,#f3dcaa,#c99a55) border-box;box-shadow:0 3px 8px rgba(60,30,5,.35)}
 .srch svg{width:23px;height:23px}
-nav .ofb{display:none}body.off nav{grid-template-columns:repeat(3,minmax(0,1fr))}body.off nav button{display:none}body.off nav .ofb{display:flex}body.off nav button[aria-current=page] .ico{color:#2b2f2d}
+nav .ofb{display:none}nav .inb{display:none}body.inst:not(.off) nav{grid-template-columns:repeat(6,minmax(0,1fr))}body.inst:not(.off) nav .inb{display:flex}body.inst:not(.off) nav button{padding:0 3px}body.off nav{grid-template-columns:repeat(3,minmax(0,1fr))}body.off nav button{display:none}body.off nav .ofb{display:flex}body.off nav button[aria-current=page] .ico{color:#2b2f2d}
 .wkl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.wkl>li{border:2px solid var(--line);border-radius:12px;padding:12px}.wkl>li.empty{border-style:dashed;color:var(--chalk2)}
 .wkh{display:flex;align-items:center;gap:10px}.wkh b{flex:1;font-size:19px;min-width:0;overflow-wrap:anywhere}.wkh .nr{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#fff,#f3f0e7 55%,#bcb5a2);color:#1d2433;font:700 17px Barlow,sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.35)}
 .wkl .lab{display:block;margin-top:10px}.wkl textarea.inp{min-height:76px;resize:vertical}
@@ -336,6 +336,28 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .imp{border:2px dashed #f7c600;border-radius:12px;padding:12px;margin-top:12px}
 .imp b{display:block}.imp span{color:var(--chalk2);font-size:14px}
 #bjs{font:12px/1.35 ui-monospace,Menlo,monospace;min-height:70px}
+#agw{display:none}.agsel{margin:2px 0 4px}
+.awn{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:6px;margin:8px 0 12px}
+.awa{min-height:52px;border:2px solid var(--line);border-radius:12px;background:none;color:var(--chalk);font:400 34px/1 'Caveat Brush',cursive;padding:0}
+.awd{text-align:center}.awd b{display:block;font:400 25px/1.1 'Caveat Brush',cursive;color:#fff}.awd small{color:var(--chalk2);font-size:13.5px;font-weight:600}
+.asum{margin:12px 2px 2px}.asum b{color:#fff}
+.al>li{grid-template-columns:50px minmax(0,1fr) 46px}
+.al.dis .box,.al.dis .it{opacity:.4}
+.ape{border:0;background:none;color:var(--chalk2);min-height:52px;display:grid;place-items:center;padding:0}.ape svg{width:20px;height:20px}
+.aall{margin-top:12px;width:100%}
+.mx{overflow-x:auto;margin:8px -6px 0;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.mx table{border-collapse:separate;border-spacing:0;font:600 14px/1.2 Barlow,system-ui,sans-serif;color:var(--chalk)}
+.mx th,.mx td{padding:0;text-align:center;min-width:40px;height:40px;border-bottom:1px dashed var(--line)}
+.mx .mxn{position:sticky;left:0;z-index:1;background:#2c312e;text-align:left;min-width:118px;max-width:140px;padding:0 10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;box-shadow:6px 0 8px -6px rgba(0,0,0,.6)}
+.mx .mxn small{display:block;color:var(--chalk2);font-weight:600;font-size:12px}
+.mx thead th{height:auto;vertical-align:bottom}.mx thead .mxn{color:var(--chalk2);font-size:12px;padding-bottom:8px}
+.mx thead button{border:0;background:none;color:var(--chalk);font:700 13px/1.15 Barlow,system-ui,sans-serif;padding:6px 3px 8px;min-height:44px;min-width:40px;cursor:pointer}
+.mx thead button small{display:block;color:var(--chalk2);font-weight:600;font-size:11px}
+.mxx{color:#ff8a80;font-size:19px;font-weight:700}.mxy{color:#7fd38b;opacity:.7}.mxd{color:var(--chalk2);opacity:.55}
+.mx .mxa{background:rgba(255,255,255,.08);color:var(--chalk2)}
+.mx tfoot th,.mx tfoot td{border-bottom:0;color:var(--chalk2);font-size:13px}
+.mxl{margin:8px 2px 0;font-size:13.5px}#aform{margin-top:14px}.atd{margin-top:10px;width:100%}
+#uxin,#uxout{min-height:70px;overflow-wrap:anywhere}#uxout{font:12px/1.35 ui-monospace,Menlo,monospace}.ust{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}.ust li{color:var(--chalk2);line-height:1.45}.ust li::marker{color:var(--chalk);font-weight:700}.wumz{margin:4px 0 12px;width:100%;border-color:#f7c600}
 </style>
 </head>
 <body>
@@ -410,6 +432,13 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
   </div>
 </section>
 
+<section class="view" id="v-anw" aria-label="Anwesenheit">
+  <div class="modes vsw" id="asw" role="group" aria-label="Mittwoch oder Statistik"><button data-a="tag">Mittwoch</button><button data-a="stat">Statistik</button></div>
+  <div id="agw"></div>
+  <div id="ap-tag"></div>
+  <div id="ap-stat" hidden></div>
+</section>
+
 <section class="view" id="v-verlauf" aria-label="Verlauf und Statistik">
   <div class="modes vsw" id="vsw" role="group" aria-label="Verlauf oder Statistik"><button data-v="hist">Verlauf</button><button data-v="stat">Statistik</button></div>
   <div id="vp-hist"><div class="tafel">
@@ -429,6 +458,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
   <button data-t="kal"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="2.1" fill="currentColor"/></svg>Kalender</button>
   <button data-t="lernen"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h12a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18.5a2 2 0 0 1 2-2h12M9 8h6M9 11.5h4"/></svg>Lernliste</button>
   <button data-t="verlauf"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path d="M12 11v3.5l2.3 1.4"/></svg>Verlauf</button>
+  <button data-t="anw" class="inb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4" width="15" height="17.5" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 12.8l2.6 2.6 4.6-5.2"/></svg>Präsenz</button>
   <button data-t="losen" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M4.6 9.6c4.6 2.4 10.2 2.4 14.8 0"/><circle cx="9" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>Löseln</button>
   <button data-t="wk" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.5l3.6 7.3M17 2.5l-3.6 7.3"/><circle cx="12" cy="15.5" r="5.8"/><path d="M12 12.6l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z" fill="currentColor" stroke="none"/></svg>Märsche</button>
   <button data-t="einsp" class="ofb"><svg class="rb" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5L20.5 5.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M6.6 16.1l1.6 2M15.4 9.4l1.6 2" stroke="#222624" stroke-width="1.2"/><g fill="#222624"><circle cx="9.3" cy="14.1" r=".95"/><circle cx="11.5" cy="12.4" r=".95"/><circle cx="13.7" cy="10.7" r=".95"/></g><path d="M18 2.5q2 1 1.5 3M21 3.5q1.5 1.5 0 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Einspielen</button>
@@ -438,6 +468,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 {
 const $=s=>document.querySelector(s);
 /* ---------- Sprache: wird pro Gerät gespeichert. Übersetzt ist nur, was in der Tabelle steht, der Rest bleibt Hochdeutsch ---------- */
+try{const u=JSON.parse(localStorage.getItem('marschtrainer-umzug')||'null'),l=u&&u.k&&u.k['marschtrainer-lang'];if(l&&!localStorage.getItem('marschtrainer-lang'))localStorage.setItem('marschtrainer-lang',l)}catch(e){}
 const LNK='marschtrainer-lang',LANG=(()=>{try{return localStorage.getItem(LNK)=='bs'?'bs':'de'}catch(e){return'de'}})();
 const L10N=LANG=='bs'?{"Morgen": "Morn", "um 4 isch Morgestraich!": "am 4i isch Morgestraich!", "neuer Rekord!": "neye Rekord!", "heute geübt ✓": "hitt güebt ✓", "heute noch üben!": "hitt no yyebe!", "leg heute los!": "leg hitt los!", "in Folge": "in Folg!", "Ziele": "Ziel", "Zeit für eine Sicherung.": "Zyt fyr e Sicherig.", "Letzte Datei:": "Letschti Datei:", "Du hast noch nie eine Datei gespeichert.": "Du hesch no nie e Datei gspeicheret.", "Speichern": "Speichere", "Kein Räppli im Topf": "Kaini Räppli im Sagg", "Nach oben wischen für den nächsten Helge": "Nach oobe wüsche fyr die neggsti Helge", "Alles aus dem Topf kam heute schon dran – jetzt geht es von vorne los.": "Alles vom Sagg isch hitt scho draachoo- jetzt fohts vo vorne aa!", "Bereit?": "Baraad?", "Topf leer": "Sagg leer", "zuletzt": "z'letscht", "noch nie gespielt": "no nie gspielt", "auswendig bis": "uswändig bis", "nicht angekreuzt": "nid aagryzlet", "Die Räppli wirbeln …": "D'Räppli flattere duur d'Luft …", "Gleich liegt einer obenauf.": "Glii kunnt eins.", "Der Topf ist leer": "Dr Sagg isch leer", "Kreuze in der Kreuzliste an, welche Märsche ins Mischeln sollen.": "Gryz in de Gryzlilischte aa, welli Märsch in sagg sötte.", "Zur Kreuzliste": "Zur Gryzlilischte", "Bereit zum Mischeln?": "Baraad zem Mischle?", "Bereit für den ersten Helge?": "Baraad fyr die erschti Helge?", "Märsche im Topf. Lieblingsmärsche, Übungsmärsche und Auswendig-Ziele kommen öfter, die einfachen seltener.": "Märsch im Sagg. Lieblings-Märsch, Yyebigsmärsch und Uswändig-Ziel kömme öfters, die aifachere sältener.", "Neu mischeln": "Ney mischle", "Los geht’s": "Los gohts", "Einfacher Marsch": "Aifache Marsch", "× gespielt": "× gspielt", "noch nie eingetragen": "No nie yytrage", "Gespielt": "Gspielt", "Nächster Helge": "Neggsti Helge", "Märsche": "Märsch", "Heute noch nichts gespielt": "Hitt no nyt gspielt", "im Topf ·": "im Sagg ·", "» eingetragen": "» yytrage", "Kreuzliste": "Gryzlilischte", "Alles mit einem Räppli im Kästchen kommt ins Mischeln. Tippe aufs Kästchen zum An- und Abkreuzen, auf den Namen zum Bearbeiten.": "Alli mit emene Räppli im Kästli kömme ins Mischle. Tipp uf e Kästli zem Aa- und Abgryzle.", "Marsch suchen …": "Marsch sueche …", "Einfache Märsche beim Mischeln": "Aifachi Märsch bim Mischle", "So wird gewichtet: Favoriten ×2,5 · Nochmals üben ×2 · Stark üben ×3,5 · über zwei Wochen nicht gespielt ×1,4 · Auswendig-Ziel in den nächsten 3 Wochen ×2, überfällig ×2,5 (Kalender Fasnacht ×2,5 und ×3, schon vorher ×1,2 · Will ich lernen ×1,5 und ×1,8) · gestern gespielt nur halb so oft. Was du heute schon gespielt hast, kommt erst morgen wieder.": "So wird gwichtet: Lieblings-Märsch x2.5, Nomol yyebe x2, stark yyebe x3.5, über zwei Wuche nid gspielt x1.4, Uswändig-Ziel in de neggste 3 Wuche x2, überfellig x2.5. Geschtert gspielti Märsch kenne nur halb so oft draachoo. Was du hitt scho gspielt hesch, ka erst morn wider koo.", "Alle": "Alli", "Keine": "Kaini", "Nur Junge Garde": "Nur Jungi Garde", "Junge Garde + Stamm": "Jungi Garde + Stamm", "Ohne einfache": "Ooni die aifache", "Nur Favoriten": "Nur d'Lieblings", "Nur zu üben": "Nur zem yyebe", "Selten": "Sälte", "Sehr selten": "Sehr sälte", "angekreuzt": "aagryzlet", "kein Repertoire": "kai Repetoire", "Ohne Namen": "Ooni Name", "Deine Märsche werden geladen …": "Dini Märsch wärde glaade …", "Keine Märsche gefunden.": "Kaini Märsch gfunde.", "Stamm (alle)": "Stamm (alli)", "Noch kein Marsch im Repertoire.": "No kai Marsch im Repetoire.", "Weitere Märsche": "Witeri Märsch", "Märsche angekreuzt": "Märsch aagryzlet", "eigene Auswahl": "eigeni Uswahl", "Junge Garde": "Jungi Garde", "Pfeifermarsch": "Pfyffermarsch", "Trommelmarsch": "Drummelmarsch", "Nochmals": "Nomol", "Stark üben": "Stark yyebe", "Marsch suchen": "Marsch sueche", "Auswendig-Ziel eintragen": "Uswändig-Ziel yytrage", "Sicherung": "Sicherig", "Willkommen": "Willkomme", "Marsch bearbeiten": "Marsch bearbeite", "Name des Marsches": "Name vom Marsch", "Angekreuzt": "Aagryzlet", "kommt beim Mischeln dran": "kunnt draa bim Mischle", "kommt nicht ins Mischeln": "kunnt nid draa bim Mischle", "Repertoire der Clique": "Repetoire vo de Clique", "Übungsstand": "Yyebigsstand", "Auswendig können bis": "Uswändig könne bis", "Kann ich ✓": "Ka yych ✓", "Lieblingsmarsch": "Lieblings-Marsch", "Als Lieblingsmarsch markieren": "Als Lieblings-Marsch markiere", "Stimmen, die du kannst": "Stimme, wo du kasch", "Notiz – z. B. weitere Stimmen, Tempo, heikle Stellen": "Notize zem Marsch", "kommt beim Mischeln seltener": "kunnt bim Mischle sältener", "× gespielt · zuletzt": "× gspielt · z'letscht", "Noch nie gespielt": "No nie gspielt", "· Chance im ganzen Topf:": "· Chance im ganze Sagg:", "Jetzt üben": "Jetzt yyebe", "Heute gespielt": "Hitt gspielt", "Wirklich löschen? Nochmals tippen": "Wirkligg lösche?", "Marsch löschen": "Marsch lösche", "Name eintippen, z. B. «fritz» …": "Name yytippe …", "Zuletzt gespielt": "Z'letscht gspielt", "+ Heute": "+ Hitt", "Tippe ein paar Buchstaben – passende Märsche erscheinen sofort.": "Tipp e paar Buechstabe- die Passende Märsch kömme sofort.", "Kein Marsch mit diesem Namen.": "Kai Marsch mit däm Name.", "» auf die Lernliste": "» uf d'Lernlischte", "Als neuen Marsch anlegen": "Als neye Marsch aalege", "Auswendig-Kalender": "Uswändig Kaländer", "Tippe auf ein Datum und wähle den Marsch, den du bis dann auswendig können musst.": "Tipp uf e Datum und wähl dä Marsch, wo du bis denn muesch uswändig könne.", "Heute": "Hitt", "Überblick": "Überbligg", "kann ich auswendig ✓": "ka yych uswändig ✓", "noch": "no", "Tage": "Täg", "morgen!": "morn!", "heute!": "hitt!", "Geschafft ✓": "Gschafft!", "Kann ich": "Ka yych", "Dieser Tag ist schon vorbei.": "Dä Tag isch scho verbii.", "Für diesen Tag ist noch nichts eingetragen.": "Fyr dä Tag isch no nyt yytrage.", "Marsch eintragen": "Marsch yytrage", "Vorschläge: zum Üben markiert": "Vorschläg: zem Yyebe markiert", "Eintragen": "Yytrage", "noch auswendig zu lernen": "no uswändig lerne", "Noch keine Ziele. Tippe oben auf ein Datum und wähle einen Marsch.": "No kaini Ziel, Tipp oobe uf e Datum und wähl e Marsch.", "Geschafft (": "Gschafft (", "» kannst du auswendig – super!": "» kasch du uswändig-scheen!!", "Ziel für «": "Ziel fyr «", "» entfernt": "» entfärnt", "Keiner": "Kaine", "Ohne Kalender": "Ooni Kaländer", "In diesem Kalender ist nichts offen.": "In döm Kaländer isch nyt offe.", "Lernliste": "Lernlischte", "Welchen Marsch willst du lernen?": "Welle Marsch willsch du lerne?", "Dazu": "Dezue", ", die du noch lernen willst.": ", welli du no lerne willsch.", "Märsche, die du noch lernen willst.": "Märsch, wo du no lerne willsch.", "Am Lernen": "Am lerne", "Noch nicht angefangen": "No nid aagfange", "Kann ich → Kreuzliste": "Ka yych → Gryzlilischte", "Noch nichts auf der Liste. Schreib oben einen Marsch hinein, den du lernen willst.": "No nyt isch uf dr Lischte. Schrieb e Marsch iine, wo du lerne willsch.", "Tippe auf einen Ordner, um die Märsche dieses Tages zu sehen.": "Tipp uf e Ordner, um d'Märsch vo däm Tag z'gseh.", "Gestern": "Geschtert", "Noch nichts gespielt. Sobald du beim Üben auf «Gespielt» tippst, landet der Marsch hier – in einem Ordner pro Tag.": "No nyt gspielt- Sobald du bim Yyebe uf «Gspielt» klickt hesch, landet dä Marsch do- in einem Ordner pro Tag.", "nicht geübt": "nid güebt.", "Tippe auf einen Tag.": "Tipp uf e Tag.", ", heute noch offen": ", hitt no offe", "Rekord: Tage am Stück": "Rekord: Täg am Stück!", "Märsche diese Woche, an": "Märsch die Wuche, am", "Märsche total": "Märsch total", ", seit": ", syt em", "Diese Woche": "Die Wuche", "Übungstage": "Yyebigstäg", "Die letzten 12 Wochen. Jedes Räppli ist ein Tag, an dem du geübt hast, je heller, desto mehr Märsche.": "Die letschte 12 Wuche. Jedes Räppli isch e Tag, a däm du güebt hesch, je heller, desto meh Märsch.", "5+ Märsche": "5+ Märsch", "Märsche pro Woche": "Märsch pro Wuche", "Woche ab": "Wuche ab", "Am meisten gespielt": "Am meischte gspielt", "Noch nichts gespielt.": "No nyt gspielt.", "Lange nicht mehr gespielt": "Lang nümme gspielt", "Aus dem Topf, am längsten her zuerst.": "Us em Sagg, am längste här zerst.", "Kein Marsch angekreuzt.": "Kai Marsch aagryzlet.", "Auswendig-Ziele:": "Uswändig-Ziel:", "geschafft ·": "gschafft ·", "Bis zum Morgestraich noch": "Bis zem Morgestraich no", "offen.": "offe.", "Deine Daten": "Dini Date", "Alles gespeichert, auf dem Gerät und in deinem Konto. Jeden Tag entsteht automatisch eine Sicherung.": "Alles gspeicheret, uf däm Grät und in dim Konto. Jede Tag entstoht automatisch e Sicherig.", "Gespeichert": "Gspeicheret", "Willkommen!": "Willkomme!", "Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle": "Dr Marschtrainer hilft dir bim Yyebe vo dine Märsch. Alli", "Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?": "Märsch vo de Junge Garde und vom Stamm sin scho in dinere Gryzlilischte. Wo spielsch du?", "Angekreuzt sind die": "Aagryzlet sin d'", "Märsche der Jungen Garde, zum Beispiel": "Märsch vo de Junge Garde, zem Bispiel", "Angekreuzt sind alle": "Aagryzlet sin alli", "Märsche, auch die vom Stamm.": "Märsch, au die vom Stamm.", "Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.": "Umschalte goht jederzyt mit em Knopf «Repetoire». Witeri Märsch kasch du säber yytrage.", "Märsche angekreuzt.": "Märsch aagryzlet.", "Tippe auf «+ Marsch» für deinen ersten Marsch.": "Tipp uf «+ Marsch» fyr di erschti Marsch.", "Kalender": "Kaländer", "Neu löseln": "Ney lösle", "Beim Einspielen kommen deine angekreuzten Lieblingsmärsche dran. Wettkampfmärsche sind nicht dabei.": "Bim yyspiele kömme dini aagryzlete Lieblings-Märsch draa. Wettkampf-Märsch sin nid debii.", "Bereit zum Einspielen?": "Baraad zem yyspiele?", "Lieblingsmärsche": "Lieblings-Märsch", "im Topf, ohne deine Wettkampfmärsche.": "im Sagg, ooni dini Wettkampf-Märsch.", "Die Kugeln rollen …": "D'Bäll rolle...", "Gleich ist eine gezogen.": "Glii hesch eine zooge.", "Zu den Märschen": "Zu de Märsch", "Bereit zum Löseln?": "Baraad zem Lösle?", "in der Lostrommel. Jeder kann drankommen, wie beim Offiziellen.": "im Offizielle-Säggli. Jede ka draachoo, wie bim Offizielle.", "Entfernen": "Entfärne", "Notizen": "Notize", "z. B. Einsatz, heikle Stellen, wo atmen": "z.B Intepretation, Värs wo no verbesserigspotenzial hän", "Noch keine Wettkampfmärsche.": "No kaini Wettkampf-Märsch.", "Marsch dazunehmen (": "Marsch dezuenäh (", "Name eintippen …": "Name yytippe ...", "» als neuen Marsch anlegen": "» als neye Marsch aalege", "kommt auch in die Kreuzliste, nicht angekreuzt": "kunnt au in d'Gryzlilischte, nid aagryzlet", "» angelegt und als Wettkampfmarsch eingetragen": "» hinterleggt und als Wettkampf-Marsch yytrage", "» ist jetzt ein Wettkampfmarsch": "» isch jetzt e Wettkampf-Marsch", "Offizielles": "Offiziells", "Offiziellen-Modus beenden": "Offizielle-Modus beände", "In den Offiziellen-Modus wechseln": "In dr Offizielle-Modus wächsle", "Zurück zum normalen Marschtrainer. Deine Wettkampfmärsche bleiben gespeichert.": "Zrugg zem normale Marschtrainer. Dini Wettkampf-Date blibe gspeicheret.", "Löseln, Wettkampfmärsche und Einspielen: alles fürs Offizielle.": "Lösle, Wettkampf-Märsch und yyspiele: Alles fyrs Offizielle.", "Offizieller Modus ist an. Beim Zahnrad schaltest du ihn wieder aus.": "Dr Offizielle-Modus isch aa. Bim Zahnrad schaltisch du ihn wider us.", "Zurück im normalen Marschtrainer.": "Zrugg zem normale Marschtrainer.", "» ist kein Wettkampfmarsch mehr": "» isch kai Wettkampf-Marsch me.", "Junge": "Jungi", "Alte": "Alti", "Jungen": "Jungi", "Alten": "Alti", "Auswendig bis": "Uswändig bis zem", "Trag unter «Märsche» deine": "Träg unter «Märsch» dini", "Wettkampfmärsche ein. Beim Löseln wird einer davon ausgelost.": "Wettkampf-Märsch yy. Bim Lösle wird eine devo usglööslet.", "Bei den": "Bi de", "sind es": "sin es", ", es fehlen noch": ", es fähle no", "Märsche ergänzen": "Märsch ergänze", "gespielt": "gspielt", "Wettkampfmärschen": "Wettkampf-Märsch", "gibst du": "gisch du", "Märsche an. Beim Löseln wird einer davon ausgelost, beim Einspielen sind sie nicht dabei.": "Märsch aa. Bim Lösle wird eine devo usglööslet, bim yyspiele sin die nid debii.", "Wettkampfmärsche sind eingetragen. Zum Wechseln zuerst einen entfernen.": "Wettkampf-Märsch sin yytrage. Zem wächsle bitte zerst eine entfärne.", "Junge Garde ·": "Jungi Garde ·", "Zuletzt hochgeladen um": "Z'letscht hochglade um", "Betrieben von:": "Betriebe vo:", "Montag": "Mäntig", "Dienstag": "Zystig", "Mittwoch": "Mittwuch", "Donnerstag": "Donnstig", "Freitag": "Frytig", "Samstag": "Samstig", "Sonntag": "Sunntig", "Januar": "Jänner", "März": "Merz", "August": "Auguscht", "September": "Septämber", "November": "Novämber", "Dezember": "Dezämber"}:{},TX=s=>L10N[s]||s;
 if(LANG=='bs'){document.documentElement.lang='gsw';const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -455,13 +486,15 @@ const JGN=new Set(REP.filter(r=>r[1]=='jg').map(r=>r[0])),nJG=JGN.size;
 const rpOf=m=>m.cl===true||m.cl==='jg'?'jg':m.cl==='st'?'st':'';
 /* früher war «cl» nur ja/nein: ja = Junge Garde (bei der Stamm-Vorlage vom 30.11. je nach Marsch) */
 const rpMig=m=>m.cl===true?(/^st\d+$/.test(m.id)&&!JGN.has(m.name)?'st':'jg'):m.cl==='jg'||m.cl==='st'?m.cl:'';
-const fresh=()=>({u:0,next:1,easyF:.35,ts:{},del:{},trash:[],todo:[],goals:[],comp:[],ok:'j',marches:[]});
+const fresh=()=>({u:0,next:1,easyF:.35,ts:{},del:{},trash:[],todo:[],goals:[],comp:[],ok:'j',marches:[],ppl:[],anw:[],mi:[]});
 const LK='marschtrainer-v1',UK='marschtrainer-ui',LB='marschtrainer-bak',GK='marschtrainer-gruppen',DIRK='marschtrainer-dirty';
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const lset=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}};
+/* ---------- Umzug & Übertragen: alle Marschtrainer-Daten dieses Geräts als ein Code (gzip, Base64url). Dieselben Zeilen stecken in umzug.html und in der Umzugsseite der alten Adresse ---------- */
+/*MTC*/const MTC={keys(){const k={};for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n&&/^marschtrainer-/.test(n)&&!/^marschtrainer-(bak|dirty|umzug)/.test(n)&&n.indexOf('-defekt-')<0)k[n]=localStorage.getItem(n)}return k},has(k){for(const n in k)if(n==='marschtrainer-v1'||n.indexOf('marschtrainer-v1~')===0){try{const o=JSON.parse(k[n]);if(o&&o.S&&Array.isArray(o.S.marches)&&o.S.marches.length)return true}catch(e){}}return false},b64(b){let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')},unb64(t){const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b},async pipe(b,st){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(st)).arrayBuffer())},async enc(o){const u=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream=='function'){try{return'MT1z'+MTC.b64(await MTC.pipe(u,new CompressionStream('gzip')))}catch(e){}}return'MT1j'+MTC.b64(u)},find(t){const m=/MT1([zj])([A-Za-z0-9_-]{8,})/.exec(String(t||'').replace(/[\s]+/g,''));return m?m[0]:''},async dec(t){const c=MTC.find(t);if(!c)throw new Error('MTC');let b=MTC.unb64(c.slice(4));if(c[3]=='z')b=await MTC.pipe(b,new DecompressionStream('gzip'));const o=JSON.parse(new TextDecoder().decode(b));if(!o||o.v!==1||!o.k||typeof o.k!='object')throw new Error('MTC');return o},code(){return MTC.enc({v:1,t:Date.now(),k:MTC.keys()})}};/*/MTC*/
 
 /* ---------- Datenmodell: jedes Feld trägt einen Zeitstempel, damit beim Zusammenführen nie etwas überschrieben wird ---------- */
-const MF=['name','no','fav','cl','lvl','easy','on','vo','note'],TF=['name','st'],GF=['m','d','done','k'],CF=['m','tempo','note','k'];
+const MF=['name','no','fav','cl','lvl','easy','on','vo','note'],TF=['name','st'],GF=['m','d','done','k'],CF=['m','tempo','note','k'],PF=['name','ab'],AF=['a'],WF=['aus'];
 const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const tv=v=>JSON.stringify(v===undefined?null:v);
 const nid=p=>p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);
@@ -469,11 +502,13 @@ const isO=o=>!!o&&typeof o=='object'&&!Array.isArray(o);
 const ek=e=>e.t+'|'+e.m;
 function migS(s){if(!isO(s)||!Array.isArray(s.marches))return null;const b=+s.u||0;s.u=b;
  s.todo=Array.isArray(s.todo)?s.todo:[];s.goals=Array.isArray(s.goals)?s.goals:[];s.comp=Array.isArray(s.comp)?s.comp:[];
+ /* Anwesenheit (Instruggtr-Modus): Namen, angekreuzte Mittwoche, ausgefallene Mittwoche */
+ for(const k of['ppl','anw','mi'])s[k]=Array.isArray(s[k])?s[k].filter(x=>isO(x)&&x.id):[];for(const x of s.ppl)if(x.name==null)x.name='';
  if(!isO(s.del)){s.del={};if(b>0){const have=new Set(s.marches.map(m=>m&&m.id));for(let i=1;i<=DEF.length;i++)if(!have.has('m'+i))s.del['m'+i]=b}}
  s.trash=Array.isArray(s.trash)?s.trash.filter(t=>t&&isO(t.it)&&t.it.id):[];s.ts=isO(s.ts)?s.ts:{};if(s.ts.easyF==null)s.ts.easyF=b;if(s.ok!=='a')s.ok='j';if(s.ts.ok==null)s.ts.ok=0;
  if(typeof s.easyF!='number')s.easyF=.35;if(!(s.next>0))s.next=s.marches.length+1;
  s.marches=s.marches.filter(m=>isO(m)&&m.id);s.todo=s.todo.filter(t=>isO(t)&&t.id);s.goals=s.goals.filter(g=>isO(g)&&g.id);s.comp=s.comp.filter(c=>isO(c)&&c.id);for(const c of s.comp)if(c.k!=='a')c.k='j';
- for(const[L,F]of[[s.marches,MF],[s.todo,TF],[s.goals,GF],[s.comp,CF]])for(const it of L)if(!isO(it.ts)){it.ts={};for(const f of F)it.ts[f]=b}
+ for(const[L,F]of[[s.marches,MF],[s.todo,TF],[s.goals,GF],[s.comp,CF],[s.ppl,PF],[s.anw,AF],[s.mi,WF]])for(const it of L)if(!isO(it.ts)){it.ts={};for(const f of F)it.ts[f]=b}
  for(const m of s.marches){if(!Array.isArray(m.vo))m.vo=[];if(m.note==null)m.note='';if(m.name==null)m.name='';m.cl=rpMig(m)}
  return s}
 const migH=b=>({u:+(b&&b.u)||0,e:Array.isArray(b&&b.e)?b.e.filter(e=>isO(e)&&e.t&&e.m):[],x:isO(b&&b.x)?b.x:{}});
@@ -491,11 +526,28 @@ function mergeS(a,b){const del={...a.del};for(const k in b.del)del[k]=Math.max(+
  return{u:Math.max(a.u||0,b.u||0),next:Math.max(a.next||1,b.next||1),easyF:ea>eb?a.easyF:eb>ea?b.easyF:Math.max(a.easyF,b.easyF),ok:oa>ob?a.ok:ob>oa?b.ok:a.ok=='a'||b.ok=='a'?'a':'j',ts:{easyF:Math.max(ea,eb),ok:Math.max(oa,ob)},del,
   trash:[...tm.entries()].sort((p,q)=>q[1].at-p[1].at||(p[0]<q[0]?-1:1)).slice(0,40).map(p=>clone(p[1])),
   marches:mList(a.marches,b.marches,MF,del,(p,q)=>(p.no||0)-(q.no||0)||idOrd(p,q)),todo:mList(a.todo,b.todo,TF,del),
-  goals:mList(a.goals,b.goals,GF,del,(p,q)=>p.d<q.d?-1:p.d>q.d?1:idOrd(p,q)),comp:mList(a.comp||[],b.comp||[],CF,del)}}
+  goals:mList(a.goals,b.goals,GF,del,(p,q)=>p.d<q.d?-1:p.d>q.d?1:idOrd(p,q)),comp:mList(a.comp||[],b.comp||[],CF,del),
+  ppl:mList(a.ppl||[],b.ppl||[],PF,del),anw:mList(a.anw||[],b.anw||[],AF,del),mi:mList(a.mi||[],b.mi||[],WF,del)}}
 function mergeH(a,b){const x={...a.x};for(const k in b.x)x[k]=Math.max(+x[k]||0,+b.x[k]||0);const m=new Map();
  for(const e of[...a.e,...b.e]){const k=ek(e),p=m.get(k);if(!p||(e.a||e.t)>(p.a||p.t))m.set(k,e)}
  return{u:Math.max(a.u||0,b.u||0),x,e:[...m.values()].filter(e=>(e.a||e.t)>(+x[ek(e)]||0)).sort((p,q)=>p.t-q.t||(p.m<q.m?-1:1)).map(clone)}}
 
+/* Umzug: umzug.html legt die übernommenen Daten unter UMK ab. Hier kommen sie vor dem Laden dazu.
+   Ist hier noch nichts gespielt (frisch oder nur das Repertoire gewählt), gelten die mitgebrachten Daten. Sonst wird zusammengeführt wie beim Abgleich zwischen Geräten */
+const UMK='marschtrainer-umzug',UMZ=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem(UMK)||'null');localStorage.removeItem(UMK)}catch(e){}if(!p||!isO(p.k))return null;
+ const jp=t=>{try{return JSON.parse(t)}catch(e){return null}},plays=o=>{let n=0;if(o&&isO(o.H))for(const ym in o.H){const e=o.H[ym]&&o.H[ym].e;if(Array.isArray(e))n+=e.length}return n};
+ const r={nM:0,nE:0,nG:0,rep:false};
+ try{for(const k in p.k){const v=p.k[k];if(typeof v!='string'||!(k===LK||k.startsWith(LK+'~')))continue;const inc=jp(v),iS=isO(inc)&&inc.S&&migS(clone(inc.S));if(!iS)continue;
+   if(k===LK){r.nM=iS.marches.length;r.nE=plays(inc)}else r.nG++;
+   const loc=lget(k),lS=isO(loc)&&loc.S&&migS(clone(loc.S));
+   if(!lS||!plays(loc)){lset(k,{S:iS,H:isO(inc.H)?inc.H:{},dirty:Array.isArray(inc.dirty)?inc.dirty:[]});if(k===LK)r.rep=true;continue}
+   const h={},lh=isO(loc.H)?loc.H:{},ih=isO(inc.H)?inc.H:{};for(const ym of new Set([...Object.keys(lh),...Object.keys(ih)]))if(/^\d{4}-\d{2}$/.test(ym))h[ym]=mergeH(migH(lh[ym]),migH(ih[ym]));
+   lset(k,{S:mergeS(lS,iS),H:h,dirty:[...new Set([...(Array.isArray(loc.dirty)?loc.dirty:[]),...(Array.isArray(inc.dirty)?inc.dirty:[])])]})}
+  const ig=jp(p.k[GK]);if(isO(ig)&&Array.isArray(ig.list)){const lg=lget(GK);if(!isO(lg)||!Array.isArray(lg.list)||!lg.list.length)lset(GK,ig);else{const del={...(isO(lg.del)?lg.del:{})};for(const x in isO(ig.del)?ig.del:{})del[x]=Math.max(+del[x]||0,+ig.del[x]||0);
+   lset(GK,{u:Math.max(+lg.u||0,+ig.u||0),del,list:mList(lg.list.filter(x=>isO(x)&&x.id),ig.list.filter(x=>isO(x)&&x.id),['name','no'],del,(a,b)=>(a.no||0)-(b.no||0)||idOrd(a,b))})}}
+  if(typeof p.k[UK]=='string'&&(r.rep||!localStorage.getItem(UK)))localStorage.setItem(UK,p.k[UK])}
+ catch(e){console.warn('Umzug',e);try{localStorage.setItem(UMK+'-fehler',JSON.stringify(p))}catch(_){}r.err=true}
+ return r})();
 let S=fresh(),H={},lbDay='',acDel=false,acBusy=false;
 const raw=(()=>{try{return localStorage.getItem(LK)}catch(e){return null}})();
 let cache=null;try{cache=raw?JSON.parse(raw):null}catch(e){try{localStorage.setItem(LK+'-defekt-'+Date.now(),raw)}catch(_){}}
@@ -508,12 +560,13 @@ const fix=()=>{const r=migS(S);if(r)S=r};
 const ui=Object.assign({tab:'ueben',mode:'rp',ksort:'abc',vtab:'hist',xp:0,kf:'all'},lget(UK)||{});
 if(ui.vtab!='stat')ui.vtab='hist';
 if(ui.mode!='rp'&&ui.mode!='helge')ui.mode='rp';
-if(!['ueben','maersche','kal','lernen','verlauf','losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
+if(!['ueben','maersche','kal','lernen','verlauf','losen','wk','einsp','anw'].includes(ui.tab))ui.tab='ueben';if(ui.tab=='anw'&&!ui.inst)ui.tab='ueben';if(ui.atab!='stat')ui.atab='tag';
 if(ui.off&&!['losen','wk','einsp','maersche'].includes(ui.tab))ui.tab='losen';if(!ui.off&&['losen','wk','einsp'].includes(ui.tab))ui.tab='ueben';
 const saveUI=()=>lset(UK,ui);
 /* ---------- Instruggtr-Modus: bis zu 5 Übungsgruppen. Jede Gruppe hat eigene Daten (Kreuzliste, Verlauf, Statistik …), wie ein eigenes Konto ---------- */
 let PROF='';   /* '' = privat, sonst die Nummer der Gruppe */
 const pk=(p=PROF)=>p?LK+'~'+p:LK,dkey=(sk,p=PROF)=>p?p+'~'+sk:sk,dsplit=k=>{const i=k.indexOf('~');return i<0?['',k]:[k.slice(0,i),k.slice(i+1)]},LBk=()=>PROF?LB+'~'+PROF:LB;
+const XFER=!!window.MT_WEB,ALT=(()=>{try{const a=window.MT_ALT;return a&&new URL(a).origin!==location.origin?a:''}catch(e){return''}})();
 const APPV='V26.8',GFL=['name','no'],gFresh=()=>({u:0,del:{},list:[]}),GMAX=5,IPW='Instruggtr!';
 const migG=g=>isO(g)&&Array.isArray(g.list)?{u:+g.u||0,del:isO(g.del)?{...g.del}:{},list:g.list.filter(x=>isO(x)&&/^g[a-z0-9]+$/.test(String(x.id))).map(x=>({...x,name:String(x.name||'Gruppe'),ts:isO(x.ts)?x.ts:{name:0,no:0}}))}:gFresh();
 let G=migG(lget(GK)),shG=clone(G);
@@ -745,7 +798,7 @@ function openSearch(){cleanNew();smode='s';sid=null;renderSheet();showSheet();se
 let DK='';
 function openDate(d){cleanNew();smode='d';SD=d;sid=null;DK=KN[ui.kf]?ui.kf:'';renderSheet();showSheet()}
 function closeSheet(){if(smode=='w'&&!ui.setup){ui.setup=1;saveUI();if(!ui.tour)setTimeout(()=>{if(!ui.tour&&!TOUR&&!sheetOn())tourStart()},500)}cleanNew();sid=null;smode=null;$('#sheet').classList.remove('on');document.body.style.overflow='';renderAll()}
-function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?TX("Marsch suchen"):smode=='d'?TX("Auswendig-Ziel eintragen"):smode=='b'?TX("Sicherung"):smode=='w'?TX("Willkommen"):smode=='h'?'Hilfe':smode=='l'?'Einstellungen':TX("Marsch bearbeiten"));if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp();else if(smode=='l')renderLang()}
+function renderSheet(){$('#pn').classList.toggle('atop',smode=='s'||smode=='d');$('#sheet').setAttribute('aria-label',smode=='s'?TX("Marsch suchen"):smode=='d'?TX("Auswendig-Ziel eintragen"):smode=='b'?TX("Sicherung"):smode=='w'?TX("Willkommen"):smode=='h'?'Hilfe':smode=='l'?'Einstellungen':smode=='x'?'Daten übertragen':smode=='u'?'Umzug geschafft':smode=='ap'?'Name bearbeiten':TX("Marsch bearbeiten"));if(smode=='m')renderMarch();else if(smode=='s')renderSearch();else if(smode=='d')renderDate();else if(smode=='b')renderBackup();else if(smode=='w')renderWelcome();else if(smode=='h')renderHelp();else if(smode=='l')renderLang();else if(smode=='x')renderXfer();else if(smode=='u')renderUmz();else if(smode=='ap')renderPer()}
 const shHead=t=>`<div class="grab"></div><div class="sh">${t}<button class="x" id="sx" aria-label="Schliessen">×</button></div>`;
 function renderMarch(){const m=byId(sid);if(!m)return closeSheet();const st=stats(),tot=S.marches.filter(x=>x.on).reduce((a,x)=>a+wt(x,st),0),ch=m.on&&tot?wt(m,st)/tot*100:0,g=goalOf(m.id);
  $('#pn').innerHTML=`${shHead(`<span class="mt" style="margin:0">Nr. ${m.no}</span>`)}
@@ -925,10 +978,10 @@ function navR(){const p=document.querySelector(`nav button[data-t="${ui.tab}"] .
  p.setAttribute('d',Math.random()<.3?CIRC:blob(Math.floor(Math.random()*900)+1));p.setAttribute('fill',c);p.setAttribute('stroke',shade(c,.62));p.setAttribute('stroke-width','5');p.parentNode.style.setProperty('--r',(Math.random()*80-40).toFixed(0)+'deg')}
 function showTab(refresh){const vt=stg()?'ueben':ui.tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+vt));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==ui.tab?'page':'false'));$('#mode').hidden=!(ui.tab=='ueben'||ui.tab=='einsp');showV();
  $('#v-ueben').setAttribute('aria-label',ctx()=='losen'?'Löseln':ctx()=='einsp'?'Einspielen':'Üben');
- if(ui.tab!==lastTab){lastTab=ui.tab;navR()}if(stg())renderMode();if(refresh&&stg())refreshStage();if(ui.tab=='wk')renderWk()}
+ if(ui.tab!==lastTab){lastTab=ui.tab;navR()}if(stg())renderMode();if(refresh&&stg())refreshStage();if(ui.tab=='wk')renderWk();if(ui.tab=='anw')renderAnw()}
 function renderAll(){for(const p of Object.values(PS))if(p.cur&&!byId(p.cur))p.cur=null;if(PS.losen.cur&&!wkIds().has(PS.losen.cur))PS.losen.cur=null;renderMode();showTab(false);
  if(stg()&&!P.spin){if(md()=='rp'){if(!P.cur){layoutField(cand(),false);hideBig()}}else renderHelge(false)}
- if(!P.spin)renderCtl();renderStrip();renderToday();renderList();renderCal();renderTodo();renderHist();renderWk()}
+ if(!P.spin)renderCtl();renderStrip();renderToday();renderList();renderCal();renderTodo();renderHist();renderWk();renderAnw()}
 
 let tT;function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Rückgängig</button>':''}`;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),5000);if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.remove('on')}}
 function addEntry(id){const m=byId(id);if(!m)return null;const t=Date.now(),ym=dk(t).slice(0,7),b=H[ym]||(H[ym]={u:0,e:[]});b.e=[...b.e,{t,m:id,n:m.name}];b.u=t;saveH(ym);return{t,id,name:m.name}}
@@ -944,7 +997,7 @@ function stampL(cur,old,F,now,kind,oldG){const om=new Map(old.map(x=>[x.id,x])),
   if(!o){for(const f of F)it.ts[f]=now}else for(const f of F)if(tv(it[f])!==tv(o[f]))it.ts[f]=now}
  for(const o of old)if(!seen.has(o.id)){S.del[o.id]=now;if(kind&&String(o.name||'').trim())S.trash.unshift({k:kind,at:now,it:clone(o),g:oldG?oldG.filter(g=>g.m===o.id).map(clone):[]})}}
 function stamp(){const now=Math.max(Date.now(),(S.u||0)+1);
- stampL(S.marches,shS.marches,MF,now,'m',shS.goals);stampL(S.todo,shS.todo,TF,now,'t');stampL(S.goals,shS.goals,GF,now,null);stampL(S.comp,shS.comp||[],CF,now,null);
+ stampL(S.marches,shS.marches,MF,now,'m',shS.goals);stampL(S.todo,shS.todo,TF,now,'t');stampL(S.goals,shS.goals,GF,now,null);stampL(S.comp,shS.comp||[],CF,now,null);stampL(S.ppl,shS.ppl||[],PF,now,null);stampL(S.anw,shS.anw||[],AF,now,null);stampL(S.mi,shS.mi||[],WF,now,null);
  if(S.easyF!==shS.easyF)S.ts.easyF=now;if(S.ok!==shS.ok)S.ts.ok=now;if(S.trash.length>40)S.trash.length=40;S.u=now;shS=clone(S)}
 function stampH(ym){const b=H[ym];if(!b)return;const now=Date.now();if(!isO(b.x))b.x={};const old=shH[ym]||{e:[]},ok=new Set(old.e.map(ek)),ck=new Set();
  for(const e of b.e){const k=ek(e);ck.add(k);if(!ok.has(k)&&(+b.x[k]||0)>=(e.a||e.t))e.a=Math.max(now,(+b.x[k]||0)+1)}
@@ -1075,7 +1128,7 @@ async function acctDel(){const pw=($('#adpw')||{}).value||'',msg=$('#amsg2'),say
  catch(e){console.warn('Konto löschen',e);acBusy=false;acDel=false;db=d;uid=u;listen();renderBackup();const m=$('#amsg2');if(m)m.textContent='Das Löschen hat nicht geklappt. Deine Daten sind noch da. Versuch es mit Internet nochmals.';return}
  acBusy=false;acDel=false;wipeDev();toast('Dein Konto und alle Daten darin sind gelöscht.');openWelcome()}
 function wipeDev(){try{localStorage.removeItem(LK);localStorage.removeItem(LB);for(const g of G.list){localStorage.removeItem(LK+'~'+g.id);localStorage.removeItem(LB+'~'+g.id)}localStorage.removeItem(GK);localStorage.removeItem(DIRK)}catch(_){}
- G=gFresh();shG=clone(G);PROF='';ui.prof='';ui.inst=false;ui.lg='';S=fresh();H={};shS=clone(S);shH={};dirty.clear();for(const p of Object.values(PS))p.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
+ G=gFresh();shG=clone(G);PROF='';ui.prof='';ui.inst=false;ui.lg='';document.body.classList.remove('inst');if(ui.tab=='anw')ui.tab='ueben';S=fresh();H={};shS=clone(S);shH={};dirty.clear();for(const p of Object.values(PS))p.cur=null;lbDay='';ui.setup=0;saveUI();closeSheet();ensureRep(true);renderAll()}
 async function authOut(){if(!live||dirty.size||flushing)return toast('Noch ist nicht alles hochgeladen. Warte, bis oben «Gespeichert» steht.');
  if(!acArm){acArm=true;return renderBackup()}acArm=false;
  try{await FB.Au.signOut(FB.auth)}catch(e){return toast('Abmelden hat nicht geklappt.')}
@@ -1142,13 +1195,169 @@ function openLang(){cleanNew();smode='l';sid=null;renderSheet();showSheet()}
 function renderLang(){const o=(k,n,d)=>`<button class="lgo${LANG==k?' on':''}" data-lang="${k}" aria-pressed="${LANG==k}"><span><b>${n}</b><small>${d}</small></span>${LANG==k?'<i aria-hidden="true">✓</i>':''}</button>`;
  $('#pn').innerHTML=`${shHead(`<h2 style="margin:0">Einstellungen<small class="ver">${APPV}</small></h2>`)}<span class="lab" style="display:block">${TX("Offizielles")}</span>
  <button class="bt${ui.off?'':' go'}" id="soff" style="margin-top:6px">${ui.off?TX("Offiziellen-Modus beenden"):TX("In den Offiziellen-Modus wechseln")}</button><p class="mt" style="margin:8px 2px 0">${ui.off?TX("Zurück zum normalen Marschtrainer. Deine Wettkampfmärsche bleiben gespeichert."):TX("Löseln, Wettkampfmärsche und Einspielen: alles fürs Offizielle.")}</p>
- <span class="lab" style="display:block;margin-top:22px">Sprache</span><div class="lgs">${o('de','Hochdeutsch','Standard')}${o('bs','Baseldytsch','No in bearbeitig, noni ganz fertig …')}</div>${instHtml()}`}
+ <span class="lab" style="display:block;margin-top:22px">Sprache</span><div class="lgs">${o('de','Hochdeutsch','Standard')}${o('bs','Baseldytsch','No in bearbeitig, noni ganz fertig …')}</div>
+ ${XFER?`<span class="lab" style="display:block;margin-top:22px">Daten</span><button class="bt" id="sxfer" style="margin-top:6px">Daten übertragen</button><p class="mt" style="margin:8px 2px 0">${ALT?'Vom alten Marschtrainer holen oder auf ein anderes Gerät mitnehmen.':'Auf ein anderes Gerät oder in ein neues Symbol mitnehmen.'}</p>`:''}${instHtml()}`}
+/* ---------- Anwesenheit (nur im Instruggtr-Modus): pro Übungsgruppe eine Namenliste. Übung ist immer am Mittwoch.
+   Ein Mittwoch zählt, sobald jemand angekreuzt ist und er nicht als ausgefallen markiert ist.
+   Wer beim Einrichten der Liste dazukommt, zählt von Anfang an. Wer später neu dazukommt, zählt ab dem Mittwoch, an dem der Name eingetragen wurde
+   (oder ab dem ersten Kreuz, falls früher). «Dabei seit» lässt sich pro Name ändern ---------- */
+const AWD=3,wedOf=k=>addD(k,-((new Date(noon(k)).getDay()-AWD+7)%7)),aId=(d,p)=>d+'|'+p,pc=v=>v==null?'–':Math.round(v*100)+' %';
+let aDay=null,perArm=false,aPop=null;
+const aDayK=()=>aDay||(aDay=wedOf(TODAY()));
+const tickSvg=(on,pop)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 6.5L34.5 5 35.5 34.5 5.5 35.5Z" fill="none" stroke="#f4f2e9" stroke-width="2.3" stroke-linejoin="round" opacity=".85"/>${on?`<g class="${pop?'pop':''}"><path d="M10.5 21l6.5 7.5 13.5-17" fill="none" stroke="#7fd38b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}</svg>`;
+const penSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+function aSt(s){s=s||S;const t=TODAY(),pp=(s.ppl||[]).filter(p=>String(p.name||'').trim()),ids=new Set(pp.map(p=>p.id)),pres=new Map(),aus=new Set();
+ for(const w of s.mi||[])if(w.aus)aus.add(w.id);
+ for(const a of s.anw||[])if(a.a){const i=a.id.indexOf('|'),d=a.id.slice(0,i),p=a.id.slice(i+1);if(!ids.has(p))continue;if(!pres.has(d))pres.set(d,new Set());pres.get(d).add(p)}
+ const held=[...pres.keys()].filter(d=>d<=t&&!aus.has(d)).sort();
+ const per=pp.map(p=>{let first='';for(const d of held)if(pres.get(d).has(p.id)){first=d;break}
+  let start=p.ab||'';if(start&&first&&first<start)start=first;let poss=0,n=0;for(const d of held)if(d>=start){poss++;if(pres.get(d).has(p.id))n++}
+  return{p,start,poss,n,pct:poss?n/poss:null}}).sort((a,b)=>COLL.compare(a.p.name,b.p.name)||idOrd(a.p,b.p));
+ const by=new Map();for(const d of held)by.set(d,{n:pres.get(d).size,of:per.filter(x=>x.start<=d).length});
+ let sn=0,sp=0;for(const x of per){sn+=x.n;sp+=x.poss}
+ return{t,pres,aus,held,per,by,avg:sp?sn/sp:null}}
+function renderAnw(){if(ui.tab!='anw'||!ui.inst)return;const a=ui.atab=='stat';$('#ap-tag').hidden=a;$('#ap-stat').hidden=!a;
+ document.querySelectorAll('#asw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==(a?'stat':'tag')));
+ if(a)renderAStat();else renderATag()}
+const agSel=()=>G.list.length>1?`<select class="inp agsel" id="agsel" aria-label="Übungsgruppe wählen">${G.list.map(g=>`<option value="${esc(g.id)}"${g.id===PROF?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
+const fAD=F({weekday:'long',day:'numeric',month:'long'});
+function renderATag(){const el=$('#ap-tag');if(!el)return;const d=aDayK(),st=aSt(),t=st.t,fut=d>t,aus=st.aus.has(d),ps=st.pres.get(d)||new Set(),N=st.per.length,dis=fut||aus,
+  n=st.per.filter(x=>ps.has(x.p.id)).length,of=(st.by.get(d)||{}).of||N,cw=wedOf(t);
+ const rel=d==t?TX("Heute"):d==cw?'Letzter Mittwoch':d==addD(cw,7)?'Nächster Mittwoch':'';
+ const sum=!N?'Noch keine Namen. Trag unten die Namen deiner Gruppe ein.':aus?'<b>Ausgefallen.</b> Dieser Mittwoch zählt nicht zur Statistik.':fut?'Dieser Mittwoch kommt erst. Fällt die Übung aus, kannst du das schon jetzt eintragen.':!n?'Noch nicht erfasst. Tippe an, wer da ist.':`<b>${n} von ${of} da</b> · ${pc(of?n/of:null)}`;
+ const old=$('#ain'),keep=old?old.value:'',foc=old&&document.activeElement===old;
+ el.innerHTML=`<div class="tafel"><h2>Anwesenheit</h2>${agSel()}
+ <div class="awn"><button class="awa" data-aw="-7" aria-label="Mittwoch davor">‹</button><div class="awd"><b>${(d.slice(0,4)==t.slice(0,4)?fAD:fWD).format(noon(d))}</b>${rel?`<small>${rel}</small>`:''}</div><button class="awa" data-aw="7" aria-label="Mittwoch danach">›</button></div>
+ <div class="seg" role="group" aria-label="Fand die Übung statt?"><button data-as="0" aria-pressed="${!aus}">Übung</button><button data-as="1" aria-pressed="${aus}">Ausgefallen</button></div>
+ <p class="mt asum" aria-live="polite">${sum}</p>
+ <ul class="kl al${dis?' dis':''}" id="alist">${st.per.map(x=>{const on=ps.has(x.p.id),na=esc(x.p.name);return`<li><button class="box" data-ap="${esc(x.p.id)}" aria-pressed="${on}" aria-label="${na} ist da"${dis?' disabled':''}>${tickSvg(on,aPop===x.p.id)}</button><button class="it" data-ap="${esc(x.p.id)}"${dis?' disabled':''}><span class="nm">${na}</span><span class="when">${pc(x.pct)}</span></button><button class="ape" data-pe="${esc(x.p.id)}" aria-label="${na} bearbeiten">${penSvg}</button></li>`}).join('')}</ul>
+ ${N&&!dis?`<button class="ch aall" id="aall">${N&&n==N?'Alle abwählen':'Alle da'}</button>`:''}
+ <form class="add" id="aform"><input class="inp" id="ain" placeholder="Name eingeben" aria-label="Name zur Liste hinzufügen" autocomplete="off" autocapitalize="words" maxlength="40" enterkeyhint="done"><button class="bt go">${TX("Dazu")}</button></form>
+ ${d!=cw?`<button class="ch sm atd" id="atoday">${cw==t?'Zurück zu heute':'Zurück zum letzten Mittwoch'}</button>`:''}</div>`;
+ aPop=null;const ni=$('#ain');if(ni){ni.value=keep;if(foc)ni.focus()}}
+function renderAStat(){const el=$('#ap-stat');if(!el)return;const st=aSt(),N=st.per.length,ausN=[...st.aus].filter(d=>d<=st.t).length,dates=[...new Set([...st.held,...st.aus])].sort().reverse();
+ el.innerHTML=`<div class="tafel"><h2>Statistik</h2>${agSel()}
+ <div class="stats"><div class="st"><b>${pc(st.avg)}</b><span>Anwesenheit im Schnitt</span></div><div class="st"><b>${st.held.length}</b><span>${st.held.length==1?'Übung':'Übungen'} erfasst</span></div><div class="st"><b>${ausN}</b><span>ausgefallen</span></div><div class="st"><b>${N}</b><span>${N==1?'Name':'Namen'} auf der Liste</span></div></div>
+ <button class="bt go" id="axl">Als Excel speichern</button><p class="mt" style="margin:8px 2px 0">Die Datei enthält die Gruppe «${esc(gName(PROF))}». Zum Aktualisieren speicherst du sie einfach nochmals.</p></div>
+ <div class="tafel"><h3>Gesamtübersicht</h3>${aMatrix(st)}</div>
+ <div class="tafel"><h3>Pro Person</h3>${N?`<ul class="tpl">${st.per.map(x=>`<li><button class="tp" data-pe="${esc(x.p.id)}"><span class="tn">${esc(x.p.name)}<i style="width:${x.pct==null?0:Math.max(3,x.pct*100).toFixed(0)}%"></i><small>${x.poss?`${x.n} von ${x.poss} ${x.poss==1?'Übung':'Übungen'}`:'Noch keine Übung erfasst'}</small></span><b>${pc(x.pct)}</b></button></li>`).join('')}</ul>`:'<p class="mt">Noch keine Namen.</p>'}</div>
+ <div class="tafel"><h3>Mittwoche</h3>${dates.length?`<ul class="tpl">${dates.map(d=>{const a=st.aus.has(d),b=st.by.get(d)||{n:0,of:0};return`<li><button class="tp" data-ad="${d}"><span class="tn">${fG.format(noon(d))}<small>${a?'Ausgefallen':`${b.n} von ${b.of} da`}</small></span><b>${a?'–':pc(b.of?b.n/b.of:null)}</b></button></li>`}).join('')}</ul>`:'<p class="mt">Noch kein Mittwoch erfasst.</p>'}</div>`;
+ const mx=$('#amx');if(mx)mx.scrollLeft=mx.scrollWidth}
+/* Gesamtübersicht: Namen untereinander, alle Mittwoche nebeneinander, ✗ = nicht da. Startet ganz rechts beim neusten Mittwoch */
+const dM=d=>(+d.slice(8,10))+'.'+(+d.slice(5,7))+'.';
+function aMatrix(st){const ds=[...new Set([...st.held,...[...st.aus].filter(d=>d<=st.t)])].sort();
+ if(!ds.length||!st.per.length)return'<p class="mt">Noch kein Mittwoch erfasst.</p>';
+ const head=ds.map(d=>`<th><button data-ad="${d}" aria-label="${esc(fD.format(noon(d)))}">${dM(d)}${st.aus.has(d)?'<small>aus</small>':''}</button></th>`).join('');
+ const body=st.per.map(x=>`<tr><th class="mxn" scope="row">${esc(x.p.name)}<small>${pc(x.pct)}</small></th>${ds.map(d=>st.aus.has(d)?'<td class="mxa"></td>':d<x.start?'<td class="mxd">–</td>':(st.pres.get(d)||new Set()).has(x.p.id)?'<td class="mxy" aria-label="da">✓</td>':'<td class="mxx" aria-label="nicht da">✗</td>').join('')}</tr>`).join('');
+ const foot=ds.map(d=>st.aus.has(d)?'<td class="mxa"></td>':`<td>${(st.by.get(d)||{n:0}).n}</td>`).join('');
+ return`<div class="mx" id="amx"><table><thead><tr><th class="mxn">Name</th>${head}</tr></thead><tbody>${body}</tbody><tfoot><tr><th class="mxn" scope="row">da</th>${foot}</tr></tfoot></table></div>
+ <p class="mt mxl">✗ nicht da · ✓ da · – noch nicht auf der Liste · grau ausgefallen. Tippe auf ein Datum, um den Mittwoch zu öffnen.</p>`}
+function setA(d,p,v){const id=aId(d,p),it=S.anw.find(x=>x.id===id);if(it)it.a=!!v;else if(v)S.anw.push({id,a:true})}
+function togA(p){const d=aDayK(),st=aSt();if(d>st.t||st.aus.has(d))return;setA(d,p,!(st.pres.get(d)||new Set()).has(p));aPop=p;saveS();renderATag()}
+function allA(){const d=aDayK(),st=aSt(),ps=st.pres.get(d)||new Set(),all=st.per.length&&st.per.every(x=>ps.has(x.p.id)),prev=st.per.map(x=>[x.p.id,ps.has(x.p.id)]);
+ for(const x of st.per)setA(d,x.p.id,!all);saveS();renderATag();
+ toast(all?'Alle abgewählt':`${TX("Alle")} ${st.per.length} als anwesend eingetragen`,()=>{for(const[p,v]of prev)setA(d,p,v);saveS();renderAnw()})}
+function setAus(v){const d=aDayK();let w=S.mi.find(x=>x.id===d);if(!w){if(!v)return;S.mi.push(w={id:d,aus:true})}else{if(!!w.aus===v)return;w.aus=v}
+ saveS();renderATag();toast(v?'Als ausgefallen eingetragen. Zählt nicht zur Statistik.':'Wieder als Übung eingetragen.')}
+const pName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,40);
+function addPer(v){const n=pName(v);if(!n)return;if(S.ppl.some(p=>nrm(p.name)==nrm(n)))return toast(`«${n}» steht schon auf der Liste.`);
+ const d=aDayK();S.ppl.push({id:nid('n'),name:n,ab:aSt().held.some(h=>h<d)?d:''});saveS();const i=$('#ain');if(i)i.value='';renderATag();toast(`«${n}» ist auf der Liste`)}
+function openPer(id){cleanNew();smode='ap';sid=id;perArm=false;renderSheet();showSheet()}
+function renderPer(){const p=S.ppl.find(x=>x.id===sid);if(!p)return closeSheet();const x=aSt().per.find(y=>y.p.id===p.id);
+ $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Name bearbeiten</h2>')}
+ <input class="inp" id="apn" value="${esc(p.name)}" maxlength="40" autocomplete="off" aria-label="Name" enterkeyhint="done">
+ <p class="mt" style="margin:10px 2px">${x&&x.poss?`${x.n} von ${x.poss} ${x.poss==1?'Übung':'Übungen'} da, ${pc(x.pct)}.`:'Noch keine Übung erfasst.'}</p>
+ <span class="lab" style="display:block;margin-top:14px">Dabei seit</span><input class="inp" id="apab" type="date" value="${esc(p.ab||'')}" aria-label="Dabei seit" style="margin-top:6px">
+ <p class="mt" style="margin:6px 2px 12px">Leer heisst: zählt von Anfang an. Mittwoche davor zählen für diesen Namen nicht.</p>
+ <button class="bt go" id="apsave">${TX("Speichern")}</button>
+ <button class="ch" id="apdel" aria-pressed="${perArm}" style="margin-top:16px;width:100%">${perArm?'Sicher? Nochmals tippen':'Von der Liste löschen'}</button>
+ <p class="mt" style="margin:8px 2px 0">Löschen nimmt den Namen samt Anwesenheit aus der Statistik.</p>`}
+function perClick(b){const p=S.ppl.find(x=>x.id===sid);if(!p)return closeSheet();
+ if(b.id=='apsave'){const n=pName($('#apn').value);if(!n)return;if(n!==p.name&&S.ppl.some(q=>q!==p&&nrm(q.name)==nrm(n)))return toast(`«${n}» steht schon auf der Liste.`);
+  const ab=/^\d{4}-\d{2}-\d{2}$/.test(($('#apab')||{}).value||'')?$('#apab').value:'';if(n!==p.name||ab!==(p.ab||'')){p.name=n;p.ab=ab;saveS()}closeSheet();renderAnw();return}
+ if(b.id=='apdel'){if(!perArm){perArm=true;renderPer();return}const nm=p.name;S.ppl=S.ppl.filter(x=>x!==p);saveS();closeSheet();renderAnw();toast(`«${nm}» gelöscht`)}}
+/* Excel-Datei (.xlsx) ohne Bibliothek: ein ZIP ohne Kompression mit den nötigsten XML-Teilen */
+const XLM='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const xlx=v=>String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const xcol=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const XLS=XH+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF808080"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF9C0006"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC6EFCE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFC7CE"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="9" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="2" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="3" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function xSheet(rows,widths,frz){let x=XH+'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">'+(frz?`<pane xSplit="${frz[0]}" ySplit="${frz[1]}" topLeftCell="${xcol(frz[0])}${frz[1]+1}" activePane="bottomRight" state="frozen"/>`:'')+'</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>';
+ if(widths.length)x+='<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>';
+ x+='<sheetData>';rows.forEach((r,ri)=>{x+=`<row r="${ri+1}">`;(r||[]).forEach((c,ci)=>{if(c==null)return;const o=typeof c=='object'?c:{v:c},ref=xcol(ci)+(ri+1),st=o.s?` s="${o.s}"`:'';
+  if(o.v==null||o.v==='')x+=o.s?`<c r="${ref}"${st}/>`:'';else if(typeof o.v=='number'&&isFinite(o.v))x+=`<c r="${ref}"${st}><v>${o.v}</v></c>`;else x+=`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xlx(o.v)}</t></is></c>`});x+='</row>'});
+ return x+'</sheetData></worksheet>'}
+let crcT=null;function crc32(b){if(!crcT){crcT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){const E=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const nb=E.encode(f.n),crc=crc32(f.d),sz=f.d.length,h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nb.length,true);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  parts.push(new Uint8Array(h.buffer),nb,f.d);cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+sz}
+ const cl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:XLM})}
+function xlBook(sheets){const E=s=>new TextEncoder().encode(s);
+ return zipStore([{n:'[Content_Types].xml',d:E(XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>')},
+  {n:'_rels/.rels',d:E(XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+  {n:'xl/workbook.xml',d:E(XH+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${xlx(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>')},
+  {n:'xl/_rels/workbook.xml.rels',d:E(XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)},
+  {n:'xl/styles.xml',d:E(XLS)},...sheets.map((s,i)=>({n:`xl/worksheets/sheet${i+1}.xml`,d:E(s.xml)}))])}
+const xD=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
+function xlGroup(s){const st=aSt(s),all=[...new Set([...st.held,...[...st.aus].filter(d=>d<=st.t)])].sort(),no=new Map(all.map((d,i)=>[d,i+1])),ds=st.held;
+ /* Aufbau wie Jamies Vorlage: Zeile 1 Nummer der Übung (ausgefallene werden übersprungen), Zeile 2 Datum, dann Namen mit O = nicht da, rechts Anwesend und Präsenz */
+ const rows=[[null,null,...ds.map(d=>({v:no.get(d),s:5}))],[null,null,...ds.map(d=>({v:xD(d),s:7})),{v:'Anwesend',s:7},{v:'Präsenz',s:7}]];
+ for(const x of st.per)rows.push([null,x.p.name,...ds.map(d=>d<x.start?{v:'–',s:5}:(st.pres.get(d)||new Set()).has(x.p.id)?{v:'',s:5}:{v:'O',s:8}),{v:x.n,s:5},x.pct==null?{v:'–',s:5}:{v:Math.round(x.pct*10000)/10000,s:9}]);
+ rows.push([null,{v:'Total:',s:1},...ds.map(d=>{const b=st.by.get(d)||{n:0,of:0};return{v:b.of-b.n,s:7}})],[null,{v:'Anwesend',s:1},...ds.map(d=>({v:(st.by.get(d)||{n:0}).n,s:7}))],
+  [],[null,'O = nicht da, – = noch nicht in der Gruppe. Ausgefallene Mittwoche fehlen, ihre Nummer wird übersprungen.'],[null,'Stand: '+xD(st.t)]);
+ return{st,xml:xSheet(rows,[3,22,...ds.map(()=>11.5),11,10],[2,2])}}
+/* Nur die gewählte Gruppe, ein Blatt */
+async function exportXl(){const g=G.list.find(x=>x.id===PROF),gn=String(g?g.name:'').trim(),r=xlGroup(S);
+ const sn=gn.replace(/[\[\]:*?\/\\]/g,' ').replace(/\s+/g,' ').trim().slice(0,31)||'Anwesenheit',fn=gn.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+ await saveBin(`Anwesenheit${fn?' '+fn:''} ${TODAY()}.xlsx`,xlBook([{name:sn,xml:r.xml}]),'Excel-Datei gespeichert')}
+async function saveBin(name,blob,okMsg){
+ if(dlNs){try{const r=await dlNs.save({filename:name,data:blob});if(r&&r.status=='saved')toast(okMsg);return}
+  catch(e){const c=e&&e.code;if(c=='declined')return;if(c=='rate_limited')return toast('Einen Moment, dann nochmals tippen.');console.warn(e);if(!['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'].includes(c))return toast('Das Speichern hat nicht geklappt.')}}
+ try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name=='AbortError')return;console.warn(e)}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);toast(okMsg)}catch(e){console.warn(e);toast('Das Speichern hat nicht geklappt.')}}
+/* ---------- Daten übertragen: Code kopieren und einfügen, Umzug von der alten Adresse ---------- */
+let xCode='',xBusy=false;
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const isSA=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function openXfer(){cleanNew();smode='x';sid=null;xCode='';renderSheet();showSheet();prepCode()}
+function prepCode(){saveLocal();saveUI();xCode='';MTC.code().then(c=>{xCode=c}).catch(e=>console.warn('Code',e))}
+function renderXfer(){$('#pn').innerHTML=`${shHead('<h2 style="margin:0">Daten übertragen</h2>')}
+ ${ALT?`<span class="lab" style="display:block">Vom alten Marschtrainer</span><p class="mt" style="margin:4px 2px 8px">Hast du bisher unter der alten Adresse geübt? Dann hol deine Daten hierher.</p><button class="bt go" id="uxget">Daten vom alten Marschtrainer holen</button>
+ <p class="mt" style="margin:10px 2px 0">Hattest du den alten Marschtrainer als Symbol auf dem iPhone? Dann öffne das alte Symbol, tippe dort auf «Code kopieren» und füge den Code hier ein.</p>`:''}
+ <span class="lab" style="display:block;margin-top:22px">Code einfügen</span>
+ <button class="bt${ALT?'':' go'}" id="uxpaste" style="margin-top:6px">Einfügen</button>
+ <textarea class="inp" id="uxin" rows="3" placeholder="Oder hier lange drücken und «Einsetzen» wählen" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px"></textarea>
+ <button class="bt" id="uxgo" style="margin-top:8px">Übernehmen</button><p class="mt late" id="uxmsg" style="margin:6px 2px 0" aria-live="polite"></p>
+ <span class="lab" style="display:block;margin-top:22px">Code kopieren</span><p class="mt" style="margin:4px 2px 8px">Für ein anderes Gerät oder ein neues Symbol: Code kopieren und dort einfügen. Deine Daten bleiben auch hier.</p>
+ <button class="bt" id="uxcp">Code kopieren</button><div id="uxbox"></div>`}
+const xMsg=t=>{const m=$('#uxmsg');if(m)m.textContent=t};
+function xGo(t){const c=MTC.find(t);if(!c)return xMsg('Das ist kein Marschtrainer-Code. Kopiere ihn nochmals.');saveLocal();saveUI();location.href='umzug.html#'+c}
+/* Kopieren: der Code ist beim Öffnen schon fertig, damit das Kopieren noch zum Tippen gehört (sonst blockt Safari) */
+async function xCopy(btn){if(xBusy)return;xBusy=true;try{const c=xCode||await MTC.code();xCode=c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+  if(ok){if(btn)btn.textContent='Kopiert ✓';toast('Code kopiert. Jetzt dort einfügen.')}
+  else{const b=$('#uxbox');if(b){b.innerHTML=`<p class="mt" style="margin:10px 2px 6px">Das Kopieren hat nicht geklappt. Halte im Feld gedrückt, wähle «Alles auswählen» und dann «Kopieren».</p><textarea class="inp" id="uxout" rows="3" readonly></textarea>`;const o=$('#uxout');o.value=c;o.focus();o.select()}}}
+ finally{xBusy=false}}
+async function xPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){return xMsg('Einfügen hat nicht geklappt. Halte im Feld gedrückt und wähle «Einsetzen».')}
+ if(MTC.find(t))return xGo(t);const f=$('#uxin');if(f)f.value=t;xMsg('Im Zwischenspeicher ist kein Marschtrainer-Code. Kopiere ihn nochmals.')}
+function xferClick(b){if(b.id=='uxget'){saveLocal();saveUI();location.href=ALT+(ALT.includes('?')?'&':'?')+'holen';return}
+ if(b.id=='uxpaste')return xPaste();if(b.id=='uxgo')return xGo(($('#uxin')||{}).value);if(b.id=='uxcp')return xCopy(b);if(b.id=='uok')return closeSheet()}
+/* Nach dem Umzug: kurz sagen, was angekommen ist, und wie das Symbol auf den Home-Bildschirm kommt */
+function openUmz(){smode='u';sid=null;renderSheet();showSheet();if(isIOS()&&!isSA())prepCode()}
+function renderUmz(){const r=UMZ||{},ios=isIOS(),sa=isSA();
+ $('#pn').innerHTML=`${shHead('<h2 style="margin:0">Umzug geschafft</h2>')}
+ <p class="mt">${r.err?'Ein Teil der Daten liess sich nicht übernehmen. Versuch es nochmals mit «Daten übertragen» in den Einstellungen.':`Deine Daten sind da: ${r.nM} ${TX("Märsche")}${r.nE?`, ${r.nE} ${r.nE==1?'Eintrag':'Einträge'} im Verlauf`:''}${r.nG?` und ${r.nG} ${r.nG==1?'Übungsgruppe':'Übungsgruppen'}`:''}.${r.rep?'':' Was du hier schon eingetragen hattest, bleibt auch.'}`}</p>
+ ${sa?'<p class="mt">Das alte Symbol kannst du jetzt löschen.</p>':ios?`<p class="mt">Willst du den Marschtrainer als Symbol auf dem Home-Bildschirm? Auf dem iPhone braucht das neue Symbol deine Daten nochmals:</p>
+ <ol class="ust"><li><button class="bt go" id="uxcp">Code kopieren</button><div id="uxbox"></div></li><li>Tippe auf Teilen (bei neueren iPhones zuerst auf «…») und dann auf «Zum Home-Bildschirm».</li><li>Öffne das neue Symbol, tippe auf «Schon geübt? Daten übernehmen», dann auf «Einfügen» und bestätige mit «Einsetzen».</li></ol>`
+ :'<p class="mt">Hattest du den alten Marschtrainer als Symbol auf dem Startbildschirm? Lösche es und füge die neue Adresse neu hinzu.</p>'}
+ <button class="bt" id="uok" style="margin-top:16px">Weiter</button>`}
 let pwOpen=false,grArm=null;
 function profRep(p){const s=p===PROF?S:profData(p).S;if(!s||!s.marches.length)return'jg';const R=s.marches.filter(m=>rpOf(m));if(!R.length)return'';if(R.every(m=>m.on===(rpOf(m)=='jg')))return'jg';if(R.every(m=>m.on))return'st';return''}
 function instHtml(){if(!ui.inst)return`<span class="lab" style="display:block;margin-top:22px">Modus</span><p class="mt" style="margin:4px 2px 10px">Du bist im privaten Modus.</p>
  <button class="bt" id="iopen" aria-expanded="${pwOpen}">In den Instruggtr-Modus wechseln</button>${pwOpen?`<p class="mt" style="margin:10px 2px 6px">Der Instruggtr-Modus ist für Instruktoren. Gib das Passwort ein.</p><div class="drow"><input class="inp" id="ipw" type="password" placeholder="Passwort" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="bt go" id="igo" style="width:auto;padding:0 16px">Wechseln</button></div><p class="mt late" id="imsg" style="margin:6px 2px 0"></p>`:''}`;
  const ro=r=>`<option value="jg"${r=='jg'?' selected':''}>${RPN.jg}</option><option value="st"${r=='st'?' selected':''}>${TX("Stamm (alle)")}</option>${r?'':`<option value="" selected disabled>${RPL['']}</option>`}`;
- return`<span class="lab" style="display:block;margin-top:22px">Instruggtr-Modus</span><p class="mt" style="margin:4px 2px 8px">Jede Übungsgruppe hat ihre eigene Kreuzliste, ihren Verlauf und ihre Statistik. Unter «Üben» wählst du die Gruppe dort, wo sonst der Streak steht.</p>
+ return`<span class="lab" style="display:block;margin-top:22px">Instruggtr-Modus</span><p class="mt" style="margin:4px 2px 8px">Jede Übungsgruppe hat ihre eigene Kreuzliste, ihren Verlauf und ihre Statistik. Unter «Üben» wählst du die Gruppe dort, wo sonst der Streak steht. ${'Unter «Präsenz» führst du die Anwesenheit jeder Gruppe.'}</p>
  <div class="grl">${G.list.map((g,i)=>`<div class="grw${g.id===PROF?' on':''}"><input class="inp" data-gname="${esc(g.id)}" value="${esc(g.name)}" maxlength="24" autocomplete="off" aria-label="Name der Übungsgruppe ${i+1}">${G.list.length>1?`<button class="ch sm" data-grdel="${esc(g.id)}" aria-pressed="${grArm===g.id}">${grArm===g.id?'Sicher? Nochmals':'Löschen'}</button>`:''}<select class="inp" data-grep="${esc(g.id)}" aria-label="Repertoire von ${esc(g.name)}">${ro(profRep(g.id))}</select></div>`).join('')||'<p class="mt" style="margin:0 2px">Noch keine Übungsgruppe.</p>'}</div>
  ${G.list.length<GMAX?`<button class="bt" id="gradd" style="margin-top:10px">+ Übungsgruppe</button>`:'<p class="mt" style="margin:10px 2px 0">Fünf Übungsgruppen sind eingetragen.</p>'}
  ${grArm?'<p class="mt late" style="margin:8px 2px 0">Löschen entfernt die Kreuzliste, den Verlauf und die Statistik dieser Gruppe.</p>':''}
@@ -1160,7 +1369,8 @@ function switchProf(p,quiet){if(p&&!G.list.some(g=>g.id===p))p='';if(p===PROF)re
 /* Etwas in einer Gruppe ändern, die gerade nicht gewählt ist (z. B. das Repertoire in den Einstellungen) */
 function inProf(p,fn){if(p===PROF)return fn();const k={P:PROF,S,H,shS,shH,lb:lbDay};saveLocal();loadProf(p);lbDay='';
  try{ensureRep(true);fn();saveLocal()}finally{PROF=k.P;S=k.S;H=k.H;shS=k.shS;shH=k.shH;lbDay=k.lb;saveLocal()}}
-function setInst(on){if(!on&&PROF)ui.lg=PROF;ui.inst=!!on;pwOpen=false;grArm=null;saveUI();
+function applyInst(){document.body.classList.toggle('inst',!!ui.inst);if(!ui.inst&&ui.tab=='anw'){ui.tab='ueben';saveUI();showTab(true)}lastTab=null;if(typeof fitNav=='function')fitNav()}
+function setInst(on){if(!on&&PROF)ui.lg=PROF;ui.inst=!!on;pwOpen=false;grArm=null;saveUI();applyInst();
  if(on){if(!G.list.length){G.list.push(mkGrp());saveG()}switchProf(grpPick().id,true)}else switchProf('',true);renderGsel();renderLang();
  toast(on?'Instruggtr-Modus ist an. Lege hier deine Übungsgruppen an.':'Zurück im privaten Modus.')}
 function mkGrp(){const no=G.list.reduce((a,g)=>Math.max(a,g.no||0),0)+1;return{id:'g'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),name:'Gruppe '+(G.list.length+1),no}}
@@ -1204,7 +1414,7 @@ function renderHelp(){const op=String(window.MT_BETREIBER||'').trim();
 /* ---------- Willkommen & Sicherungs-Erinnerung ---------- */
 function openWelcome(){smode='w';sid=null;renderSheet();showSheet()}
 function renderWelcome(){const ex=esc(REP.slice(0,3).map(x=>x[0]).join(', '));
- $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">${TX("Willkommen!")}</h2><p class="mt">${TX("Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle")} ${REP.length} ${TX("Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?")}</p>
+ $('#pn').innerHTML=`<div class="grab"></div><h2 style="margin-top:8px">${TX("Willkommen!")}</h2>${XFER?'<button class="ch wumz" id="wumz">Schon geübt? Daten übernehmen</button>':''}<p class="mt">${TX("Der Marschtrainer hilft dir beim Üben deiner Piccolo-Märsche. Alle")} ${REP.length} ${TX("Märsche von Junge Garde und Stamm sind schon in deiner Kreuzliste. Wo spielst du?")}</p>
  <button class="bt go" id="wjg" style="margin-top:6px">${RPN.jg}</button><p class="mt" style="margin:6px 2px 0">${TX("Angekreuzt sind die")} ${nJG} ${TX("Märsche der Jungen Garde, zum Beispiel")} ${ex}.</p>
  <button class="bt go" id="wst" style="margin-top:16px">${RPN.st}</button><p class="mt" style="margin:6px 2px 0">${TX("Angekreuzt sind alle")} ${REP.length} ${TX("Märsche, auch die vom Stamm.")}</p>
  <p class="mt" style="margin:16px 2px 0">${TX("Umschalten geht jederzeit mit dem Knopf «Repertoire». Weitere Märsche trägst du selbst ein.")}</p>
@@ -1242,7 +1452,7 @@ function ensureRep(quiet){if(!wReady()||acBusy)return false;const empty=!S.march
 function rpSel(k){const prev=new Map(S.marches.map(m=>[m.id,m.on]));rpTick(k);saveS();renderList();renderToday();if(stg())refreshStage();
  toast(`${RPN[k]}: ${S.marches.filter(m=>rpOf(m)&&m.on).length} ${TX("Märsche angekreuzt")}`,()=>{S.marches.forEach(m=>{if(prev.has(m.id))m.on=prev.get(m.id)});saveS();renderList();renderToday();if(stg())refreshStage()})}
 function welcomeClick(b){
- if(b.id=='wjg')usePre('jg');else if(b.id=='wst')usePre('st');
+ if(b.id=='wjg')usePre('jg');else if(b.id=='wst')usePre('st');else if(b.id=='wumz')openXfer();
  else if(b.id=='wlogin'){ui.setup=1;saveUI();openBackup();setTimeout(()=>{const e=$('#aem');if(e)e.focus()},80)}}
 /* Willkommen erst zeigen, wenn klar ist, dass es noch keine Daten gibt (sonst würde eine Vorlage in bestehende Daten gemischt) */
 let wT=0;const wReady=()=>tried&&(CFG?(!fbUser||live):(!db||live));
@@ -1300,10 +1510,24 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.tab=b.da
 $('#srch').onclick=openSearch;
 $('#help').onclick=openHelp;$('#lang').onclick=openLang;$('#strip').addEventListener('change',e=>{if(e.target.id=='gsels')switchProf(e.target.value)});
 /* Navigation: lange Wörter (z. B. auf Baseldytsch) etwas kleiner, damit sie nicht ineinanderlaufen */
-const fitNav=()=>document.querySelectorAll('nav button').forEach(b=>{b.style.fontSize='';for(let f=16;b.scrollWidth>b.clientWidth+1&&f>=11;f--)b.style.fontSize=f+'px'});fitNav();addEventListener('resize',fitNav);try{document.fonts.ready.then(fitNav)}catch(_){}
+/* Beschriftung unten verkleinern, bis sie mit etwas Abstand in ihren Knopf passt (gemessen am Text selbst, weil zentrierter Überlauf in scrollWidth nur halb zählt) */
+const fitNav=()=>document.querySelectorAll('nav button').forEach(b=>{b.style.fontSize='';if(!b.offsetParent)return;const t=[...b.childNodes].find(n=>n.nodeType==3&&n.textContent.trim());if(!t)return;const r=document.createRange();r.selectNodeContents(t);const room=b.clientWidth-6;for(let f=16;r.getBoundingClientRect().width>room&&f>=11;f--)b.style.fontSize=f+'px'});fitNav();addEventListener('resize',fitNav);try{document.fonts.ready.then(fitNav)}catch(_){}
 $('#sync').onclick=openBackup;
 $('#strip').addEventListener('click',e=>{const n=e.target.closest('[data-nag]');if(!n)return;if(n.dataset.nag=='x'){ui.nag=TODAY();saveUI();renderStrip()}else doExport()});
 $('#vsw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.vtab=b.dataset.v;saveUI();showV()};
+$('#v-anw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.a){ui.atab=b.dataset.a;saveUI();renderAnw();return}
+ if(b.dataset.aw){aDay=addD(aDayK(),+b.dataset.aw);renderAnw();return}
+ if(b.id=='atoday'){aDay=wedOf(TODAY());renderAnw();return}
+ if(b.dataset.as!=null)return setAus(b.dataset.as=='1');
+ if(b.dataset.ap)return togA(b.dataset.ap);
+ if(b.dataset.pe)return openPer(b.dataset.pe);
+ if(b.dataset.ad){aDay=b.dataset.ad;ui.atab='tag';saveUI();renderAnw();scrollTo(0,0);return}
+ if(b.id=='aall')return allA();
+ if(b.id=='axl')return exportXl()});
+$('#v-anw').addEventListener('submit',e=>{if(e.target.id!='aform')return;e.preventDefault();addPer(($('#ain')||{}).value)});
+$('#v-anw').addEventListener('change',e=>{if(e.target.id=='agsel')switchProf(e.target.value)});
+$('#pn').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='apn'&&smode=='ap'){e.preventDefault();perClick({id:'apsave'})}});
 $('#vp-stat').onclick=e=>{const o=e.target.closest('[data-open]');if(o)return openSheet(o.dataset.open);if(e.target.closest('[data-bk]'))return openBackup();
  const h=e.target.closest('[data-hk]');if(h){statSel=statSel==h.dataset.hk?null:h.dataset.hk;return renderStat()}
  const w=e.target.closest('[data-wk]');if(w){const i=+w.dataset.wk;statWk=statWk===i?null:i;renderStat()}};
@@ -1359,7 +1583,9 @@ pn.addEventListener('change',e=>{const gr=e.target.dataset&&e.target.dataset.gre
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='sx')return closeSheet();
  if(smode=='w')return welcomeClick(b);
- if(smode=='l'){if(b.id=='soff')return setOff(!ui.off);if(b.dataset.lang)return setLang(b.dataset.lang);
+ if(smode=='x'||smode=='u')return xferClick(b);
+ if(smode=='ap')return perClick(b);
+ if(smode=='l'){if(b.id=='sxfer')return openXfer();if(b.id=='soff')return setOff(!ui.off);if(b.dataset.lang)return setLang(b.dataset.lang);
   if(b.id=='iopen'){pwOpen=!pwOpen;renderLang();const f=$('#ipw');if(f)f.focus();return}
   if(b.id=='igo'){const v=(($('#ipw')||{}).value||'').trim();if(v===IPW)return setInst(true);const m=$('#imsg');if(m)m.textContent='Das Passwort stimmt nicht.';return}
   if(b.id=='iexit')return setInst(false);if(b.id=='gradd')return addGroup();
@@ -1406,8 +1632,10 @@ addEventListener('storage',e=>{if(e.key===GK&&e.newValue){try{G=mergeG(G,JSON.pa
 setInterval(()=>{if(!document.hidden)renderStrip()},60000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}
 locBackup();
-applyOff();renderGsel();renderAll();if(stg())refreshStage();initDb();
+applyOff();applyInst();renderGsel();renderAll();if(stg())refreshStage();initDb();
+if(UMZ&&!ui.setup){ui.setup=1;saveUI()}
 if(!ui.setup){if(hasData()){ui.setup=1;saveUI()}else maybeWelcome()}
+if(UMZ)setTimeout(()=>{if(TOUR)tourEnd();openUmz()},300);
 }
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
